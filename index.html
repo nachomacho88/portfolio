@@ -3,937 +3,660 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matias Rodriguez — Head of Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0a0f14;--ink2:#141e28;--slate:#1c2e3e;--steel:#2d4a62;--gold:#b8882a;--gold2:#d4a84b;--paper:#f4f0ea;--warm:#e6dfd5;--mid:#5c6b78;--light:#9aaab6;--white:#ffffff}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:.9rem 4rem;background:rgba(10,15,20,.97);border-bottom:1px solid rgba(184,136,42,.12)}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--gold);letter-spacing:.1em;text-decoration:none}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--gold)}
-.hero{min-height:100vh;padding-top:58px;background:var(--ink);display:flex;align-items:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(184,136,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(184,136,42,.06) 1px,transparent 1px);background-size:64px 64px}
-.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:5rem 4rem;display:grid;grid-template-columns:1fr 360px;gap:5rem;align-items:center}
-.hero-pre{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;display:flex;align-items:center;gap:.7rem;animation:up .6s ease both}
-.hero-pre::before{content:'';width:1.8rem;height:1px;background:var(--gold)}
-.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,7vw,6rem);line-height:.92;color:var(--white);letter-spacing:.02em;margin-bottom:.5rem;animation:up .6s .08s ease both}
-.hero-name b{color:var(--gold)}
-.hero-role{font-size:.8rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:2.5rem;animation:up .6s .14s ease both}
-.hero-pitch{font-size:1.06rem;line-height:1.85;color:rgba(255,255,255,.68);max-width:560px;margin-bottom:1.6rem;animation:up .6s .2s ease both}
-.hero-pitch strong{color:rgba(255,255,255,.92);font-weight:500}
-.hero-portable{font-size:.88rem;line-height:1.75;color:rgba(255,255,255,.38);max-width:540px;padding-left:1rem;border-left:2px solid rgba(184,136,42,.35);margin-bottom:2.8rem;animation:up .6s .26s ease both}
-.hero-ctas{display:flex;gap:.8rem;animation:up .6s .32s ease both}
-.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem 2rem;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .2s}
-.btn-g{background:var(--gold);color:var(--ink)}.btn-g:hover{background:var(--gold2);transform:translateY(-2px)}
-.btn-o{border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6)}.btn-o:hover{border-color:var(--gold);color:var(--gold)}
-.btn-w{border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6)}.btn-w:hover{border-color:var(--gold);color:var(--gold)}
-.hero-sidebar{animation:up .6s .22s ease both}
-.sidebar-block{padding:1.8rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:1px}
-.sidebar-block:first-child{border-top:2px solid var(--gold)}
-.sb-label{font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
-.sb-fact{display:flex;justify-content:space-between;align-items:baseline;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.sb-fact:last-child{border-bottom:none}
-.sb-key{font-size:.8rem;color:rgba(255,255,255,.4)}
-.sb-val{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--white);letter-spacing:.04em}
-.hero-contact{margin-top:2rem;display:flex;flex-direction:column;gap:.5rem}
-.hc a{font-size:.78rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:.4rem}
-.hc a:hover{color:var(--gold)}
-.numbers-block{background:var(--ink2)}
-.nb-header{padding:4rem 4rem 2rem;display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem}
-.nb-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);letter-spacing:.04em}
-.nb-legend{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.legend-item{display:flex;align-items:center;gap:.4rem;font-size:.63rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3)}
-.legend-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-.dot-d{background:#4caf82}.dot-m{background:#b8882a}.dot-b{background:#8e6ab8}.dot-t{background:#c76b5b}
-.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05)}
-.row-label{grid-column:1/-1;padding:1.1rem 2rem;background:rgba(184,136,42,.04);border-top:1px solid rgba(184,136,42,.1);display:flex;align-items:center;gap:.8rem}
-.rl-icon{font-size:.9rem}
-.rl-text{font-size:.65rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.num-card{background:var(--ink2);padding:2.2rem 1.8rem;border-top:3px solid transparent;transition:border-color .25s,background .25s;cursor:default;position:relative}
-.num-card:hover{border-color:var(--gold);background:var(--ink)}
-.num-tag{position:absolute;top:1rem;right:1rem;display:flex;align-items:center;gap:.3rem;font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25)}
-.num-tag-dot{width:5px;height:5px;border-radius:50%}
-.num-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--gold);line-height:1;margin-bottom:.45rem}
-.num-label{font-size:.82rem;font-weight:500;color:var(--white);margin-bottom:.4rem;line-height:1.3}
-.num-context{font-size:.76rem;line-height:1.58;color:rgba(255,255,255,.35);font-family:'DM Sans',sans-serif}
-.leadership{background:var(--paper);padding:5rem 4rem}
-.lp-intro{max-width:620px;margin-bottom:3rem}
-.lp-intro h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--ink);line-height:1.2;margin-bottom:.8rem}
-.lp-intro p{font-size:.95rem;line-height:1.78;color:var(--mid)}
-.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem}
-.lp-card{background:var(--white);padding:2rem;border:1px solid var(--warm);border-top:3px solid var(--gold)}
-.lp-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--ink);line-height:1;margin-bottom:.3rem}
-.lp-label{font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
-.lp-desc{font-size:.84rem;line-height:1.65;color:var(--mid)}
-.lp-map{background:var(--white);border:1px solid var(--warm);padding:2.5rem}
-.lp-map-title{font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem}
-.lp-layers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--warm)}
-.lp-layer{background:var(--white);padding:1.4rem 1.2rem}
-.layer-title{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:2px solid var(--gold)}
-.layer-items{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.layer-items li{font-size:.8rem;color:var(--mid);line-height:1.45}
-.approach{background:var(--ink);padding:5rem 4rem}
-.approach-heading{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--white);margin-bottom:.6rem;line-height:1.2}
-.approach-sub{font-size:.9rem;color:rgba(255,255,255,.35);margin-bottom:3rem;max-width:500px;line-height:1.7}
-.approach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
-.ap-card{padding:2rem;border:1px solid rgba(255,255,255,.07);transition:border-color .3s}
-.ap-card:hover{border-color:rgba(184,136,42,.35)}
-.ap-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:rgba(184,136,42,.25);line-height:1;margin-bottom:.8rem}
-.ap-title{font-size:.9rem;font-weight:500;color:var(--white);margin-bottom:.7rem;line-height:1.4}
-.ap-body{font-size:.82rem;line-height:1.72;color:rgba(255,255,255,.38);font-family:'DM Sans',sans-serif}
-.ap-body strong{color:rgba(255,255,255,.72);font-weight:500}
-.history{background:var(--paper);padding:5rem 4rem}
-.history-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--ink);letter-spacing:.04em;margin-bottom:.4rem}
-.history-sub{font-size:.88rem;color:var(--mid);margin-bottom:3.5rem;max-width:540px;line-height:1.7}
-.eyebrow-line{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
-.eyebrow-line span{width:1.6rem;height:1px;background:var(--gold);display:inline-block}
-.job{display:grid;grid-template-columns:200px 1fr;gap:3.5rem;padding:2.8rem 0;border-top:1px solid var(--warm)}
-.job:last-child{border-bottom:1px solid var(--warm)}
-.job-period{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
-.job-co{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;color:var(--ink);margin-bottom:.2rem}
-.job-title{font-size:.8rem;color:var(--mid);line-height:1.5}
-.job-headline{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--ink);margin-bottom:.6rem;line-height:1.2}
-.job-context{font-size:.84rem;font-style:italic;color:var(--mid);border-left:2px solid var(--gold);padding-left:.9rem;margin-bottom:1.4rem;line-height:1.6}
-.job-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.4rem}
-.job-col-label{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;padding-bottom:.4rem;border-bottom:1px solid var(--warm)}
-.job-col-items{list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.job-col-items li{font-size:.82rem;line-height:1.6;color:var(--mid);padding-left:1rem;position:relative}
-.job-col-items li::before{content:'--';position:absolute;left:0;color:var(--gold)}
-.job-col-items li strong{color:var(--ink);font-weight:500}
-.job-tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.jtag{font-size:.64rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;padding:.22rem .65rem;background:rgba(0,0,0,.04);color:var(--mid);border:1px solid var(--warm)}
-.contact{background:var(--ink);padding:6rem 4rem;text-align:center}
-.contact-inner{max-width:580px;margin:0 auto}
-.contact-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,5.5rem);color:var(--white);line-height:.92;margin:1rem 0;letter-spacing:.04em}
-.contact-big em{color:var(--gold);font-style:normal}
-.contact-note{font-size:.92rem;color:rgba(255,255,255,.4);max-width:480px;margin:1.2rem auto 2.5rem;line-height:1.75}
-.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-footer{background:rgba(0,0,0,.4);padding:1.4rem 4rem;display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',sans-serif}
-footer p{font-size:.72rem;color:rgba(255,255,255,.18);letter-spacing:.06em;font-family:'DM Sans',sans-serif}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.reveal.on{opacity:1;transform:translateY(0)}
-@media(max-width:960px){
-  nav{padding:.9rem 1.5rem}.nav-links{gap:1.2rem}
-  .hero-inner{grid-template-columns:1fr;padding:4rem 2rem 3rem;gap:3rem}
-  .num-grid{grid-template-columns:repeat(2,1fr)}
-  .nb-header{grid-template-columns:1fr;padding:3rem 2rem 1.5rem}
-  .lp-grid{grid-template-columns:repeat(2,1fr)}
-  .lp-layers,.approach-grid{grid-template-columns:1fr 1fr}
-  .job{grid-template-columns:1fr;gap:1rem}
-  .job-cols{grid-template-columns:1fr}
-  .leadership,.approach,.history,.contact{padding:3.5rem 2rem}
-  footer{flex-direction:column;gap:.3rem;text-align:center;padding:1.2rem 2rem}
-}
-@media(max-width:600px){.lp-grid,.lp-layers,.approach-grid{grid-template-columns:1fr}.num-grid{grid-template-columns:1fr}}
-@keyframes drift1{0%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-20px,50px) scale(.95)}100%{transform:translate(0,0) scale(1)}}
-@keyframes drift2{0%{transform:translate(0,0) scale(1)}40%{transform:translate(-50px,30px) scale(1.06)}70%{transform:translate(30px,-40px) scale(.97)}100%{transform:translate(0,0) scale(1)}}
-@keyframes drift3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(25px,45px) scale(1.04)}100%{transform:translate(0,0) scale(1)}}
-@keyframes paperShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes grainMove{0%,100%{transform:translate(0,0)}10%{transform:translate(-1%,-1%)}20%{transform:translate(1%,1%)}30%{transform:translate(-1%,1%)}40%{transform:translate(1%,-1%)}50%{transform:translate(-1%,0)}60%{transform:translate(1%,0)}70%{transform:translate(0,1%)}80%{transform:translate(0,-1%)}90%{transform:translate(1%,1%)}}
-@keyframes scanLine{0%{transform:translateX(-100%);opacity:0}10%{opacity:.4}90%{opacity:.4}100%{transform:translateX(100%);opacity:0}}
-@keyframes borderPulse{0%,100%{border-color:rgba(184,136,42,.12)}50%{border-color:rgba(184,136,42,.65)}}
-.hero-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;mix-blend-mode:screen}
-.hero-orb-1{width:700px;height:700px;top:-15%;right:-8%;background:radial-gradient(circle,rgba(184,136,42,.14) 0%,transparent 65%);animation:drift1 22s ease-in-out infinite}
-.hero-orb-2{width:500px;height:500px;bottom:-10%;left:-5%;background:radial-gradient(circle,rgba(45,60,75,.28) 0%,transparent 65%);animation:drift2 28s ease-in-out infinite}
-.hero-orb-3{width:300px;height:300px;top:30%;left:35%;background:radial-gradient(circle,rgba(184,136,42,.10) 0%,transparent 60%);animation:drift3 18s ease-in-out infinite}
-.grain{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.032;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:128px 128px;animation:grainMove 0.5s steps(1) infinite}
-.numbers-block{position:relative;background:var(--ink2)}
-.numbers-block::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 40% at 20% 50%,rgba(184,136,42,.09) 0%,transparent 70%),radial-gradient(ellipse 60% 60% at 80% 20%,rgba(120,100,60,.07) 0%,transparent 70%);pointer-events:none;animation:drift1 30s ease-in-out infinite}
-.num-card{overflow:hidden}
-.num-card::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(105deg,transparent 40%,rgba(184,136,42,.14) 50%,transparent 60%);transform:translateX(-100%);pointer-events:none}
-.num-card:hover::after{animation:scanLine 0.7s ease forwards}
-.leadership{background:linear-gradient(135deg,var(--paper) 0%,#e8e0d4 50%,var(--paper) 100%);background-size:300% 300%;animation:paperShift 20s ease infinite;position:relative}
-.leadership::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 90% 10%,rgba(184,136,42,.10) 0%,transparent 60%);pointer-events:none;animation:drift2 25s ease-in-out infinite}
-.lp-card{transition:transform .3s ease,box-shadow .3s ease}
-.lp-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(184,136,42,.14)}
-.approach{position:relative;background:var(--ink);overflow:hidden}
-.approach::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 80%,rgba(184,136,42,.11) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 85% 20%,rgba(40,55,70,.32) 0%,transparent 60%);pointer-events:none;animation:drift3 26s ease-in-out infinite}
-.ap-card{animation:borderPulse 6s ease-in-out infinite;animation-delay:calc(var(--i,0) * 1.5s)}
-.ap-card:nth-child(1){--i:0}.ap-card:nth-child(2){--i:1}.ap-card:nth-child(3){--i:2}.ap-card:nth-child(4){--i:3}
-.ap-card:hover{animation:none;border-color:rgba(184,136,42,.65)}
-.history{position:relative;background:linear-gradient(160deg,var(--paper) 0%,#f0ebe2 60%,var(--paper) 100%);background-size:200% 200%;animation:paperShift 28s ease infinite}
-.contact{position:relative;overflow:hidden}
-.contact::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:300px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(184,136,42,.12) 0%,transparent 65%);pointer-events:none;animation:drift1 20s ease-in-out infinite}
-.sidebar-block{transition:border-color .4s}
-.sidebar-block:first-child{animation:borderPulse 8s ease-in-out infinite}
-nav.scrolled{border-bottom-color:rgba(184,136,42,.25);box-shadow:0 1px 20px rgba(184,136,42,.04)}
-.layer-title{animation:borderPulse 7s ease-in-out infinite;animation-delay:calc(var(--j,0) * 1.2s)}
-.lp-layer:nth-child(1) .layer-title{--j:0}.lp-layer:nth-child(2) .layer-title{--j:1}.lp-layer:nth-child(3) .layer-title{--j:2}.lp-layer:nth-child(4) .layer-title{--j:3}
-.hero::after{display:none}
-
-/* ══════════════════════════════════════════════
-   MODE SWITCHER — I have time / I'm in a rush
-══════════════════════════════════════════════ */
-.mode-switcher{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:600;display:flex;align-items:stretch;background:rgba(10,15,20,.92);border:1px solid rgba(184,136,42,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 40px rgba(0,0,0,.55),0 0 0 1px rgba(184,136,42,.12);overflow:hidden}
-.mode-btn{position:relative;display:flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:rgba(255,255,255,.38);border:none;cursor:pointer;transition:color .25s ease;white-space:nowrap;outline:none}
-.mode-btn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;z-index:2}
-.mode-btn[aria-pressed="true"]{color:var(--ink)}
-.mode-btn svg{width:13px;height:13px;flex-shrink:0;opacity:.6;transition:opacity .25s}
-.mode-btn[aria-pressed="true"] svg{opacity:1}
-.mode-switcher-track{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);background:var(--gold);transition:transform .38s cubic-bezier(.77,0,.18,1);pointer-events:none;left:4px}
-.mode-switcher.rush .mode-switcher-track{transform:translateX(calc(100% + 0px))}
-.mode-divider{width:1px;background:rgba(184,136,42,.25);margin:.5rem 0;flex-shrink:0}
-.skip-link{position:absolute;top:-100%;left:1rem;background:var(--gold);color:var(--ink);padding:.5rem 1rem;font-size:.8rem;font-weight:600;z-index:9999;text-decoration:none;transition:top .2s}
-.skip-link:focus{top:1rem}
-.full-only{transition:opacity .18s ease}
-.short-only{display:none !important;opacity:0}
-body.rush-mode .full-only{display:none !important}
-body.rush-mode .short-only{display:block !important;animation:rushIn .45s cubic-bezier(.22,1,.36,1) both}
-body.rush-mode .short-only.flex-short{display:flex !important}
-@keyframes rushIn{0%{opacity:0;transform:translateY(32px) scale(.98);filter:blur(4px)}60%{filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes fullIn{0%{opacity:0;transform:translateY(-24px) scale(.99);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-body.has-switched:not(.rush-mode) .full-only{animation:fullIn .4s cubic-bezier(.22,1,.36,1) both}
-body::after{content:'';position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;z-index:590;transition:opacity .18s ease}
-body.mode-switching::after{opacity:.18}
-body.rush-mode .hero{min-height:auto;padding-bottom:3rem}
-body.rush-mode .hero-inner{padding-top:2rem;padding-bottom:2rem}
-body.rush-mode .hero-pitch-short{color:rgba(255,255,255,.78);animation:rushIn .45s cubic-bezier(.22,1,.36,1) both}
-.hero-pitch-short{font-size:1.1rem;line-height:1.8;color:rgba(255,255,255,.78);max-width:560px;margin-bottom:2.8rem;font-weight:300}
-.hero-pitch-short strong{color:var(--white);font-weight:500}
-.proof-lines{padding:0 4rem 3rem;background:var(--paper)}
-.proof-line{display:grid;grid-template-columns:90px 1fr;gap:2rem;padding:1.8rem 0;border-bottom:1px solid var(--warm);align-items:start}
-.proof-line:first-child{border-top:1px solid var(--warm)}
-.proof-line:last-child{border-bottom:none}
-.pl-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1;padding-top:.1rem}
-.pl-text{font-size:.9rem;line-height:1.7;color:var(--mid)}
-.pl-text strong{color:var(--ink);font-weight:500;display:block;margin-bottom:.2rem}
-.approach-pills{display:flex;flex-wrap:wrap;gap:1rem;padding:3rem 4rem}
-.ap-pill{padding:.8rem 1.4rem;border:1px solid rgba(184,136,42,.3);font-size:.82rem;font-weight:500;color:rgba(255,255,255,.75);line-height:1.35}
-.ap-pill span{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);margin-right:.5rem}
-.timeline{padding:3rem 4rem;display:flex;flex-direction:column;background:var(--paper)}
-.tl-item{display:grid;grid-template-columns:160px 1fr;gap:2rem;padding:1.6rem 0;border-top:1px solid var(--warm);align-items:start}
-.tl-item:last-child{border-bottom:1px solid var(--warm)}
-.tl-period{font-size:.65rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-top:.15rem}
-.tl-co{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.06em;color:var(--ink);margin-bottom:.15rem}
-.tl-role{font-size:.75rem;color:var(--light);margin-bottom:.5rem}
-.tl-headline{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);line-height:1.3;margin-bottom:.6rem}
-.tl-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem}
-.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin:.7rem 0 .5rem}
-.tl-bullets li{font-size:.82rem;line-height:1.6;color:var(--mid);padding-left:1rem;position:relative}
-.tl-bullets li::before{content:'--';position:absolute;left:0;color:var(--gold)}
-.tl-bullets li strong{color:var(--ink);font-weight:500}
-@media(max-width:760px){.mode-switcher{bottom:1rem}.proof-lines,.approach-pills,.timeline{padding:2rem 1.5rem}.tl-item{grid-template-columns:1fr;gap:.4rem}.mode-btn{padding:.75rem 1rem;font-size:.65rem}}
-
-</style>
-</head>
-<body>
-<div class="grain" aria-hidden="true"></div>
-<nav>
-  <a class="nav-logo" href="#">MR</a>
-  <ul class="nav-links">
-    <li><a href="#numbers">Numbers</a></li>
-    <li><a href="#leadership">Leadership</a></li>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#history">History</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<section class="hero">
-  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-  <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-pre">Head of Design &middot; 15+ Years &middot; Brisbane &middot; Sydney &middot; Remote</div>
-      <h1 class="hero-name">MATIAS<br><b>RODRIGUEZ</b></h1>
-      <div class="hero-role">Product Design Manager &middot; Kindred Group &middot; FDJ United</div>
-      <div class="full-only">
-      <p class="hero-pitch">I lead product design where <strong>customer behaviour, commercial performance, and technical delivery</strong> need to work together. Complex problems with no obvious answer &mdash; the kind that sit at the intersection of competing constraints &mdash; are where I do my best work. Over the last 15+ years I have helped teams improve conversion, reduce delivery friction, scale design systems, and turn complex regulated journeys into clearer product experiences.</p>
-      <p class="hero-portable">My value is not domain-specific. I specialise in regulated, high-volume digital environments where small UX decisions affect conversion, operational cost, compliance risk, and product margin.</p>
-      </div>
-      <p class="hero-pitch-short short-only">I build the operating systems, measurement models, and commercial arguments that let design lead &mdash; not just deliver. <strong>15+ years. Six regulated markets. Zero assumptions.</strong></p>
-      <div class="hero-ctas">
-        <a href="#numbers" class="btn btn-g">See the numbers</a>
-        <a href="mailto:matiascassella@gmail.com" class="btn btn-o">Get in touch</a>
-      </div>
-      <div class="hero-contact">
-        <div class="hc"><a href="mailto:matiascassella@gmail.com">&#x2709; matiascassella@gmail.com</a></div>
-        <div class="hc"><a href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank">in LinkedIn</a></div>
-        <div class="hc"><a href="https://www.matiasux.com" target="_blank">&#x2197; matiasux.com</a></div>
-      </div>
-    </div>
-    <div class="hero-sidebar">
-      <div class="sidebar-block">
-        <div class="sb-label">At a glance</div>
-        <div class="sb-fact"><span class="sb-key">Experience</span><span class="sb-val">15+ yrs</span></div>
-        <div class="sb-fact"><span class="sb-key">Current role</span><span class="sb-val">Design Manager</span></div>
-        <div class="sb-fact"><span class="sb-key">Designers led</span><span class="sb-val">20+</span></div>
-        <div class="sb-fact"><span class="sb-key">Markets</span><span class="sb-val">GB FR RO NL +</span></div>
-        <div class="sb-fact"><span class="sb-key">Location</span><span class="sb-val">Brisbane / Sydney / Remote</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NUMBERS -->
-<section class="numbers-block" id="numbers">
-  <div class="nb-header reveal">
-    <div>
-      <div class="eyebrow-line" style="margin-bottom:.5rem"><span></span>Kindred Group &middot; FDJ United &middot; 2025&ndash;Present</div>
-      <h2 class="nb-heading">THE NUMBERS</h2>
-    </div>
-    <div class="nb-legend">
-      <div class="legend-item"><div class="legend-dot dot-d"></div>Delivered</div>
-      <div class="legend-item"><div class="legend-dot dot-m"></div>Modelled w/ analytics team</div>
-      <div class="legend-item"><div class="legend-dot dot-b"></div>Benchmarked</div>
-      <div class="legend-item"><div class="legend-dot dot-t"></div>Team / Org impact</div>
-    </div>
-  </div>
-  <div class="num-grid full-only">
-
-    <div class="row-label"><span class="rl-icon">&#x1F4C8;</span><span class="rl-text">Commercial</span></div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">2&times;</div>
-      <div class="num-label">Product surface usage &mdash; placement change, no feature work</div>
-      <div class="num-context">Repositioning the Popular product builder widget to a primary surface doubled usage without changing the product. The intervention was placement, not features &mdash; a commercial argument built from product engagement data across 80+ eligible matches.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-m"></div>Modelled</div>
-      <div class="num-big">4&times;</div>
-      <div class="num-label">Product surface usage &mdash; next phase target</div>
-      <div class="num-context">Surface expansion combined with a behavioural nudge mechanism surfacing real-time engagement volume &mdash; modelled at 4&times; current usage. Business case benchmarked against external A/B results and a Qubit/PwC meta-analysis of 6,700 experiments.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-m"></div>Modelled</div>
-      <div class="num-big">48&times;</div>
-      <div class="num-label">Story point efficiency vs comparable widget build</div>
-      <div class="num-context">The proposed mechanism at ~10 story points is projected to deliver significant incremental revenue. The previous comparable build consumed ~60 story points and generates ~40 interactions per week. That ratio was the centrepiece of a formal decision review document challenging business reluctance.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-b"></div>Benchmarked</div>
-      <div class="num-big">80&ndash;85%</div>
-      <div class="num-label">Carousel engagement concentrated in positions 1&ndash;2</div>
-      <div class="num-context">Production analytics showing positions 1&ndash;2 driving 80&ndash;85% of engagement regardless of how many items are shown. Used to reduce options from 7&ndash;8 to 3&ndash;4 &mdash; cutting technical load, improving page speed. A UX simplification that became a performance and commercial argument simultaneously.</div>
-    </div>
-
-    <div class="row-label"><span class="rl-icon">&#x2699;&#xFE0F;</span><span class="rl-text">Operating Model &amp; Delivery</span></div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">1 Qtr</div>
-      <div class="num-label">Design ahead of engineering &mdash; sustained</div>
-      <div class="num-context">Arrived with design 2 weeks ahead. Embedded into leadership planning cycles &mdash; now one full quarter ahead. Dual-track swimlanes protect the pipeline while current-quarter work ships. Creates space for technical feasibility conversations before architecture is locked.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">Full system</div>
-      <div class="num-label">Design operating model built from scratch</div>
-      <div class="num-context">Source-of-truth ticketing. 3-lane delivery standard (Discovery / Design / Dev Support). Quality gates at each stage. Production impact loop as part of definition of done. Async protocol adopted across AU/SE/FR/RO timezones. Not a process document &mdash; a working system adopted org-wide.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">&ndash;20%</div>
-      <div class="num-label">Handover time reduced</div>
-      <div class="num-context">Discovery to Test to Spec to Dev Support model keeps design active through build. Fewer defects, less rework. Structured ticket model separates exploration from build-ready work &mdash; engineering always knows exactly what stage design is at.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">First</div>
-      <div class="num-label">WCAG embedded in Acceptance Criteria</div>
-      <div class="num-context">Accessibility requirements in ACs for the first time &mdash; closing years of accumulated debt. Makes a11y a delivery gate, not a retro audit. Targeting 50% app coverage as baseline. Practical spot-check protocol at Stage 3, not theoretical compliance.</div>
-    </div>
-
-    <div class="row-label"><span class="rl-icon">&#x1F4CA;</span><span class="rl-text">Measurement &amp; Systems Architecture</span></div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">L0&ndash;L3</div>
-      <div class="num-label">Depth-stratified analytics framework</div>
-      <div class="num-context">Defined how the organisation measures design ROI &mdash; a surface taxonomy anchored to navigation depth rather than static pages. Separates surface effectiveness from module effectiveness in attribution. Reusable across any product vertical with a metadata filter only. No methodology rebuild per product change.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">5 pillars</div>
-      <div class="num-label">Promotions engine &mdash; engineering once, CRM-operated forever</div>
-      <div class="num-context">Designed a five-pillar promotion architecture separating token mechanics (engineering-once, versioned, locked) from audience segments, qualification missions, bet targeting, and promo assembly (CRM-operated, zero code per campaign). Removes engineering from every new promotion after the initial token build. Live across GB, FR, RO, NL.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">Decision Map</div>
-      <div class="num-label">Design authority held at exec level &mdash; formally</div>
-      <div class="num-context">During a high-stakes FR market launch, presented a formal Decision Map to Heads of and Exec &mdash; four open topics, stakeholder ask vs PD position vs proposed v1 decision on each. Held: single card template, MoTD vertical, density via token over variant sprawl. Trade-off rule documented in writing: if something is added, something else is removed or the date moves.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">Live</div>
-      <div class="num-label">Bet type capability matrix &amp; friction event taxonomy</div>
-      <div class="num-context">Mapped which bet types can be placed natively at each depth vs where they require lateral navigation. Defined friction events and cross-level shortcut instrumentation requirements. Handed to Experience Analytics as the instrumentation brief &mdash; design defining how the organisation measures itself.</div>
-    </div>
-
-    <div class="row-label"><span class="rl-icon">&#x1F465;</span><span class="rl-text">Customer &amp; Research</span></div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">10+</div>
-      <div class="num-label">Research studies launched &mdash; never done before for UK</div>
-      <div class="num-context">Spearheaded the first structured research program for the UK regulated digital product product &mdash; equivalent to what existed in FR, built from scratch. 10+ unmoderated studies in the year since launch, each running 100+ participants. A capability that did not exist before, now a standard part of how product decisions are validated.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">100+</div>
-      <div class="num-label">Participants per study &mdash; cross-market agreement on tooling</div>
-      <div class="num-context">Before any study launched, drove formal agreement with teams across all markets on Maze as the shared testing platform &mdash; faster execution, consistent methodology, comparable data across GB, FR, RO, NL. The infrastructure agreement came first; the research scale followed.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-b"></div>Benchmarked</div>
-      <div class="num-big">25%</div>
-      <div class="num-label">Users adding to transaction flow from homepage</div>
-      <div class="num-context">Analytics showed homepage was already a conversion surface &mdash; 15% placed a bet directly from it. Reframed page priority across product and content teams without a lengthy research cycle. Data already existed &mdash; the work was making it visible and actionable to the right people.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-t"></div>Team impact</div>
-      <div class="num-big">9</div>
-      <div class="num-label">Hero journeys &rarr; product initiatives &mdash; design drove product strategy for the first time</div>
-      <div class="num-context">Survey with internal Trading, Ops, and Risk teams identified 9 hero journeys across the back-office platform. Ran 3 workshops (3 journeys each) writing product initiatives directly from real user problems &mdash; not assumptions. Design had never driven product initiatives for this platform before. Problems became the backlog.</div>
-    </div>
-
-    <div class="row-label"><span class="rl-icon">&#x26A1;</span><span class="rl-text">AI &amp; Workflow Automation</span></div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">4&ndash;6 hrs</div>
-      <div class="num-label">Admin time reclaimed weekly &mdash; across design management</div>
-      <div class="num-context">Jira ticket completion checks, Confluence updates, and stakeholder summaries automated across 3 design managers. AI reads tickets marked done, cross-checks artefacts against agreed Ways of Working, and generates stakeholder summaries in the right tone &mdash; replacing what was a manual review and write-up step for every ticket cycle.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">2&ndash;3 days</div>
-      <div class="num-label">Research cycle cut &mdash; survey build to synthesised findings</div>
-      <div class="num-context">AI used to build the study structure, then analyse the output from CSV exports. What previously took days of manual review and write-up now takes hours. Human validation layer retained throughout &mdash; outputs reviewed for accuracy before any finding is actioned or triaged to a product initiative.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">&ndash;3 steps</div>
-      <div class="num-label">Manual steps removed from the design completion flow</div>
-      <div class="num-context">Three steps eliminated: artefact compliance check against WoWs, stakeholder summary writing, and CSV export interpretation. Each was a context switch pulling managers out of design work. None required human judgement. Confluence and Jira AI integrations configured via terminal and trained on team naming conventions and artefact standards.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-m"></div>Modelled</div>
-      <div class="num-big">Cross-study</div>
-      <div class="num-label">Research compounding &mdash; findings linked across initiatives by surface</div>
-      <div class="num-context">Building toward a model where every product initiative automatically surfaces relevant research from studies that touched the same surface area &mdash; participant counts, comprehension rates, placement findings. Research stops being a one-time deliverable and becomes a live input to the backlog. The value compounds with every new study.</div>
-    </div>
-
-    <div class="row-label"><span class="rl-icon">&#x1F6E3;&#xFE0F;</span><span class="rl-text">Pipeline &mdash; Commercial &amp; Operational Value</span></div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-m"></div>In progress</div>
-      <div class="num-big">5&rarr;1</div>
-      <div class="num-label">Event card variants consolidated into one canonical component</div>
-      <div class="num-context">Five isolated card variants &mdash; each maintained separately, each requiring its own design and engineering changes &mdash; replaced by a single configurable model. One change now propagates across all surfaces. Reduced time-to-market and eliminated a class of parallel maintenance debt invisible to leadership until it was quantified.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-m"></div>In progress</div>
-      <div class="num-big">9 Templates</div>
-      <div class="num-label">Market display architecture &mdash; all surfaces governed</div>
-      <div class="num-context">9 clearly named, component-agnostic templates define every product surface. Replaced an ad-hoc approach with a shared architectural language across design, engineering, and product. Persistent right-hand panel on web is one output of this architecture &mdash; the template model is the structural change.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-m"></div>In progress</div>
-      <div class="num-big">4&rarr;1</div>
-      <div class="num-label">Interaction model consolidated &mdash; fewer states, fewer defects</div>
-      <div class="num-context">Four separate interaction lanes &mdash; each with their own conditional states and error edge cases &mdash; being consolidated into a single unified model. Fewer states means fewer defects, faster QA, and a more predictable experience across bet types and markets. Operational cost reduction framed as a design decision.</div>
-    </div>
-
-    <div class="num-card reveal">
-      <div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div>
-      <div class="num-big">0&rarr;12</div>
-      <div class="num-label">Product initiatives driven by design in 3 quarters</div>
-      <div class="num-context">Design was not writing product initiatives. Three quarters of stakeholder influence work &mdash; hero journey surveys, structured research, cross-functional workshops writing from real user problems &mdash; shifted design from delivery function to roadmap contributor. 12 product initiatives in, more in pipeline.</div>
-    </div>
-
-  </div>
-
-<!-- CONDENSED NUMBERS -->
-<div class="short-only" style="background:var(--ink2)">
-  <div class="num-grid">
-    <div class="row-label"><span class="rl-icon">&#x1F4C8;</span><span class="rl-text">Commercial Influence</span></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">2&times;</div><div class="num-label">Product surface usage &mdash; placement change, no feature work</div><div class="num-context">Repositioning alone doubled usage. Commercial case built from production data.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-m"></div>Modelled</div><div class="num-big">4&times;</div><div class="num-label">Product surface usage &mdash; next phase target</div><div class="num-context">Surface expansion + behavioural nudge. Benchmarked against external A/B data.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-m"></div>Modelled</div><div class="num-big">48&times;</div><div class="num-label">Efficiency advantage over alternative build</div><div class="num-context">~10 story points vs ~60. Decision changed after financial triage.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-b"></div>Benchmarked</div><div class="num-big">80&ndash;85%</div><div class="num-label">Engagement in positions 1&ndash;2 regardless of total shown</div><div class="num-context">Used to reduce 7&ndash;8 options to 3&ndash;4. UX, performance, commercial argument in one.</div></div>
-    <div class="row-label"><span class="rl-icon">&#x2699;&#xFE0F;</span><span class="rl-text">Operating Model &amp; Delivery</span></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">1 Qtr</div><div class="num-label">Design ahead of engineering &mdash; sustained</div><div class="num-context">Up from 2 weeks. Dual-track model protects pipeline while current work ships.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">Full system</div><div class="num-label">Design operating model built from scratch</div><div class="num-context">3-lane delivery, quality gates, production impact loop, async protocol. Adopted org-wide.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">&ndash;20%</div><div class="num-label">Handover time reduced</div><div class="num-context">Design active through build. Exploration separated from build-ready work.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">First</div><div class="num-label">Accessibility embedded in Acceptance Criteria</div><div class="num-context">A11y as a delivery gate, not a retro audit. Targeting 50% app coverage.</div></div>
-    <div class="row-label"><span class="rl-icon">&#x1F4CA;</span><span class="rl-text">Measurement &amp; Systems Architecture</span></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">L0&ndash;L3</div><div class="num-label">Depth-stratified measurement framework</div><div class="num-context">Surface taxonomy by navigation depth. Separates surface from module attribution. Reusable across any product vertical.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">5 pillars</div><div class="num-label">Campaign engine &mdash; engineering once, operated forever</div><div class="num-context">Engineering layer built once. Campaign assembly by non-technical team. Zero code per campaign.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">Decision Map</div><div class="num-label">Design authority held at exec level</div><div class="num-context">Four positions held in writing. Scope trade-off rule enforced.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">9 templates</div><div class="num-label">Surface architecture governing all product interfaces</div><div class="num-context">Replaced ad-hoc approach. Shared architectural language across design, engineering, product.</div></div>
-    <div class="row-label"><span class="rl-icon">&#x1F465;</span><span class="rl-text">Research &amp; Org Capability</span></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">10+</div><div class="num-label">Research studies &mdash; capability built from zero</div><div class="num-context">First structured research program. Cross-market platform agreement before launch. 100+ participants per study.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">100+</div><div class="num-label">Participants per study &mdash; consistent across markets</div><div class="num-context">Shared platform agreed before any study launched. Infrastructure first, scale followed.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-b"></div>Benchmarked</div><div class="num-big">25%</div><div class="num-label">Users engaging with primary conversion surface</div><div class="num-context">Data existed &mdash; the work was making it visible and actionable.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-t"></div>Team impact</div><div class="num-big">9</div><div class="num-label">Hero journeys &rarr; product initiatives</div><div class="num-context">Survey, 3 workshops, real problems. Design drove the backlog for the first time.</div></div>
-    <div class="row-label"><span class="rl-icon">&#x26A1;</span><span class="rl-text">AI &amp; Workflow Automation</span></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">4&ndash;6 hrs</div><div class="num-label">Admin time reclaimed weekly &mdash; across 3 design managers</div><div class="num-context">WoW checks, Confluence updates, stakeholder summaries automated. Managers back to design work.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">2&ndash;3 days</div><div class="num-label">Research cycle cut &mdash; build to synthesised findings</div><div class="num-context">AI builds the study, analyses CSV output. Days of manual review cut to hours. Human validation retained.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">&ndash;3 steps</div><div class="num-label">Manual steps removed from design completion flow</div><div class="num-context">Artefact check, stakeholder summary, CSV interpretation automated. Jira/Confluence AI trained on team standards.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-m"></div>Modelled</div><div class="num-big">Cross-study</div><div class="num-label">Research compounding across initiatives by surface</div><div class="num-context">Every product initiative will surface relevant research from studies touching the same area.</div></div>
-    <div class="row-label"><span class="rl-icon">&#x1F6E3;&#xFE0F;</span><span class="rl-text">Pipeline &mdash; Commercial &amp; Operational Value</span></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-m"></div>In progress</div><div class="num-big">5&rarr;1</div><div class="num-label">Component variants into one canonical model</div><div class="num-context">Five isolated variants replaced by one configurable model. Changes propagate across all surfaces.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-m"></div>In progress</div><div class="num-big">9 templates</div><div class="num-label">Surface architecture &mdash; all interfaces governed</div><div class="num-context">Component-agnostic templates replacing ad-hoc surface approach.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-m"></div>In progress</div><div class="num-big">4&rarr;1</div><div class="num-label">Interaction model lanes consolidated</div><div class="num-context">Fewer states, fewer defects, faster QA. Operational cost reduction as architecture decision.</div></div>
-    <div class="num-card"><div class="num-tag"><div class="num-tag-dot dot-d"></div>Delivered</div><div class="num-big">0&rarr;12</div><div class="num-label">Product initiatives driven by design in 3 quarters</div><div class="num-context">Hero journeys, workshops, real problems. Design now drives the backlog.</div></div>
-  </div>
-</div>
-</section>
-
-<!-- LEADERSHIP -->
-<section class="leadership" id="leadership">
-  <div class="lp-intro reveal">
-    <h2>Proof of leadership,<br>not just strategy</h2>
-    <p>Head of Design roles ask whether you can lead people, build systems, and hold a position under pressure &mdash; not just own a product surface. Here is the direct answer.</p>
-  </div>
-  <div class="lp-grid full-only">
-    <div class="lp-card reveal">
-      <div class="lp-num">20+</div>
-      <div class="lp-label">Designers mentored</div>
-      <div class="lp-desc">Across regulated digital products, infrastructure, and wagering. Multiple promotions to Senior and Lead roles. Skill matrices, tailored progression plans, and structured performance assessments run against defined benchmarks &mdash; not just annual reviews.</div>
-    </div>
-    <div class="lp-card reveal">
-      <div class="lp-num">0&rarr;1</div>
-      <div class="lp-label">Design operating system &mdash; not just templates</div>
-      <div class="lp-desc">At both my current role and NBN I arrived without delivery infrastructure. What I built was a complete operating model: Jira-first source of truth, 3-ticket standard, dual-track swimlanes, Gate A/B/C checkpoints, Stage 4 production impact loop, and an async protocol across AU/SE/FR/RO timezones. Adopted org-wide. Now the default way design work moves.</div>
-    </div>
-    <div class="lp-card reveal">
-      <div class="lp-num">3</div>
-      <div class="lp-label">Delivery swimlanes introduced</div>
-      <div class="lp-desc">Discovery, Design Delivery, and Dev Support &mdash; a structured ticket model giving engineering, product, and design shared maturity expectations across the pipeline. Reduced handover friction and made design work visible to leadership at the right granularity.</div>
-    </div>
-    <div class="lp-card reveal">
-      <div class="lp-num">6</div>
-      <div class="lp-label">Regulated markets governed simultaneously</div>
-      <div class="lp-desc">GB, FR, RO, NL and beyond. Each with different regulatory constraints. Maintained a single design direction while adapting research framing, ACs, and feature scope per jurisdiction &mdash; without slowing delivery cadence.</div>
-    </div>
-    <div class="lp-card reveal">
-      <div class="lp-num">Held</div>
-      <div class="lp-label">Design authority on commercial decisions &mdash; with numbers</div>
-      <div class="lp-desc">On Popular product builder, the business didn&rsquo;t want the social proof counter. I presented the modelling &mdash; product engagement data across 80+ matches, projected revenue uplift, 48&times; story point efficiency vs the last comparable build &mdash; triaged against financials until the decision changed. On the FR launch, a formal Decision Map to Heads of and Exec held four design positions in writing. Scope-for-scope trade rule enforced: if something is added, something else is removed or the date moves.</div>
-    </div>
-    <div class="lp-card reveal">
-      <div class="lp-num">0&rarr;12</div>
-      <div class="lp-label">product initiatives driven by design in 3 quarters &mdash; from none</div>
-      <div class="lp-desc">Design was not writing product initiatives. After 3 quarters of stakeholder influence work &mdash; hero journey mapping, structured research, cross-functional workshops &mdash; design now drives 12 product initiatives from real user problems. The shift from order-taker to roadmap contributor, measurable.</div>
-    </div>
-    <div class="lp-card reveal">
-      <div class="lp-num">0</div>
-      <div class="lp-label">Team turnover during app redesign</div>
-      <div class="lp-desc">Full-scale app redesign at Tabcorp under a fixed launch deadline across multiple squads. Zero team turnover &mdash; maintained morale, output quality, and cross-squad alignment throughout a high-pressure multi-month programme.</div>
-    </div>
-  </div>
-  <div class="lp-map reveal full-only">
-    <div class="lp-map-title">Designers are the glue &mdash; this is what that looks like in practice</div>
-    <div class="lp-layers">
-      <div class="lp-layer"><div class="layer-title">Customer layer</div><ul class="layer-items"><li>User researchers</li><li>CRM teams</li><li>UX specialists</li><li>Unmoderated / A/B testing</li><li>Behavioural analytics</li></ul></div>
-      <div class="lp-layer"><div class="layer-title">Commercial layer</div><ul class="layer-items"><li>Heads of Growth</li><li>Product leadership</li><li>Analytics / metrics teams</li><li>CRM strategy</li><li>Revenue modelling</li></ul></div>
-      <div class="lp-layer"><div class="layer-title">Technical layer</div><ul class="layer-items"><li>Back-end engineering</li><li>BFF / API teams</li><li>CMS / platform architects</li><li>Firebase / feature flags</li><li>Tech feasibility sessions</li></ul></div>
-      <div class="lp-layer"><div class="layer-title">Risk layer</div><ul class="layer-items"><li>Compliance teams</li><li>Regulatory advisors</li><li>Responsible Gambling</li><li>Legal / market requirements</li><li>Research framing for sign-off</li></ul></div>
-    </div>
-  </div>
-
-<!-- CONDENSED LEADERSHIP -->
-<div class="proof-lines short-only">
-  <div class="proof-line"><div class="pl-num">0&rarr;1</div><div class="pl-text"><strong>Design operating system built from scratch &mdash; twice, adopted twice.</strong>3-lane delivery, quality gates, production impact loop. Engineering and product planned differently because of it.</div></div>
-  <div class="proof-line"><div class="pl-num">Held</div><div class="pl-text"><strong>Design authority on commercial decisions &mdash; with numbers.</strong>Revenue case built, triaged against financials, four positions held in writing at exec level.</div></div>
-  <div class="proof-line"><div class="pl-num">0&rarr;12</div><div class="pl-text"><strong>Product initiatives driven by design in 3 quarters &mdash; from none.</strong>Hero journeys, workshops, real problems. Design now drives the backlog.</div></div>
-  <div class="proof-line"><div class="pl-num">20+</div><div class="pl-text"><strong>Designers mentored across three organisations &mdash; multiple promotions to Senior and Lead.</strong>Zero turnover during a full platform redesign under a fixed deadline.</div></div>
-</div>
-</section>
-
-<!-- APPROACH -->
-<section class="approach" id="approach">
-  <h2 class="approach-heading reveal">How I lead</h2>
-  <p class="approach-sub reveal full-only">Four principles that run through everything above &mdash; and explain why the work holds up across different domains.</p>
-  <div class="approach-grid full-only">
-    <div class="ap-card reveal">
-      <div class="ap-num">01</div>
-      <div class="ap-title">Connect the dots between business units who don&rsquo;t naturally talk to each other</div>
-      <p class="ap-body">I see design as the glue between commercial strategy, technical delivery, customer behaviour, and compliance. None of those teams have the same language or the same incentives &mdash; and most of the time, <strong>nobody is connecting what they know into a single product direction</strong>. That&rsquo;s the job. Not just running workshops, but synthesising what comes out of them into something engineering can build and leadership can stand behind.</p>
-    </div>
-    <div class="ap-card reveal">
-      <div class="ap-num">02</div>
-      <div class="ap-title">Take things from 0 to 1 in real environments, not ideal ones</div>
-      <p class="ap-body">The best design work I&rsquo;ve done has happened inside constraints &mdash; regulatory, technical, organisational. I don&rsquo;t wait for the perfect conditions. I work out <strong>the smallest thing that can go live and prove value</strong>, phase the rest, and use each release to generate the evidence that earns the next one. A/B tests, overnight unmoderated studies, staged rollouts &mdash; the method fits the environment, not the textbook.</p>
-    </div>
-    <div class="ap-card reveal">
-      <div class="ap-num">03</div>
-      <div class="ap-title">Let the evidence earn the next phase</div>
-      <p class="ap-body">I don&rsquo;t pitch big design visions and ask for trust. I <strong>design the first phase to generate the data that justifies the second</strong>. When stakeholders see real metrics moving &mdash; conversion, retention, revenue, operational cost &mdash; the conversation shifts from &ldquo;should we do this&rdquo; to &ldquo;how fast can we scale it.&rdquo; That&rsquo;s when design gets a real seat at the table.</p>
-    </div>
-    <div class="ap-card reveal">
-      <div class="ap-num">04</div>
-      <div class="ap-title">Build the measurement model before the product ships</div>
-      <p class="ap-body">I don&rsquo;t wait for analytics to tell me what to track. I define the surface taxonomy, the friction events to instrument, and the conversion logic per bet type <strong>before the first sprint starts</strong>. Design decisions should generate evidence &mdash; but only if you set up the measurement architecture in advance. That&rsquo;s what makes the next decision faster and the next proposal harder to dismiss.</p>
-    </div>
-  </div>
-
-<!-- CONDENSED APPROACH -->
-<div class="approach-pills short-only" style="background:var(--ink)">
-  <div class="ap-pill"><span>01</span>Connect the dots between business units who don&rsquo;t naturally talk to each other</div>
-  <div class="ap-pill"><span>02</span>Take things from 0 to 1 in real environments, not ideal ones</div>
-  <div class="ap-pill"><span>03</span>Let the evidence earn the next phase</div>
-  <div class="ap-pill"><span>04</span>Build the measurement model before the product ships</div>
-</div>
-</section>
-
-<!-- HISTORY -->
-<section class="history" id="history">
-  <div class="eyebrow-line reveal"><span></span>Work History</div>
-  <h2 class="history-heading reveal">CAREER</h2>
-  <p class="history-sub reveal">Detail for the conversation &mdash; enough to verify the numbers above and generate the right questions.</p>
-
-  <div class="job reveal full-only">
-    <div class="job-meta">
-      <div class="job-period">2025 &ndash; Present</div>
-      <div class="job-co">Kindred Group &middot; FDJ United</div>
-      <div class="job-title">Product Design Manager</div>
-    </div>
-    <div class="job-body">
-      <h3 class="job-headline">Design operating system, measurement architecture, and commercial design across a global regulated digital product</h3>
-      <div class="job-context">Six regulated markets &middot; Transaction flow &middot; product builder &middot; Promotions Engine &middot; Analytics Framework &middot; Event Cards &middot; Distributed international team (AU, SE, FR, RO)</div>
-      <div class="job-cols">
-        <div class="job-col">
-          <div class="job-col-label">Commercial &amp; Product</div>
-          <ul class="job-col-items">
-            <li>product builder placement change delivered <strong>2&times; usage increase</strong>. Next phase designed at 4&times; via event page expansion and social proof mechanism &mdash; business case from production data, 48&times; more efficient per story point than comparable widget build</li>
-            <li>Social proof counter: challenged business pushback with <strong>Betfair A/B result (+7% CTR, 96% confidence)</strong> &mdash; formal decision review document separating value, implementation, and prioritisation questions</li>
-            <li>Promotions engine: <strong>five-pillar architecture</strong> removing engineering from every new campaign after initial token build &mdash; live across GB, FR, RO, NL</li>
-            <li>FR market launch: formal <strong>Decision Map to Heads of and Exec</strong> holding single card template, MoTD vertical, density-via-token &mdash; scope-for-scope trade rule documented and enforced</li>
-            <li>Homepage reframed as conversion surface: <strong>25% product engagement, 15% bet placement</strong> from analytics evidence alone</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">Operating Model &amp; Systems</div>
-          <ul class="job-col-items">
-            <li>Built full design operating model from scratch: <strong>Jira-first, Epic to 3-ticket standard, dual-track swimlanes, Gate A/B/C, Stage 4 production impact loop</strong></li>
-            <li>Design runs <strong>one full quarter ahead of engineering</strong>, up from 2 weeks on arrival &mdash; <strong>&ndash;20% handover time</strong>, fewer production defects</li>
-            <li>Authored <strong>depth-stratified analytics framework</strong> (L0&ndash;L3 taxonomy, Template vs Widget attribution, Bet Type Capability Matrix, friction event taxonomy) &mdash; handed to Experience Analytics as the instrumentation brief</li>
-            <li>Fluent across API layers, CMS platforms, and feature flag infrastructure &mdash; in tech planning rooms before architecture is locked</li>
-            <li>First <strong>WCAG a11y in Acceptance Criteria</strong> across the product &mdash; targeting 50% app coverage</li>
-            <li><strong>AI workflow automation</strong> &mdash; Jira/Confluence integrations configured via terminal and trained on team context; automated WoW compliance checks and stakeholder summaries; research synthesis from CSV exports triaged to product initiatives</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">People &amp; Research</div>
-          <ul class="job-col-items">
-            <li>Distributed team managed (Lead + Senior designers) &mdash; skill matrices, progression frameworks, design-ahead rhythm</li>
-            <li>Spearheaded the <strong>first structured research program for UK regulated digital product</strong> &mdash; 10+ unmoderated studies (100+ participants each) launched in year one. Drove cross-market agreement on Maze as the shared testing platform before any study launched</li>
-            <li><strong>Multiple studies including n=166</strong> on Related Bets placement &mdash; comprehension failure rate reframed as RG concern, escalated to stakeholders with formal recommendation</li>
-            <li>Survey with Trading, Ops &amp; Risk teams identified <strong>9 hero journeys</strong> &mdash; 3 workshops (3 journeys each) wrote product initiatives from real user problems. First time design drove product initiatives for this platform</li>
-            <li>AI tooling embedded across documentation, synthesis, and stakeholder communication</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job-tags"><span class="jtag">iGaming</span><span class="jtag">DesignOps</span><span class="jtag">Analytics Framework</span><span class="jtag">a11y</span><span class="jtag">Regulated Markets</span><span class="jtag">BFF / Back-end</span><span class="jtag">Promotions Engine</span><span class="jtag">AI Workflow Automation</span></div>
-    </div>
-  </div>
-
-  <div class="job reveal full-only">
-    <div class="job-meta">
-      <div class="job-period">2023 &ndash; 2025</div>
-      <div class="job-co">NBN Co</div>
-      <div class="job-title">Lead Digital CX Designer</div>
-    </div>
-    <div class="job-body">
-      <h3 class="job-headline">Built the design practice for Australia&rsquo;s national broadband network</h3>
-      <div class="job-context">Token design system &middot; Journey benchmarking &middot; B2B2C ISP/RSP &middot; Technology, Product, CX, Marketing</div>
-      <div class="job-cols">
-        <div class="job-col">
-          <div class="job-col-label">Commercial</div>
-          <ul class="job-col-items">
-            <li>DSAT <strong>25% &rarr; 19%</strong> by redesigning key digital touchpoints and aligning UX with CX priorities</li>
-            <li>Key contributor to Product Playbook &mdash; personalisation incentives and API triage for ISP/RSP B2B2C journeys</li>
-            <li>Most Sparks awarded in the cohort for business impact and cross-team leadership</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">Technical</div>
-          <ul class="job-col-items">
-            <li>Token-based design system &mdash; <strong>+25% delivery speed, &ndash;50% inconsistencies</strong>, component changes from two sprints to hours</li>
-            <li>Python script audited all CSS colors &mdash; <strong>200+ variants against 6 core colors</strong>, used to secure stakeholder buy-in</li>
-            <li>Embedded design into Technology Feasibility Studies &mdash; influencing direction at the planning layer</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">Customer</div>
-          <ul class="job-col-items">
-            <li>Benchmarked 4 customer lifecycle journeys &mdash; uncovered <strong>40% task completion rate</strong></li>
-            <li>Ease-of-use score lifted <strong>3.5 &rarr; 5/5</strong> on NBN installation journey by pivoting within CMS constraints</li>
-            <li>External research partner oversight &mdash; briefed, managed, and synthesised into internal roadmap</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job-tags"><span class="jtag">Design System</span><span class="jtag">Telco</span><span class="jtag">WCAG</span><span class="jtag">Journey Benchmarking</span><span class="jtag">B2B2C</span><span class="jtag">Python</span></div>
-    </div>
-  </div>
-
-  <div class="job reveal full-only">
-    <div class="job-meta">
-      <div class="job-period">2019 &ndash; 2023</div>
-      <div class="job-co">Tabcorp</div>
-      <div class="job-title">Lead / Senior Product Designer</div>
-    </div>
-    <div class="job-body">
-      <h3 class="job-headline">Design leadership across Australia&rsquo;s largest wagering company</h3>
-      <div class="job-context">Multi-squad &middot; App redesign &middot; Racing Feeds &middot; ARPU improvement &middot; Figma org migration</div>
-      <div class="job-cols">
-        <div class="job-col">
-          <div class="job-col-label">Commercial</div>
-          <ul class="job-col-items">
-            <li>Content surface repositioning: <strong>video engagement +185%, curated selections 10&times;, editorial content +385%</strong> post-repositioning</li>
-            <li>Contextual data feature: <strong>~20% revenue-per-user increase</strong> in targeted segment by surfacing stats at peak decision intent</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">Technical</div>
-          <ul class="job-col-items">
-            <li>Scaled <strong>Figma company-wide</strong> &mdash; replaced Sketch, InVision, Miro; standardised tooling and governance</li>
-            <li>Staged rollout process (research &rarr; prototype &rarr; production) defined and implemented across all squads</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">People</div>
-          <ul class="job-col-items">
-            <li>Full-scale app redesign under fixed deadline &mdash; <strong>zero team turnover</strong> across multiple squads</li>
-            <li>MoSCoW and SWOT used to resolve competing roadmap priorities across squad leads without escalation</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job-tags"><span class="jtag">Wagering</span><span class="jtag">ARPU</span><span class="jtag">App Redesign</span><span class="jtag">Figma Org</span><span class="jtag">Multi-squad</span><span class="jtag">A/B Testing</span></div>
-    </div>
-  </div>
-
-  <div class="job reveal full-only">
-    <div class="job-meta">
-      <div class="job-period">2012 &ndash; 2019</div>
-      <div class="job-co">FoodMatters &middot; Canstar &middot; Orange Digital</div>
-      <div class="job-title">Lead / Senior Designer</div>
-    </div>
-    <div class="job-body">
-      <h3 class="job-headline">Conversion, acquisition, and agency design across health, fintech, and retail</h3>
-      <div class="job-cols">
-        <div class="job-col">
-          <div class="job-col-label">FoodMatters &middot; Gaia (2016&ndash;2019)</div>
-          <ul class="job-col-items">
-            <li><strong>+25% mobile conversions</strong> &mdash; platform redesign and SVD product. Platform acquired by Gaia Inc.</li>
-            <li>A/B testing across every funnel &mdash; design and copy congruency from top-of-funnel to conversion drove highest rates</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">Canstar (2019&ndash;2020)</div>
-          <ul class="job-col-items">
-            <li>Improved outbound CTR with Head of Optimisation &mdash; revenue-tied UX experiments</li>
-            <li>GA, Evolv/Ascend, Hotjar used for data analysis and decision support</li>
-          </ul>
-        </div>
-        <div class="job-col">
-          <div class="job-col-label">Orange Digital (2012&ndash;2016)</div>
-          <ul class="job-col-items">
-            <li>18-month credit union redesign &mdash; branding, UX, retail, and in-store experience</li>
-            <li>RACQ, Your Town, National Tiles &mdash; executive stakeholder collaboration</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job-tags"><span class="jtag">SaaS</span><span class="jtag">A/B Testing</span><span class="jtag">Conversion</span><span class="jtag">Financial Services</span><span class="jtag">Agency</span></div>
-    </div>
-  </div>
-
-<!-- CONDENSED TIMELINE -->
-<div class="timeline short-only">
-  <div class="tl-item">
-    <div><div class="tl-period">2025 &ndash; Present</div><div class="tl-co">Kindred Group &middot; FDJ United</div><div class="tl-role">Product Design Manager</div></div>
-    <div>
-      <div class="tl-headline">Design operating system, platform architecture, and commercial influence across a global regulated product</div>
-      <ul class="tl-bullets">
-        <li>Built full operating model from scratch &mdash; 3-lane delivery, quality gates, design running <strong>1 quarter ahead of engineering</strong></li>
-        <li>Product surface repositioning delivered <strong>2&times; usage increase</strong>; next phase modelled at 4&times;. Business case from production data, financial triage</li>
-        <li><strong>9 component-agnostic templates</strong> govern all product surfaces; 5 variants consolidated to 1 canonical model</li>
-        <li>Spearheaded <strong>first structured research program</strong> &mdash; 10+ studies, 100+ participants each; cross-market platform agreement</li>
-        <li><strong>0&rarr;12 product initiatives</strong> driven by design in 3 quarters; AI workflow automation saving <strong>4&ndash;6 hrs/week</strong> across managers</li>
-      </ul>
-      <div class="tl-tags"><span class="jtag">Platform Thinking</span><span class="jtag">DesignOps</span><span class="jtag">Measurement Framework</span><span class="jtag">Commercial Design</span><span class="jtag">AI Automation</span></div>
-    </div>
-  </div>
-  <div class="tl-item">
-    <div><div class="tl-period">2023 &ndash; 2025</div><div class="tl-co">NBN Co</div><div class="tl-role">Lead Digital CX Designer</div></div>
-    <div>
-      <div class="tl-headline">Built the design practice for Australia&rsquo;s national broadband infrastructure company</div>
-      <ul class="tl-bullets">
-        <li>Token-based design system &mdash; <strong>+25% delivery speed, &ndash;50% inconsistencies</strong>; component changes from two sprints to hours</li>
-        <li>Customer dissatisfaction reduced from <strong>25% to 19%</strong> by redesigning key digital touchpoints</li>
-        <li>Benchmarked 4 lifecycle journeys &mdash; revealed <strong>40% task completion rate</strong>; ease-of-use lifted 3.5&rarr;5/5</li>
-      </ul>
-      <div class="tl-tags"><span class="jtag">Design System</span><span class="jtag">Token Architecture</span><span class="jtag">B2B2C</span><span class="jtag">Infrastructure</span></div>
-    </div>
-  </div>
-  <div class="tl-item">
-    <div><div class="tl-period">2019 &ndash; 2023</div><div class="tl-co">Tabcorp</div><div class="tl-role">Lead / Senior Product Designer</div></div>
-    <div>
-      <div class="tl-headline">Design leadership across Australia&rsquo;s largest consumer platform</div>
-      <ul class="tl-bullets">
-        <li>Content surface repositioning: <strong>video engagement +185%, curated selections 10&times;, editorial +385%</strong></li>
-        <li>Contextual data feature: <strong>~20% revenue-per-user increase</strong> in targeted segment</li>
-        <li>Full platform redesign under fixed deadline &mdash; <strong>zero team turnover</strong> across multiple squads</li>
-      </ul>
-      <div class="tl-tags"><span class="jtag">Consumer Platform</span><span class="jtag">Multi-squad</span><span class="jtag">ARPU</span><span class="jtag">Full Redesign</span></div>
-    </div>
-  </div>
-  <div class="tl-item">
-    <div><div class="tl-period">2012 &ndash; 2019</div><div class="tl-co">FoodMatters &middot; Canstar &middot; Orange Digital</div><div class="tl-role">Lead / Senior Designer</div></div>
-    <div>
-      <div class="tl-headline">Conversion, acquisition, and agency design across health, fintech, and retail</div>
-      <ul class="tl-bullets">
-        <li><strong>+25% mobile conversions</strong> &mdash; platform redesign and subscription product. Acquired by Gaia Inc.</li>
-        <li>Revenue-tied UX experiments at Canstar &mdash; improved outbound CTR with Head of Optimisation</li>
-        <li>18-month credit union redesign &mdash; branding, UX, retail, and in-store experience</li>
-      </ul>
-      <div class="tl-tags"><span class="jtag">SaaS</span><span class="jtag">Conversion</span><span class="jtag">Financial Services</span><span class="jtag">Agency</span></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-inner reveal">
-    <h2 class="contact-big">If this resonates,<br><em>let&rsquo;s go deeper.</em></h2>
-    <p class="contact-note">The numbers on this page are a starting point. The work behind them &mdash; the methodology, the stakeholder conversations, the decisions that didn&rsquo;t make the page &mdash; is a better conversation in person than on a screen.</p>
-    <p class="contact-note" style="margin-top:0;margin-bottom:2.5rem;">Case studies, process detail, and work samples are available on request. I&rsquo;d rather walk through them with context than leave them unattended on a page.</p>
-    <div class="contact-links">
-      <a href="mailto:matiascassella@gmail.com" class="btn btn-g">matiascassella@gmail.com</a>
-      <a href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" class="btn btn-w">LinkedIn</a>
-    </div>
-    <p style="margin-top:2rem;font-size:.78rem;color:rgba(255,255,255,.22);letter-spacing:.06em;">Brisbane &middot; Sydney &middot; Remote &middot; UAE open</p>
-    <p style="margin-top:.5rem;font-size:.75rem;color:rgba(255,255,255,.16);letter-spacing:.06em;">Australian &middot; Argentine &middot; Italian citizenship &mdash; eligible to work in AU and EU &middot; open to relocation</p>
-  </div>
-</section>
-
-<footer>
-  <p>&copy; 2026 Matias Rodriguez</p>
-  <p>Brisbane &middot; Sydney &middot; Remote</p>
-</footer>
-
-<script>
-const io = new IntersectionObserver(entries => {
-  entries.forEach((e,i) => {
-    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*55);io.unobserve(e.target)}
-  });
-},{threshold:.07});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-window.addEventListener('scroll', () => {
-  document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
+<title>Matias Rodriguez, product design leader</title>
+<meta name="description" content="Matias Rodriguez brings teams together around the problem nobody owns and turns it into an outcome. Product Design Manager at Kindred Group (FDJ United).">
+<meta property="og:title" content="Matias Rodriguez, product design leader">
+<meta property="og:description" content="Find the gap, prove it with numbers, build the system. The same move at Tabcorp, NBN Co and Kindred, at a bigger scale each time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matiasux.com/">
+<meta property="og:site_name" content="Matias Rodriguez">
+<meta property="og:image" content="https://matiasux.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matias Rodriguez, product design leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://matiasux.com/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="anim"</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Matias Rodriguez","url":"https://matiasux.com/","image":"https://matiasux.com/matias-rodriguez.jpg","jobTitle":"Product Design Manager","worksFor":{"@type":"Organization","name":"Kindred Group (FDJ United)"},"address":{"@type":"PostalAddress","addressLocality":"Brisbane","addressCountry":"AU"},"sameAs":["https://linkedin.com/in/matias-rodriguez-cassella-25172a2b"]}
 </script>
+</head>
+<body data-depth="3">
+<a class="skip" href="#brief">Skip to the brief</a>
+<div class="page">
 
-<!-- SKIP LINK -->
-<a class="skip-link" href="#numbers">Skip to main content</a>
+  <header class="bar">
+    <a class="bar-name" href="#top">Matias Rodriguez</a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="#glue" data-need="2">Story</a>
+      <a href="#decisions" data-need="2">Work</a>
+      <a href="#career" data-need="2">Career</a>
+      <a href="#function" data-need="3">Approach</a>
+      <a href="#ledger" data-need="3">Numbers</a>
+    </nav>
+    <div class="bar-right">
+      <div class="seg" role="group" aria-label="Reading time">
+        <button type="button" data-set-depth="1" aria-pressed="false">30 sec</button>
+        <button type="button" data-set-depth="2" aria-pressed="false">5 min</button>
+        <button type="button" data-set-depth="3" aria-pressed="true">15 min</button>
+      </div>
+      <a class="btn btn-k btn-sm bar-email" href="mailto:matiascassella@gmail.com">Email Matias</a>
+    </div>
+  </header>
 
-<!-- MODE SWITCHER -->
-<div class="mode-switcher" role="group" aria-label="Reading mode" id="modeSwitcher">
-  <div class="mode-switcher-track" aria-hidden="true"></div>
-  <button class="mode-btn" id="btnTime" aria-pressed="true" aria-label="I have time — show full detail" tabindex="0">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 2"/></svg>
-    I have time
-  </button>
-  <div class="mode-divider" aria-hidden="true"></div>
-  <button class="mode-btn" id="btnRush" aria-pressed="false" aria-label="I'm in a rush — show highlights only" tabindex="0">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/><path d="M3 4h4M3 12h4" opacity=".45"/></svg>
-    I'm in a rush
-  </button>
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="wrap hero">
+      <div class="hero-text">
+        <p class="hero-name">Matias Rodriguez, Brisbane</p>
+        <h1>I bring <span class="kw">teams</span> together around the <span class="kw">problem</span> nobody owns, and turn it into an <span class="kw">outcome</span>.</h1>
+        <p class="lede">Product Design Manager at Kindred Group (FDJ United). For 15+ years I have made the same move at a bigger scale each time: find the gap, prove it with numbers, then build the system so the team can deliver it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-k" href="mailto:matiascassella@gmail.com">Email Matias</a>
+          <a class="btn" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+          <button type="button" class="btn" id="copyBtn">Copy summary for a hiring manager</button>
+        </div>
+        <div class="sumbox" id="sumbox">
+          <label for="sumtext" class="small">Copying was blocked by your browser. Select the text below and copy it.</label>
+          <textarea id="sumtext" readonly></textarea>
+        </div>
+        <p class="hero-short">Short on time? <button type="button" class="linklike" data-set-depth="1">Read the 30 second version</button></p>
+      </div>
+      <img class="portrait" src="matias-rodriguez.jpg" fetchpriority="high" decoding="async" alt="Portrait of Matias Rodriguez" width="480" height="600">
+    </section>
+
+    <!-- THE ARC -->
+    <section class="wrap arc" id="brief">
+      <h2>The same move, at a bigger scale each time</h2>
+      <div class="bento">
+        <article class="bc bc-4 reveal" data-replay>
+          <p class="bc-k">Tabcorp, 2019 to 2023</p>
+          <h3 class="bc-h">One app</h3>
+          <p class="bc-t">Rebuilt the TAB app from scratch with three direct reports. Same products, better basics.</p>
+          <p class="bc-n"><span class="fig" data-from="2" data-to="4.5" data-dec="1">4.5</span><span class="bc-unit">stars, up from 2</span></p>
+          <div class="bc-chart" aria-hidden="true"><span class="rating"><span class="rating-row"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></span><span class="rating-fill"><span class="rating-row"><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span><span class="star"></span></span></span></span></div>
+          <p class="res-meta"><span class="g d">Delivered</span><a class="bc-link" href="cases/tab-app-rebuild.html">Read the case</a></p>
+        </article>
+        <article class="bc bc-4 reveal" data-replay>
+          <p class="bc-k">NBN Co, 2023 to 2025</p>
+          <h3 class="bc-h">One practice</h3>
+          <p class="bc-t">Built the design practice for Australia's national broadband network, with a token-based design system underneath it.</p>
+          <p class="bc-n"><span class="fig" data-from="25" data-to="19" data-suf="%">19%</span><span class="bc-unit">dissatisfaction, down from 25%</span></p>
+          <div class="bc-chart meter" aria-hidden="true">
+            <span class="meter-l before" style="left:83.3%">Before 25%</span>
+            <div class="meter-t"><i class="ghost" style="--w:83.3%"></i><i class="now" style="--w:63.3%"></i></div>
+            <span class="meter-l after" style="left:63.3%">After 19%</span>
+          </div>
+          <p class="res-meta"><span class="g d">Delivered</span></p>
+        </article>
+        <article class="bc bc-4 now reveal" data-replay>
+          <p class="bc-k">Kindred Group, 2025 to now</p>
+          <h3 class="bc-h">Six markets</h3>
+          <p class="bc-t">Running design for a sportsbook and its trading platform, with a team in four countries, working up to directors.</p>
+          <p class="bc-n"><span class="fig" data-from="1" data-to="2" data-dec="1" data-suf="&times;">2&times;</span><span class="bc-unit">add-to-betslip rate, from one placement move</span></p>
+          <div class="bc-chart hbars" aria-hidden="true">
+            <div class="hb"><span>Before</span><div class="hb-t"><i style="--w:54%"></i></div><b>under 2%</b></div>
+            <div class="hb on"><span>After</span><div class="hb-t"><i style="--w:100%"></i></div><b>3.5%</b></div>
+          </div>
+          <p class="res-meta"><span class="g d">Delivered</span><a class="bc-link" href="#decisions" data-need="2">See how</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AT A GLANCE -->
+    <section class="wrap block glance-block">
+      <h2>At a glance</h2>
+      <dl class="glance">
+        <div><dt>Role now</dt><dd>Product Design Manager, Kindred Group (FDJ United), 2025 to present</dd></div>
+        <div><dt>Scope</dt><dd>Sportsbook front end and back-office trading platform, in six regulated markets including Great Britain, France, Romania and the Netherlands</dd></div>
+        <div><dt>Team</dt><dd>4 direct reports today, and up to 9 including contractors. Lead and Senior designers across four countries.</dd></div>
+        <div><dt>Works across</dt><dd>Up to directors and down to junior designers. Usually the one connecting the dots between them.</dd></div>
+        <div><dt>People</dt><dd>20+ designers mentored across three organisations, several promoted to Senior and Lead</dd></div>
+        <div><dt>Before this</dt><dd>NBN Co, Tabcorp, FoodMatters (Gaia), Canstar, Orange Digital. 15+ years in total.</dd></div>
+        <div><dt>Based in</dt><dd>Brisbane. Open to Sydney, remote roles and relocation, including the UAE.</dd></div>
+        <div><dt>Work rights</dt><dd>Australian, Argentine and Italian citizen. Eligible to work in Australia and the EU.</dd></div>
+      </dl>
+      <div class="glance-foot">
+        <p class="note">Open to Head of Design and design leadership roles. Every number on this site carries a grade: delivered, modelled, benchmarked or in progress.</p>
+        <button type="button" class="btn btn-sm" id="printBtn">Print or save as PDF</button>
+      </div>
+    </section>
+
+    <div class="stop" id="stop1">
+      <div class="stop-t" aria-hidden="true">0:30</div>
+      <div class="stop-b">
+        <p>That is the brief. If you are screening, you can stop here.</p>
+        <button type="button" class="btn btn-k btn-sm more more-1" data-set-depth="2">Show the 5 minute version</button>
+      </div>
+    </div>
+
+    <!-- THE GLUE -->
+    <section class="wrap block d2" id="glue">
+      <div class="glue">
+        <div>
+          <h2>Design is where the teams meet</h2>
+          <p class="lede">Customer, commercial, technical and risk teams each hold part of the answer, and they rarely share a language or an incentive. My job is to be the glue: get them around the same problem and leave with one direction.</p>
+          <div class="between-grid">
+          <div><strong>Customer</strong><ul><li>User researchers</li><li>CRM teams</li><li>Unmoderated and A/B testing</li><li>Behavioural analytics</li></ul></div>
+          <div><strong>Commercial</strong><ul><li>Heads of growth</li><li>Product leadership</li><li>Analytics teams</li><li>Revenue modelling</li></ul></div>
+          <div><strong>Technical</strong><ul><li>Back-end and API teams</li><li>CMS and platform architects</li><li>Feature flag infrastructure</li><li>Feasibility sessions</li></ul></div>
+          <div><strong>Risk</strong><ul><li>Compliance teams</li><li>Regulatory advisors</li><li>Responsible gambling</li><li>Legal and market requirements</li></ul></div>
+        </div>
+        </div>
+        <svg class="hub reveal" viewBox="0 0 360 236" role="img" aria-label="Design in the middle, connected to customer, commercial, technical and risk teams">
+            <g class="hub-lines"><line x1="180" y1="118" x2="64" y2="46"/><line x1="180" y1="118" x2="296" y2="46"/><line x1="180" y1="118" x2="64" y2="190"/><line x1="180" y1="118" x2="296" y2="190"/></g>
+            <circle class="hub-c" cx="180" cy="118" r="40"/><text class="hub-ct" x="180" y="123" text-anchor="middle">Design</text>
+            <circle class="hub-n" cx="64" cy="46" r="7"/><text class="hub-t" x="64" y="26" text-anchor="middle">Customer</text>
+            <circle class="hub-n" cx="296" cy="46" r="7"/><text class="hub-t" x="296" y="26" text-anchor="middle">Commercial</text>
+            <circle class="hub-n" cx="64" cy="190" r="7"/><text class="hub-t" x="64" y="220" text-anchor="middle">Technical</text>
+            <circle class="hub-n" cx="296" cy="190" r="7"/><text class="hub-t" x="296" y="220" text-anchor="middle">Risk</text>
+          </svg>
+      </div>
+    </section>
+
+    <!-- THE MOVE -->
+    <section class="wrap block d2" id="decisions" style="padding-top:0">
+      <h2>How the move works</h2>
+      <p class="intro lede">Three steps, always in this order. Each one is shown with the work that proves it.</p>
+
+      <div class="chapter">
+        <div class="ch-head">
+          <span class="ch-n" aria-hidden="true">1</span>
+          <h3>Find the gap</h3>
+          <p>The problems worth solving usually sit between teams, which is why nobody owns them. I go looking with the data we already have and with the people who use the product.</p>
+        </div>
+        <div class="ch-body">
+          <article class="tile" data-replay>
+            <div class="thumb reveal" aria-hidden="true"><span class="td"><i class="on" style="--n:0"></i><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i class="on" style="--n:3"></i><i class="on" style="--n:4"></i><i class="on" style="--n:5"></i><i class="on" style="--n:6"></i><i class="on" style="--n:7"></i><i class="on" style="--n:8"></i><i class="on" style="--n:9"></i><i class="on" style="--n:10"></i><i class="on" style="--n:11"></i><i class="on" style="--n:12"></i><i class="on" style="--n:13"></i><i class="on" style="--n:14"></i><i class="on" style="--n:15"></i><i class="on" style="--n:16"></i><i class="on" style="--n:17"></i><i class="on" style="--n:18"></i><i class="on" style="--n:19"></i><i class="on" style="--n:20"></i><i class="on" style="--n:21"></i><i class="on" style="--n:22"></i><i class="on" style="--n:23"></i><i class="on" style="--n:24"></i><i class="on" style="--n:25"></i><i class="on" style="--n:26"></i><i class="on" style="--n:27"></i><i class="on" style="--n:28"></i><i class="on" style="--n:29"></i><i class="on" style="--n:30"></i><i class="on" style="--n:31"></i><i class="on" style="--n:32"></i><i class="on" style="--n:33"></i><i class="on" style="--n:34"></i><i class="on" style="--n:35"></i><i class="on" style="--n:36"></i><i class="on" style="--n:37"></i><i class="on" style="--n:38"></i><i class="on" style="--n:39"></i><i class="on" style="--n:40"></i><i class="on" style="--n:41"></i><i class="on" style="--n:42"></i><i class="on" style="--n:43"></i><i class="on" style="--n:44"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p class="thumb-cap">45 of 100 visits reach the Rewards tab</p></div>
+            <p class="tile-meta">Kindred Group, 2026</p>
+            <h3 class="tile-h"><a href="cases/roadmap-research.html">Test the roadmap on simulated bettors first</a></h3>
+            <p class="tile-p">A synthetic research method I built to rank what we build by evidence. It includes the time the model was wrong.</p>
+            <p class="tile-fig"><span class="fig ">~45%</span><span>reach the Rewards tab</span><span class="g b">Benchmarked</span></p>
+          </article>
+          <article class="mini-case">
+            <p class="tile-meta">Kindred Group, 2025 to present</p>
+            <h4 class="mc-h">Make the users' problems the backlog</h4>
+            <p class="mc-p">Design was not writing product initiatives. A survey of the trading, operations and risk teams found nine key journeys in the back-office platform, and three workshops turned them into initiatives written from real user problems. Three quarters later, design had driven 12.</p>
+            <ul class="mc-figs"><li><span class="fig">0 &rarr; 12</span><span>product initiatives driven by design in three quarters</span><span class="g d">Delivered</span></li>
+            <li><span class="fig">10+</span><span>research studies in year one, 100+ participants each</span><span class="g d">Delivered</span></li></ul>
+          <div class="detail d3">
+            <div><h4>Evidence first</h4><p>I set up the first structured research program for the UK product: 10+ unmoderated studies in the first year, each with 100+ participants. Before the first study launched, I got every market to agree on one testing platform, so results are comparable across Great Britain, France, Romania and the Netherlands.</p></div>
+            <div><h4>When research changes the question</h4><p>One study (n=166) on where related bets were placed found a comprehension problem. I reframed it as a responsible gambling concern and escalated it to stakeholders with a formal recommendation.</p></div>
+            <div><h4>Using data that already existed</h4><p>Analytics showed 25% of users were adding to the betslip from the homepage, and 15% were placing a bet directly from it. That changed how product and content teams prioritised the page, without a long research cycle.</p></div>
+          </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="ch-head">
+          <span class="ch-n" aria-hidden="true">2</span>
+          <h3>Prove it with numbers</h3>
+          <p>An opinion from design is easy to overrule. A case with evidence, a cost and a clear ask is not. I build the case before I ask for the work.</p>
+        </div>
+        <div class="ch-body">
+          <article class="tile" data-replay>
+            <div class="thumb reveal" aria-hidden="true"><div class="hbars"><div class="hb"><span>Before</span><div class="hb-t"><i style="--w:54%"></i></div><b>&lt;2%</b></div><div class="hb on"><span>After</span><div class="hb-t"><i style="--w:100%"></i></div><b>3.5%</b></div></div><p class="thumb-cap">Add-to-betslip rate after the move</p></div>
+            <p class="tile-meta">Kindred Group, 2025 to 2026</p>
+            <h3 class="tile-h"><a href="cases/popular-bet-builder.html">Move the widget before building another one</a></h3>
+            <p class="tile-p">Placement first, then signposting. A bet builder widget went from a corner of the product to the event page.</p>
+            <p class="tile-fig"><span class="fig ">2&times;</span><span>add-to-betslip rate</span><span class="g d">Delivered</span></p>
+          </article>
+          <article class="mini-case">
+            <p class="tile-meta">Kindred Group, French market launch</p>
+            <h4 class="mc-h">Hold the line when the pressure is on</h4>
+            <p class="mc-p">During the French market launch there were four open design questions and plenty of senior opinions. I took a decision map to the heads of and the executive team: for each question, what stakeholders asked for, what design recommended, and the proposed decision for version one. The design positions held, including one card template instead of a spread of variants. We also wrote down one rule: if something is added, something else comes out or the date moves.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="ch-head">
+          <span class="ch-n" aria-hidden="true">3</span>
+          <h3>Build the system</h3>
+          <p>An outcome that depends on me being in the room does not last. So the last step is always a system: a way of working, a design system or a tool that lets other teams deliver.</p>
+        </div>
+        <div class="ch-body ch-stack">
+          <article class="mini-case">
+            <p class="tile-meta">Kindred Group and NBN Co, 2023 to present</p>
+            <h4 class="mc-h">Rebuild how design work moves, twice</h4>
+            <p class="mc-p">At Kindred and at NBN Co there was no shared way for design work to move from idea to build when I arrived. Both times I built one, and it became the default across the organisation. At Kindred, design went from two weeks ahead of engineering to a full quarter ahead.</p>
+          <div class="dia" id="dia" data-state="now">
+            <div class="dia-head">
+              <p class="dia-title">One piece of scope, simplified</p>
+              <div class="seg" role="group" aria-label="Compare">
+                <button type="button" data-dia="arrival" aria-pressed="false">On arrival</button>
+                <button type="button" data-dia="now" aria-pressed="true">Now</button>
+              </div>
+            </div>
+            <div class="dia-grid">
+              <div class="dia-q"><span>Previous quarter</span><span>Build quarter</span></div>
+              <div class="dia-l">Discovery</div><div class="track"><div class="blk b-disc"></div></div>
+              <div class="dia-l">Design delivery</div><div class="track"><div class="blk b-des"></div></div>
+              <div class="dia-l">Developer support</div><div class="track"><div class="blk b-sup"></div></div>
+              <div class="dia-l">Engineering</div><div class="track"><div class="blk b-eng"></div></div>
+            </div>
+            <p class="dia-cap" id="diaCap" aria-live="polite">Now: discovery and design finish a quarter ahead, and design stays with the build as developer support.</p>
+          </div>
+
+            <ul class="mc-figs"><li><span class="fig fig-s">2 weeks &rarr; 1 quarter</span><span>design's lead over engineering</span><span class="g d">Delivered</span></li>
+            <li><span class="fig">&minus;20%</span><span>handover time</span><span class="g d">Delivered</span></li></ul>
+          <div class="detail d3">
+            <div><h4>What I built</h4><p>One source of truth for design work in Jira. Every piece of work runs through three tracks (discovery, design delivery and developer support) so engineering always knows what stage design is at. Quality checkpoints sit between stages, and checking the impact in production is part of the definition of done. An async way of working covers the Australian, Swedish, French and Romanian timezones.</p></div>
+            <div><h4>Why a quarter matters</h4><p>Feasibility conversations now happen before the architecture is locked. Design stays active through the build, which means fewer defects and less rework.</p></div>
+            <div><h4>Accessibility</h4><p>WCAG requirements went into acceptance criteria for the first time, so accessibility is checked at delivery instead of audited afterwards. The baseline target is 50% of the app.</p></div>
+            <div><h4>At NBN Co</h4><p>The same approach produced a token-based design system: delivery 25% faster, inconsistencies halved, and component changes that took two sprints now take hours. To win support I wrote a Python script that audited every colour in the CSS. It found 200+ variants of 6 core colours.</p></div>
+          </div>
+          </article>
+          <article class="mini-case">
+            <p class="tile-meta">Kindred Group, live in four markets</p>
+            <h4 class="mc-h">Build it once so others can run it</h4>
+            <p class="mc-p">The promotions engine separates the mechanics engineering builds once from the parts the CRM team assembles themselves: audience, qualification, bet targeting and the promotion. New campaigns need no code. It is live in Great Britain, France, Romania and the Netherlands.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <p class="tile-meta">The whole move, on one brief</p>
+          <h3 class="feature-h"><a href="cases/agentic-brief.html">My thinking, AI's hands: one brief became 40 screens and a tested plan in about five hours</a></h3>
+          <p class="feature-p">A take-home brief for a sportsbook operator, worked with ten AI agents. I directed, they built, I checked every screen and number. It shows the three steps end to end, and where I chose not to use AI at all.</p>
+          <ul class="mc-figs">
+            <li><span class="fig">&asymp;5 h</span><span>start to finish</span></li>
+            <li><span class="fig" data-to="40">40</span><span>screens, none drawn by hand</span></li>
+            <li><span class="fig" data-to="140" data-pre="&asymp;">&asymp;140</span><span>rounds of direction</span></li>
+          </ul>
+          <p class="case-link"><a class="btn btn-k" href="cases/agentic-brief.html">Read the case</a></p>
+        </div>
+        <div class="feature-phones" aria-hidden="true">
+          <img src="cases/img/home-new.webp" alt="" width="390" loading="lazy">
+          <img src="cases/img/my-bets.webp" alt="" width="390" loading="lazy">
+        </div>
+      </div>
+
+      <div class="wip">
+        <h3>In progress: a betslip that stays on screen</h3>
+        <p>82% of betslip interactions are customers opening and closing it, more than ten taps for every stake entered. That is the baseline for the persistent betslip. Results come after launch.</p>
+        <span class="g b">Benchmarked</span>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section class="wrap block d2" id="career" style="padding-top:0">
+      <h2>Career</h2>
+      <div class="tl reveal" aria-hidden="true">
+        <div class="tl-seg" style="flex:7"><span>FoodMatters, Canstar, Orange Digital</span><i></i><b>2012</b></div>
+        <div class="tl-seg" style="flex:4"><span>Tabcorp</span><i></i><b>2019</b></div>
+        <div class="tl-seg" style="flex:2"><span>NBN Co</span><i></i><b>2023</b></div>
+        <div class="tl-seg now" style="flex:2"><span>Kindred</span><i></i><b>2025</b></div>
+      </div>
+      <div class="jobs">
+        <div class="job">
+          <div class="job-when">2025 to present</div>
+          <div>
+            <div class="job-co">Kindred Group (FDJ United)</div>
+            <div class="job-role">Product Design Manager</div>
+            <p class="job-line">Design for a sportsbook and its trading platform in six regulated markets, with a team across four countries.</p>
+            <ul class="d3">
+              <li>Built the design operating model from scratch. Design now runs a quarter ahead of engineering.</li>
+              <li>Doubled the add-to-betslip rate of a bet builder widget through placement alone, then took it onto the event page.</li>
+              <li>Designed a promotions engine that lets the CRM team launch campaigns without engineering. Live in four markets.</li>
+              <li>Started the first structured research program for the UK product.</li>
+              <li>Set up AI workflow automation that gives three design managers 4 to 6 hours back each week.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="job-when">2023 to 2025</div>
+          <div>
+            <div class="job-co">NBN Co</div>
+            <div class="job-role">Lead Digital CX Designer</div>
+            <p class="job-line">Built the design practice for Australia's national broadband network.</p>
+            <ul class="d3">
+              <li>Cut customer dissatisfaction from 25% to 19% by redesigning key digital touchpoints.</li>
+              <li>Built a token-based design system: delivery 25% faster, inconsistencies halved.</li>
+              <li>Benchmarked four customer lifecycle journeys and found a 40% task completion rate.</li>
+              <li>Lifted the ease-of-use score for the installation journey from 3.5 to 5 out of 5.</li>
+              <li>Brought design into technology feasibility studies, at the planning stage.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="job-when">2019 to 2023</div>
+          <div>
+            <div class="job-co">Tabcorp</div>
+            <div class="job-role">Lead and Senior Product Designer</div>
+            <p class="job-line">Design leadership at Australia's largest wagering company.</p>
+            <ul class="d3">
+              <li>Rebuilt the TAB app from scratch: rating up from 2 stars to 4.5, and into the top 3 in Australia.</li>
+              <li>Led racing design, including Fast Form and expert tips, and the MVP of Bets Friends.</li>
+              <li>Content repositioning: video engagement +185%, editorial +385%, curated selections 10&times;.</li>
+              <li>A contextual stats feature lifted revenue per user by about 20% in a targeted segment.</li>
+              <li>Three direct reports. Zero team turnover through the redesign, under a fixed deadline.</li>
+              <li>Moved the company onto Figma, replacing Sketch, InVision and Miro.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="job-when">2012 to 2019</div>
+          <div>
+            <div class="job-co">FoodMatters (Gaia), Canstar, Orange Digital</div>
+            <div class="job-role">Lead and Senior Designer</div>
+            <p class="job-line">Conversion, acquisition and agency design across health, fintech and retail.</p>
+            <ul class="d3">
+              <li>FoodMatters, 2016 to 2019: mobile conversions up 25% after a platform redesign. The platform was later acquired by Gaia Inc.</li>
+              <li>Canstar, 2019 to 2020: revenue-tied UX experiments with the Head of Optimisation that improved outbound click-through.</li>
+              <li>Orange Digital, 2012 to 2016: an 18-month credit union redesign covering brand, UX, retail and in-store. Also RACQ, Your Town and National Tiles.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stop d2" id="stop2">
+      <div class="stop-t" aria-hidden="true">5:00</div>
+      <div class="stop-b">
+        <p>That covers what I did. The rest is how I work.</p>
+        <button type="button" class="btn btn-k btn-sm more more-2" data-set-depth="3">Show the 15 minute version</button>
+      </div>
+    </div>
+
+    <!-- HOW I RUN A DESIGN FUNCTION -->
+    <section class="wrap block d3" id="function">
+      <h2>How I run a design function</h2>
+      <p class="intro lede">The move only works if the team behind it is strong. This is how I grow people, measure the work and keep the team fast.</p>
+
+      <div class="ways">
+        <div>
+          <h3>Growing people</h3>
+          <p>I have four direct reports today, have had up to nine including contractors, and have mentored 20+ designers across three organisations, with several promoted to Senior and Lead. Each designer has a skill matrix, a progression plan and structured assessments against defined benchmarks, not only an annual review. During the Tabcorp app redesign, under a fixed deadline, nobody left the team.</p>
+        </div>
+        <div>
+          <h3>Measuring before shipping</h3>
+          <p>I define what we will measure before the first sprint: which surfaces, which friction events, and what counts as conversion for each bet type. At Kindred that became an analytics framework organised by how deep a customer is in the product. The analytics team took it as their instrumentation brief.</p>
+        </div>
+        <div>
+          <h3>Simplifying with data</h3>
+          <p>Production analytics showed the first two positions in a carousel took 80 to 85% of engagement, however many items it held. We cut the options from 7 or 8 down to 3 or 4, which reduced technical load and improved page speed.</p>
+          <span class="g b">Benchmarked</span>
+        </div>
+        <div>
+          <h3>AI in the workflow</h3>
+          <p>I set up AI integrations for Jira and Confluence, configured from the terminal and trained on the team's naming conventions and standards. They check finished tickets against our agreed ways of working, write stakeholder summaries and analyse research exports. Three design managers get 4 to 6 hours back each week, and each research cycle is 2 to 3 days shorter. A person reviews every output before a finding is acted on.</p>
+          <span class="g d">Delivered</span>
+        </div>
+      </div>
+
+      <div class="setup">
+        <h3>Nothing bolted on</h3>
+        <p>Six things weak product practice adds late, as layers. Set up from day one, they do not slow the work down. They are how the work runs.</p>
+        <div class="pillars"><div><strong>Safer play by design</strong><p>Risk signals, tags and suppression shape every screen.</p><p class="bolt"><em>Bolted on:</em> a limits link in the footer, added after the first complaint.</p></div><div><strong>Trading in the room</strong><p>Markets, prices, suspensions and caps are agreed with traders before any UI.</p><p class="bolt"><em>Bolted on:</em> market templates handed over, and the UI worked out later.</p></div><div><strong>One design system</strong><p>Every brand, language and right-to-left layout comes from one source of truth.</p><p class="bolt"><em>Bolted on:</em> Arabic as a translation layer on top.</p></div><div><strong>Built for live</strong><p>Every state is designed: accepted, moved, paused, rejected.</p><p class="bolt"><em>Bolted on:</em> "Bet failed. Try again."</p></div><div><strong>One customer record</strong><p>Safer gambling, trading, marketing, CRM and wallet see the same person and send one message.</p><p class="bolt"><em>Bolted on:</em> three teams sending three different messages to one customer.</p></div><div><strong>Evidence before build</strong><p>Tested and sized before code, measured after release. Ranges, not hunches.</p><p class="bolt"><em>Bolted on:</em> ship it and see.</p></div></div>
+      </div>
+
+      <div class="setup">
+        <h3>What every project gets</h3>
+        <p>Nine stages, each ending in a deliverable and an owner. No stage is skipped because a deadline is close. It gets smaller.</p>
+        <div class="stages reveal"><div class="stage-col" style="--c:0"><h4>Discovery</h4><ol><li style="--n:1"><b>01</b><strong>Frame and align</strong><span>Shared brief and decision owners</span></li><li style="--n:2"><b>02</b><strong>Discover</strong><span>Evidence and a measurement baseline</span></li><li style="--n:3"><b>03</b><strong>Map and explore</strong><span>Journey map and concept</span></li></ol></div><div class="stage-col" style="--c:1"><h4>Definition and proof</h4><ol><li style="--n:4"><b>04</b><strong>Check feasibility</strong><span>A feasible route and owned dependencies</span></li><li style="--n:5"><b>05</b><strong>Design-system fit</strong><span>Component contract and state coverage</span></li><li style="--n:6"><b>06</b><strong>Validate</strong><span>Findings, fixes and acceptance evidence</span></li></ol></div><div class="stage-col" style="--c:2"><h4>Delivery and support</h4><ol><li style="--n:7"><b>07</b><strong>Build and accept</strong><span>Versioned build and domain acceptance</span></li><li style="--n:8"><b>08</b><strong>Release and adopt</strong><span>Authorised rollout and adoption record</span></li><li style="--n:9"><b>09</b><strong>Learn and support</strong><span>Learning and owned next actions</span></li></ol></div></div>
+      </div>
+
+      <div class="habits">
+        <h3>Four habits behind the work</h3>
+        <dl>
+          <div><dt>Connect teams that do not naturally talk</dt><dd>Not only running the workshop, but turning what comes out of it into something engineering can build and leadership can stand behind.</dd></div>
+          <div><dt>Ship the smallest thing that proves value</dt><dd>The best work happens inside constraints: regulatory, technical, organisational. I phase the rest and fit the method to the environment.</dd></div>
+          <div><dt>Let the evidence earn the next phase</dt><dd>I design phase one to produce the data that justifies phase two. The conversation moves from "should we" to "how fast can we scale it".</dd></div>
+          <div><dt>Build the measurement model first</dt><dd>Design decisions only generate evidence if the measurement is set up in advance. It makes the next proposal harder to dismiss.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="wrap block d3" id="ledger" style="padding-top:0">
+      <h2>Every number, graded</h2>
+      <p class="intro">A number is more useful when you know how solid it is. <strong>Delivered</strong> means it happened and was measured. <strong>Modelled</strong> means projected with the analytics team. <strong>Benchmarked</strong> means observed in production data and used to make a decision. <strong>In progress</strong> means the work is not finished.</p>
+      <div class="filter" role="group" aria-label="Filter by grade" id="filter">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="d" aria-pressed="false">Delivered</button>
+        <button type="button" data-f="m" aria-pressed="false">Modelled</button>
+        <button type="button" data-f="b" aria-pressed="false">Benchmarked</button>
+        <button type="button" data-f="p" aria-pressed="false">In progress</button>
+      </div>
+      <table class="ledger" id="ledgerTable">
+        <caption id="ledgerCount" aria-live="polite">Showing all figures</caption>
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col">Where</th><th scope="col">Grade</th></tr></thead>
+        <tbody>
+          <tr data-g="d"><td class="f">2&times;</td><td class="w">Add-to-betslip rate for Popular Bet Builder on the homepage after it was moved, from under 2% to 3.5%</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">+22%</td><td class="w">Popular Bet Builder bets per day on UK web after the new version, while bet builder overall fell 24%</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">52%</td><td class="w">UK Popular Bet Builder bets placed from the event page, a placement that arrived with the new version</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="m"><td class="f">4&times;</td><td class="w">Next phase usage target for the same widget</td><td class="c">Kindred</td><td class="gr"><span class="g m">Modelled</span></td></tr>
+          <tr data-g="d"><td class="f">2 wks &rarr; 1 qtr</td><td class="w">Design's lead over engineering</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">&minus;20%</td><td class="w">Handover time between design and engineering</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">0 &rarr; 12</td><td class="w">Product initiatives driven by design in three quarters</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">9</td><td class="w">Back-office journeys turned into product initiatives across three workshops</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">10+</td><td class="w">Research studies in the first year of the UK program</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">100+</td><td class="w">Participants in each study</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="b"><td class="f">25% and 15%</td><td class="w">Users adding to the betslip, and placing a bet, straight from the homepage</td><td class="c">Kindred</td><td class="gr"><span class="g b">Benchmarked</span></td></tr>
+          <tr data-g="b"><td class="f">~45%</td><td class="w">Rewards page visits that click through to the Rewards tab</td><td class="c">Kindred</td><td class="gr"><span class="g b">Benchmarked</span></td></tr>
+          <tr data-g="m"><td class="f">2.8&times;</td><td class="w">Reward uptake with the redesigned rewards flow</td><td class="c">Kindred</td><td class="gr"><span class="g m">Modelled</span></td></tr>
+          <tr data-g="b"><td class="f">82%</td><td class="w">Betslip interactions that are customers opening and closing it</td><td class="c">Kindred</td><td class="gr"><span class="g b">Benchmarked</span></td></tr>
+          <tr data-g="b"><td class="f">80 to 85%</td><td class="w">Carousel engagement that lands on the first two positions</td><td class="c">Kindred</td><td class="gr"><span class="g b">Benchmarked</span></td></tr>
+          <tr data-g="d"><td class="f">4 to 6 hrs</td><td class="w">Admin time given back each week across three design managers</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">2 to 3 days</td><td class="w">Cut from each research cycle, from survey build to findings</td><td class="c">Kindred</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="p"><td class="f">5 &rarr; 1</td><td class="w">Event card variants being consolidated into one component</td><td class="c">Kindred</td><td class="gr"><span class="g p">In progress</span></td></tr>
+          <tr data-g="p"><td class="f">9</td><td class="w">Templates that will define every product surface</td><td class="c">Kindred</td><td class="gr"><span class="g p">In progress</span></td></tr>
+          <tr data-g="p"><td class="f">4 &rarr; 1</td><td class="w">Interaction models being consolidated into one</td><td class="c">Kindred</td><td class="gr"><span class="g p">In progress</span></td></tr>
+          <tr data-g="d"><td class="f">25% &rarr; 19%</td><td class="w">Customer dissatisfaction after redesigning key digital touchpoints</td><td class="c">NBN Co</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">+25%</td><td class="w">Delivery speed with the token-based design system</td><td class="c">NBN Co</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">&minus;50%</td><td class="w">Design inconsistencies</td><td class="c">NBN Co</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">3.5 &rarr; 5</td><td class="w">Ease-of-use score out of 5 for the installation journey</td><td class="c">NBN Co</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="b"><td class="f">200+</td><td class="w">Colour variants found in the CSS, against 6 core colours</td><td class="c">NBN Co</td><td class="gr"><span class="g b">Benchmarked</span></td></tr>
+          <tr data-g="b"><td class="f">40%</td><td class="w">Task completion rate found across four lifecycle journeys</td><td class="c">NBN Co</td><td class="gr"><span class="g b">Benchmarked</span></td></tr>
+          <tr data-g="d"><td class="f">2 &rarr; 4.5</td><td class="w">App rating in stars after rebuilding the TAB app from scratch</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">Top 3</td><td class="w">App position in Australia after the rebuild</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">+185%</td><td class="w">Video engagement after content repositioning</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">+385%</td><td class="w">Editorial content engagement after repositioning</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">10&times;</td><td class="w">Curated selections engagement after repositioning</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">~20%</td><td class="w">Revenue per user increase in a targeted segment</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">0</td><td class="w">Team turnover during a fixed-deadline app redesign</td><td class="c">Tabcorp</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+          <tr data-g="d"><td class="f">+25%</td><td class="w">Mobile conversions after a platform redesign</td><td class="c">FoodMatters</td><td class="gr"><span class="g d">Delivered</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="stop d3" id="stop3">
+      <div class="stop-t" aria-hidden="true">15:00</div>
+      <div class="stop-b"><p>That is everything on the page. The rest is a conversation.</p></div>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="wrap block">
+        <h2>Want the working behind any of this?</h2>
+        <p class="lede">I would rather walk you through the research, the files and the decisions that did not make the page than leave them unattended here. Screens and process detail are available on request.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn-y" href="mailto:matiascassella@gmail.com">Email matiascassella@gmail.com</a>
+          <a class="btn btn-o" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="contact-meta">Based in Brisbane. Open to Sydney, remote roles and relocation, including the UAE. Australian, Argentine and Italian citizen, eligible to work in Australia and the EU.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Matias Rodriguez</footer>
 </div>
 
+<div class="vh" id="live" aria-live="polite"></div>
+
+<script src="site.js"></script>
 <script>
 (function(){
-  const switcher = document.getElementById('modeSwitcher');
-  const btnTime  = document.getElementById('btnTime');
-  const btnRush  = document.getElementById('btnRush');
-  const body     = document.body;
-  const sectionIds = ['numbers','leadership','approach','history','contact'];
-  let rushMode = false, switching = false;
+  var body = document.body;
+  var toKey = {1:'30s', 2:'5m', 3:'15m'};
+  var fromKey = {'30s':1, '5m':2, '15m':3};
+  var names = {1:'30 second brief', 2:'5 minute version', 3:'15 minute version'};
+  var live = document.getElementById('live');
 
-  function currentSection(){
-    let best=null,bestPx=-1;
-    sectionIds.forEach(id=>{
-      const el=document.getElementById(id);
-      if(!el)return;
-      const r=el.getBoundingClientRect();
-      const v=Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0);
-      if(v>bestPx){bestPx=v;best=el;}
+  /* ── Depth ── */
+  function setDepth(d, announce){
+    body.setAttribute('data-depth', d);
+    document.querySelectorAll('[data-set-depth][aria-pressed]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(+b.getAttribute('data-set-depth') === d));
     });
-    return best;
+    try{
+      var u = new URL(window.location.href);
+      if(d === 3){ u.searchParams.delete('t'); } else { u.searchParams.set('t', toKey[d]); }
+      window.history.replaceState(null, '', u);
+    }catch(e){}
+    if(announce){ live.textContent = 'Showing the ' + names[d] + '.'; }
+    updatePointer();
   }
-
-  function activate(goRush){
-    if(switching||goRush===rushMode)return;
-    switching=true; rushMode=goRush;
-    const sec=currentSection();
-    const secTop=sec?sec.getBoundingClientRect().top:0;
-    body.classList.add('mode-switching');
-    setTimeout(()=>{
-      body.classList.toggle('rush-mode',rushMode);
-      body.classList.add('has-switched');
-      switcher.classList.toggle('rush',rushMode);
-      btnTime.setAttribute('aria-pressed',String(!rushMode));
-      btnRush.setAttribute('aria-pressed',String(rushMode));
-      body.classList.remove('mode-switching');
-      requestAnimationFrame(()=>{
-        requestAnimationFrame(()=>{
-          if(sec){const d=sec.getBoundingClientRect().top-secTop;window.scrollBy({top:d,behavior:'instant'});}
-          switching=false;
-        });
-      });
-    },160);
-  }
-
-  btnTime.addEventListener('click',()=>activate(false));
-  btnRush.addEventListener('click',()=>activate(true));
-
-  switcher.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();activate(true);btnRush.focus();}
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();activate(false);btnTime.focus();}
-    else if(e.key==='Home'){e.preventDefault();activate(false);btnTime.focus();}
-    else if(e.key==='End'){e.preventDefault();activate(true);btnRush.focus();}
+  document.querySelectorAll('[data-set-depth]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = +b.getAttribute('data-set-depth');
+      var grew = d > +body.getAttribute('data-depth');
+      var fromStop = b.classList.contains('more');
+      setDepth(d, true);
+      if(fromStop && grew){
+        var target = document.getElementById(d === 2 ? 'decisions' : 'function');
+        if(target){ target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); target.scrollIntoView(); }
+      }
+    });
   });
 
-  const live=document.createElement('div');
-  live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');
-  live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap';
-  document.body.appendChild(live);
-  [btnTime,btnRush].forEach(btn=>btn.addEventListener('click',()=>{
-    live.textContent=rushMode?'Rush mode: showing highlights only':'Full mode: showing complete detail';
-  }));
+  /* ── Reading-time pointer on the rail ── */
+  var pointer = document.getElementById('pointer');
+  var marks = [
+    {id:null,    t:0},
+    {id:'stop1', t:30},
+    {id:'stop2', t:300},
+    {id:'stop3', t:900}
+  ];
+  function fmt(s){ s = Math.round(s); var m = Math.floor(s/60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+  function updatePointer(){
+    if(!pointer) return;
+    var mid = window.scrollY + window.innerHeight / 2;
+    var pts = [];
+    marks.forEach(function(m){
+      if(!m.id){ pts.push({y:0, t:0}); return; }
+      var el = document.getElementById(m.id);
+      if(el && el.offsetParent !== null){
+        var r = el.getBoundingClientRect();
+        pts.push({y: r.top + window.scrollY + r.height / 2, t: m.t});
+      }
+    });
+    var t = pts[pts.length - 1].t;
+    for(var i = 1; i < pts.length; i++){
+      if(mid <= pts[i].y){
+        var a = pts[i-1], b = pts[i];
+        t = a.t + (b.t - a.t) * Math.max(0, (mid - a.y) / (b.y - a.y));
+        break;
+      }
+    }
+    pointer.textContent = fmt(t);
+  }
+  var ticking = false;
+  function onScroll(){ if(ticking) return; ticking = true; window.requestAnimationFrame(function(){ updatePointer(); ticking = false; }); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+
+  /* ── Copy summary ── */
+  var summary = [
+    'Matias Rodriguez, Product Design Manager at Kindred Group (FDJ United). 15+ years in product design. Brings teams together around the problem nobody owns and turns it into an outcome.',
+    'Scope: design for a sportsbook front end and back-office trading platform in six regulated markets, with a distributed team across four countries. 4 direct reports today, up to 9 including contractors.',
+    'Results: one placement move doubled the add-to-betslip rate of a bet builder widget. Design moved from 2 weeks to a full quarter ahead of engineering. The TAB app rebuilt from scratch at Tabcorp, with its rating up from 2 stars to 4.5. Customer dissatisfaction cut from 25% to 19% at NBN Co.',
+    'Based in Brisbane. Australian and EU work rights. Open to Sydney, remote roles and relocation.',
+    'matiascassella@gmail.com | https://matiasux.com | https://linkedin.com/in/matias-rodriguez-cassella-25172a2b'
+  ].join('\n');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyLabel = copyBtn.textContent;
+  function copied(){
+    copyBtn.textContent = 'Summary copied';
+    live.textContent = 'Summary copied to clipboard.';
+    window.setTimeout(function(){ copyBtn.textContent = copyLabel; }, 2600);
+  }
+  function fallback(){
+    var box = document.getElementById('sumbox'), ta = document.getElementById('sumtext');
+    ta.value = summary; box.classList.add('on'); ta.focus(); ta.select();
+    try{ if(document.execCommand('copy')){ box.classList.remove('on'); copyBtn.focus(); copied(); } }catch(e){}
+  }
+  copyBtn.addEventListener('click', function(){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(summary).then(copied, fallback);
+      } else { fallback(); }
+    }catch(e){ fallback(); }
+  });
+
+  /* ── Print: always print the full page ── */
+  var before = null;
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  window.addEventListener('beforeprint', function(){ before = body.getAttribute('data-depth'); body.setAttribute('data-depth','3'); });
+  window.addEventListener('afterprint', function(){ if(before){ body.setAttribute('data-depth', before); before = null; } });
+
+  /* ── Diagram ── */
+  var dia = document.getElementById('dia'), cap = document.getElementById('diaCap');
+  var caps = {
+    arrival: 'On arrival: design work finished about two weeks before engineering picked it up.',
+    now: 'Now: discovery and design finish a quarter ahead, and design stays with the build as developer support.'
+  };
+  dia.querySelectorAll('[data-dia]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = b.getAttribute('data-dia');
+      dia.setAttribute('data-state', s);
+      cap.textContent = caps[s];
+      dia.querySelectorAll('[data-dia]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  /* ── Ledger filter ── */
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#ledgerTable tbody tr'));
+  var count = document.getElementById('ledgerCount');
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('#filter button'));
+  fbtns.forEach(function(b){
+    var f = b.getAttribute('data-f');
+    var n = f === 'all' ? rows.length : rows.filter(function(r){ return r.getAttribute('data-g') === f; }).length;
+    var label = b.textContent;
+    b.textContent = label + ' (' + n + ')';
+    b.addEventListener('click', function(){
+      rows.forEach(function(r){ r.hidden = !(f === 'all' || r.getAttribute('data-g') === f); });
+      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      count.textContent = f === 'all' ? 'Showing all ' + n + ' figures' : 'Showing ' + n + ' of ' + rows.length + ' figures: ' + label.toLowerCase();
+      updatePointer();
+    });
+  });
+  count.textContent = 'Showing all ' + rows.length + ' figures';
+
+  /* ── Section links: show enough of the page to reach the section ── */
+  var need = {glue:2, decisions:2, career:2, 'function':3, ledger:3};
+  function reach(id){ if(need[id] && +body.getAttribute('data-depth') < need[id]) setDepth(need[id], true); }
+  document.querySelectorAll('.bar-nav a, .bc-link[data-need]').forEach(function(l){
+    l.addEventListener('click', function(){ reach(l.getAttribute('href').slice(1)); });
+  });
+
+  /* ── The operating model diagram plays itself once: on arrival, then now ── */
+  if(window.MR && !MR.reduce){
+    dia.querySelector('[data-dia="arrival"]').click();
+    MR.onView(dia, function(){ window.setTimeout(function(){ dia.querySelector('[data-dia="now"]').click(); }, 900); });
+  }
+
+  /* ── Hovering a group lights its node in the hub ── */
+  var nodes = document.querySelectorAll('.hub .hub-n');
+  document.querySelectorAll('.between-grid > div').forEach(function(g, i){
+    g.addEventListener('mouseenter', function(){ if(nodes[i]) nodes[i].classList.add('hot'); });
+    g.addEventListener('mouseleave', function(){ if(nodes[i]) nodes[i].classList.remove('hot'); });
+  });
+
+  /* ── Start: honour ?t=30s or ?t=5m so a link can open at a chosen length ── */
+  var start = 3;
+  try{ var q = new URL(window.location.href).searchParams.get('t'); if(q && fromKey[q]) start = fromKey[q]; }catch(e){}
+  setDepth(start, false);
+  if(window.location.hash) reach(window.location.hash.slice(1));
 })();
 </script>
-
 </body>
 </html>

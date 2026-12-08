@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing the roadmap on simulated bettors | Matias Rodriguez</title>
+<meta name="description" content="How a synthetic research method changed what gets prioritised, with rewards as the worked example and an honest look at where the model was wrong.">
+<meta property="og:title" content="Testing the roadmap on simulated bettors">
+<meta property="og:description" content="How a synthetic research method changed what gets prioritised, with rewards as the worked example and an honest look at where the model was wrong.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matiasux.com/cases/roadmap-research.html">
+<meta property="og:site_name" content="Matias Rodriguez">
+<meta property="og:image" content="https://matiasux.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matias Rodriguez, product design leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://matiasux.com/cases/roadmap-research.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="anim"</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<div class="page">
+  <header class="bar">
+    <a class="bar-name" href="../">Matias Rodriguez</a>
+    <div class="bar-links">
+      <a class="txt" href="../#decisions">All work</a>
+      <a class="btn btn-k btn-sm bar-email" href="mailto:matiascassella@gmail.com">Email Matias</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap case-hero">
+      <p class="kicker">Step one: find the gap. Kindred Group (Unibet), 2026.</p>
+      <h1>We test the roadmap on simulated bettors before spending design and build time on it.</h1>
+      <ul class="trio">
+        <li><span class="fig" data-to="45" data-pre="~" data-suf="%">~45%</span><span>of Rewards page visits reach the Rewards tab</span><span class="g b">Benchmarked</span></li>
+        <li><span class="fig fig-m" data-from="1" data-to="2.8" data-dec="1" data-suf="&times;">2.8&times;</span><span>reward uptake with the redesign</span><span class="g m">Modelled</span></li>
+        <li><span class="fig fig-s">2.2% &rarr; 3.5%</span><span>add-to-betslip rate after a placement move: predicted, then live</span></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <div class="story"><h2>What changed</h2><div class="story-b"><p>I changed how the team decides what to build. Roadmap ideas get tested on simulated bettors first, using a synthetic research method I built myself.</p><p>The AI is the method. The change is in how priorities get set: by evidence, quick wins first, then the bigger pieces that unlock several projects.</p></div></div>
+      <div class="story"><h2>The method</h2><div class="story-b"><ol><li>Measure the live product first: funnels, time to bet, loading waits.</li><li>Build the proposed version as a prototype.</li><li>Run simulated bettors with different personalities through both.</li><li>Rank the roadmap by modelled uptake, then check against real users.</li></ol></div></div>
+      <div class="story"><h2>Worked example: rewards</h2><div class="story-b"><p>Rewards on the sportsbook were barely used. I benchmarked the live mobile site against a prototype, combined the funnel data with a synthetic bettor study, and broke down where time and intent were lost.</p><p>The biggest leak was simple. The Rewards page opens on Missions, so under half of visits ever click through to the Rewards tab.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="lab" id="rwLab" data-state="today">
+          <div class="lab-head">
+            <p class="lab-title">Where rewards leak</p>
+            <div class="seg" role="group" aria-label="Design">
+              <button type="button" data-s="today" aria-pressed="true">Today</button>
+              <button type="button" data-s="redesign" aria-pressed="false">Redesign (modelled)</button>
+            </div>
+          </div>
+          <div class="pair">
+            <div><h3>100 visits to the Rewards page</h3><div class="dots" id="rwDots" style="--cols:20;--dw:26rem"></div><p id="rwDotsCap">About 45 reach the Rewards tab. The rest stay on Missions or leave.</p></div>
+            <div><h3>Reward uptake</h3>
+              <div class="bars">
+          <div class="bar-row"><span class="bar-l">Against today</span><div class="bar-t"><div class="bar-f" style="--w:35.7%" id="rwBar"></div><div class="bar-base" style="--base:35.7%"></div></div><span class="bar-v">1&times;</span></div>
+              </div>
+              <p id="rwBarCap">Today's uptake, as the baseline.</p>
+            </div>
+          </div>
+          <p class="lab-cap" id="rwCap" aria-live="polite">Today: the page opens on Missions, and the Rewards tab is a second step most visits never take.</p>
+          <p class="lab-note">UK, mobile web. The redesign figures are modelled, not live results. The click rate is a floor, not proof people never saw rewards.</p>
+        </div>
+      </div>
+      <div class="story"><h2>Two cheap changes</h2><div class="story-b"><p>Most of the modelled gain comes from two simple changes: opening on the Rewards tab, and making the boosted price the button.</p><p>Speed was the other finding. Three first-use loading waits made up 88% of the measured waiting. Fixing loading alone would cut around 38% off the median time to place a boosted bet.</p><div class="stack" role="img" aria-label="88% of measured waiting came from three first-use loading waits"><span class="a">88% first-use loading waits</span><span class="b">12%</span></div><span class="g b">Benchmarked</span></div></div>
+      <div class="story"><h2>The outcome</h2><div class="story-b"><p>The boosted price on the reward card was prioritised for Q4 2026.</p><span class="g d">Delivered</span></div></div>
+      <div class="story"><h2>Prediction against reality</h2><div class="story-b"><p>A model is only useful if you know how wrong it gets. When Popular Bet Builder was moved on the homepage, its add-to-betslip rate had been under 2%. The model predicted 2.2% after the move. Have a guess at the live result before you look.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="lab guess" id="guess">
+          <div class="lab-head"><p class="lab-title">Guess the live result</p></div>
+          <div class="scale" aria-hidden="true">
+            <div class="scale-line"></div>
+            <span class="scale-tick" style="left:0%">0%</span><span class="scale-tick" style="left:16.67%">1%</span><span class="scale-tick" style="left:33.33%">2%</span><span class="scale-tick" style="left:50%">3%</span><span class="scale-tick" style="left:66.67%">4%</span><span class="scale-tick" style="left:83.33%">5%</span><span class="scale-tick" style="left:100%">6%</span>
+            <div class="mark" style="left:36.67%"><b>Model 2.2%</b></div>
+            <div class="mark you" id="markYou" style="left:16.67%;bottom:46px"><b>You</b></div>
+            <div class="mark live" style="left:58.33%"><b>Live 3.5%</b></div>
+          </div>
+          <label class="vh" for="guessIn">Your guess for the live result, in percent</label>
+          <input type="range" id="guessIn" min="0" max="6" step="0.1" value="1">
+          <div class="guess-row">
+            <span>Your guess: <strong id="guessVal">1.0%</strong></span>
+            <button type="button" class="btn btn-k" id="guessBtn">Show the live result</button>
+          </div>
+          <p class="guess-out" id="guessOut" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="story"><h2>What I took from it</h2><div class="story-b"><p>The live result was 3.5%, so the rate roughly doubled. The model had the direction right and the size wrong.</p><p>So I quote the direction of a modelled result with more confidence than its size, and I treat the method as a first pass before real research, not a replacement for it.</p></div></div>
+    </section>
+
+    <section class="wrap">
+      <div class="next">
+        <a class="btn btn-k" href="popular-bet-builder.html">Next: proving it with numbers</a>
+        <a class="btn" href="../#decisions">All work</a>
+      </div>
+    </section>
+    <section class="contact">
+      <div class="wrap block">
+        <h2>Want the working behind this one?</h2>
+        <p class="lede">I can walk you through the research, the files and the decisions that did not make the page. Screens and process detail are available on request.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn-y" href="mailto:matiascassella@gmail.com">Email matiascassella@gmail.com</a>
+          <a class="btn btn-o" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 Matias Rodriguez</footer>
+</div>
+<script src="../site.js"></script>
+<script>
+(function(){
+function seg(lab, attr, fn){
+  lab.querySelectorAll('['+attr+']').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = b.getAttribute(attr);
+      lab.setAttribute('data-state', s);
+      lab.querySelectorAll('['+attr+']').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      fn(s);
+    });
+  });
+}
+function dots(el, n, on, cls){
+  if(!el.children.length){ for(var i=0;i<n;i++){ var d=document.createElement('i'); d.style.transitionDelay=(i*6)+'ms'; el.appendChild(d); } }
+  Array.prototype.forEach.call(el.children, function(d,i){ d.className = i < on ? cls : ''; });
+}
+var rw = document.getElementById('rwLab'), rd = document.getElementById('rwDots');
+var rwText = {
+  today: ['About 45 reach the Rewards tab. The rest stay on Missions or leave.', "Today's uptake, as the baseline.", 'Today: the page opens on Missions, and the Rewards tab is a second step most visits never take.', 35.7, '1\u00d7', 45],
+  redesign: ['All 100 land on the Rewards tab, because the page opens there.', 'About 2.8 times today, modelled.', 'Redesign: the page opens on the Rewards tab and the boosted price becomes the button. Modelled, not yet live.', 100, '2.8\u00d7', 100]
+};
+function rwSet(s){
+  var t = rwText[s];
+  dots(rd, 100, t[5], 'hit');
+  document.getElementById('rwDotsCap').textContent = t[0];
+  document.getElementById('rwBarCap').textContent = t[1];
+  document.getElementById('rwCap').textContent = t[2];
+  var b = document.getElementById('rwBar'); b.style.setProperty('--w', t[3] + '%');
+  b.closest('.bar-row').querySelector('.bar-v').textContent = t[4];
+}
+seg(rw, 'data-s', rwSet); dots(rd, 100, 0, 'hit');
+MR.onView(rw, function(){ rwSet('today'); });
+
+var g = document.getElementById('guess'), gi = document.getElementById('guessIn');
+function gUpdate(){
+  var v = parseFloat(gi.value);
+  document.getElementById('guessVal').textContent = v.toFixed(1) + '%';
+  document.getElementById('markYou').style.left = (v / 6 * 100) + '%';
+}
+gi.addEventListener('input', gUpdate); gUpdate();
+document.getElementById('guessBtn').addEventListener('click', function(){
+  var v = parseFloat(gi.value), off = Math.abs(v - 3.5), msg;
+  g.classList.add('revealed');
+  if(off < 0.05){ msg = 'Spot on. The live result was 3.5%, and the model was off by 1.3 points.'; }
+  else if(off < 1.3){ msg = 'The live result was 3.5%. You were off by ' + off.toFixed(1) + ' points and the model was off by 1.3, so you beat it.'; }
+  else { msg = 'The live result was 3.5%. You were off by ' + off.toFixed(1) + ' points. The model was off by 1.3.'; }
+  document.getElementById('guessOut').textContent = msg + ' For the model: right direction, wrong size.';
+});
+})();
+</script>
+</body>
+</html>
