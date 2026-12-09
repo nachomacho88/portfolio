@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A World Cup quant model and live tracker, built with Claude Code | Matias Rodriguez</title>
+<meta name="description" content="A side project: my own quant model for World Cup stat markets, a live tracker app, and what I learned when my own rules broke it.">
+<meta property="og:title" content="A World Cup quant model and live tracker, built with Claude Code">
+<meta property="og:description" content="A side project: my own quant model for World Cup stat markets, a live tracker app, and what I learned when my own rules broke it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matiasux.com/cases/world-cup-model.html">
+<meta property="og:site_name" content="Matias Rodriguez">
+<meta property="og:image" content="https://matiasux.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matias Rodriguez, product design leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://matiasux.com/cases/world-cup-model.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="anim"</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<div class="page">
+  <header class="bar">
+    <a class="bar-name" href="../">Matias Rodriguez</a>
+    <div class="bar-links">
+      <a class="txt" href="../#work">All work</a>
+      <a class="btn btn-k btn-sm bar-email" href="mailto:matiascassella@gmail.com">Email Matias</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap case-hero">
+      <p class="kicker">Side project. World Cup 2026, built with Claude Code during the tournament.</p>
+      <h1>My own quant model for the World Cup, a live tracker in my pocket, and the night my rules broke it.</h1>
+      <ul class="trio">
+        <li><span class="fig">50,000</span><span>simulated matches per fixture, on top of my own research into each team</span></li>
+        <li><span class="fig" data-to="124">124</span><span>settled bets, every one logged before kick-off and graded after</span></li>
+        <li><span class="fig">8 in 10</span><span>times the plain data beat my own adjustments on the worst night</span></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <div class="stage" aria-label="Four screens from the tracker">
+        <div class="stage-row" tabindex="0">
+        <figure><img src="img/wc-live.webp" alt="The read" width="390" height="844" loading="lazy"><figcaption><strong>The read</strong>Tactics, what each side needs, why the bets, and what would kill them. Written before kick-off.</figcaption></figure>
+        <figure><img src="img/wc-bets.webp" alt="In play" width="390" height="844" loading="lazy"><figcaption><strong>In play</strong>Each bet against its line, a projection to full time, and one status you can read at arm&rsquo;s length.</figcaption></figure>
+        <figure><img src="img/wc-record.webp" alt="The record" width="390" height="844" loading="lazy"><figcaption><strong>The record</strong>Every settled bet by market and by day. The 22% night stays on the list.</figcaption></figure>
+        <figure><img src="img/wc-learned.webp" alt="What we learned" width="390" height="844" loading="lazy"><figcaption><strong>What we learned</strong>The worst night replayed through the fixed rules: 15 of 27 bets would have been stopped.</figcaption></figure>
+        </div>
+        <p class="stage-note">Screens rendered from the app&rsquo;s own code and my bet log. The tournament is over, so the in-play view replays Norway v Senegal with sample mid-match numbers.</p>
+      </div>
+      <div class="story"><h2>Why I built it</h2><div class="story-b"><p>I design sportsbooks for a living and wanted to sit on the other side of the screen for a tournament. Could a careful model read the small markets of a match (shots, corners, throw-ins, goal kicks, tackles, offsides) better than the price on offer?</p><p>It was also a real reason to build something end to end with AI agents: a model, its data feeds, and an app I would trust mid-match.</p></div></div>
+      <div class="story"><h2>The model: three steps, kept apart</h2><div class="story-b"><p>Three steps per fixture, never blended, so a price could not bend a forecast and a hunch could not bend the data.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="lab reveal">
+          <div class="flow">
+            <div class="flow-s"><span class="flow-w">Step 1</span><strong>Team research</strong><p>Tactics, line-ups, playing style and what each side needed. A forecast written before any price was seen.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s ai"><span class="flow-w">Step 2</span><strong>Monte Carlo simulation</strong><p>50,000 simulated matches per fixture, fed by tournament and qualifier data, with small samples pulled back towards the average.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">Step 3</span><strong>Price check</strong><p>Bookmaker odds with the margin stripped out, against both forecasts. A bet needed the research and the data to agree.</p></div>
+          </div>
+          <ul class="statrow">
+            <li><span class="fig" data-to="8">8</span><span>markets priced for both teams, every match</span></li>
+            <li><span class="fig" data-to="8">8</span><span>AI agents, one of them allowed to see the odds</span></li>
+            <li><span class="fig" data-to="68">68</span><span>lessons written down and read before each slate</span></li>
+            <li><span class="fig">10 s</span><span>between live data updates from Sportmonks</span></li>
+            <li><span class="fig">5 min</span><span>between automatic line-up checks before kick-off</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="story"><h2>The tracker: built for a two-second glance</h2><div class="story-b"><p>Mid-match I had one hand and about two seconds. So the rules came before the build: one main thing per view, no more than five elements on a bet card, and a status where colour carries the message and the word confirms it.</p><p>Each bet shows where the count is, where it is heading by full time, and whether to hold or cash out.</p><p>Then I audited it like any product. When the data feed dropped, the screen stayed calm and could show a cash-out prompt that was minutes old. The fix: one data confidence state (live, degraded, stale or error) that drives the banner, the connection dot and every prompt together.</p></div></div>
+      <div class="story"><h2>The night my rules broke it</h2><div class="story-b"><p>On 22 June the model won 20 of 28. Then I layered my own adjustments on top. Two nights later it won 6 of 27.</p><p>A backtest showed the cause. On the ten bets where my rules overrode the plain data, the data was right on eight. The adjustments were the problem, not bad luck.</p><p>So I changed how rules get in. Each lesson became a written guard in the code, and no guard goes live until it passes a backtest. Replaying that night through the fixed rules stops 15 of the 27 bets.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="lab reveal">
+          <div class="vbars">
+            <div class="vb"><i style="--h:71%"></i><span><b>71%</b>22 Jun, 20 of 28</span></div>
+            <div class="vb low"><i style="--h:22%"></i><span><b>22%</b>24 Jun, 6 of 27</span></div>
+            <div class="vb"><i style="--h:61%"></i><span><b>61%</b>25 Jun, 11 of 18</span></div>
+            <div class="vb"><i style="--h:50%"></i><span><b>50%</b>27 Jun, 13 of 26</span></div>
+          </div>
+          <p class="lab-cap">Share of bets won on the four biggest slates. My adjustments went in before 24 June, and the guards went in after it.</p>
+        </div>
+      </div>
+      <div class="story"><h2>How I worked with Claude Code</h2><div class="story-b"><p>I set the method, wrote the brief for each agent and approved every line before it was logged. Claude Code wrote the pipeline, the data fetchers and the app.</p><p>The eight agents had narrow jobs. An analyst wrote the football read. Two advocates argued the over and the under without seeing a price. A trader was the only one allowed to see the odds. An umpire picked the bets, a risk agent tried to break each one, and two more reviewed the words and the screen.</p><p>The part I would reuse anywhere: every session started from a written memory (short lessons plus a map of the code), so the agents picked up where the last session stopped.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="lab reveal">
+          <ul class="statrow">
+            <li><span class="fig" data-to="13">13</span><span>days from first commit to the last slate</span></li>
+            <li><span class="fig" data-to="56">56</span><span>pull requests</span></li>
+            <li><span class="fig" data-to="325">325</span><span>commits, about three in four written by Claude</span></li>
+            <li><span class="fig">7,000</span><span>lines of Python in the pipeline</span></li>
+            <li><span class="fig">3,200</span><span>lines of JavaScript in the tracker</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="story"><h2>The honest caveat</h2><div class="story-b"><p>The record is 62 wins and 57 losses from 124 settled bets, a small profit at small stakes. That is too few bets to call an edge.</p><p>The better test is whether your price beats the closing price, and I did not capture closing prices during the tournament. That is the first thing I would fix next time.</p></div></div>
+
+    </section>
+
+    <section class="wrap">
+      <div class="next">
+        <a class="btn btn-k" href="agentic-brief.html">Next: one brief, with AI agents</a>
+        <a class="btn" href="../#side">Side projects</a>
+      </div>
+    </section>
+    <section class="contact">
+      <div class="wrap block">
+        <h2>Want the working behind this one?</h2>
+        <p class="lede">I can walk you through the research, the files and the decisions that did not make the page. Screens and process detail are available on request.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn-y" href="mailto:matiascassella@gmail.com">Email matiascassella@gmail.com</a>
+          <a class="btn btn-o" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 Matias Rodriguez</footer>
+</div>
+<script src="../site.js"></script>
+<script>
+(function(){
+function seg(lab, attr, fn){
+  lab.querySelectorAll('['+attr+']').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = b.getAttribute(attr);
+      lab.setAttribute('data-state', s);
+      lab.querySelectorAll('['+attr+']').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      fn(s);
+    });
+  });
+}
+function dots(el, n, on, cls){
+  if(!el.children.length){ for(var i=0;i<n;i++){ var d=document.createElement('i'); d.style.transitionDelay=(i*6)+'ms'; el.appendChild(d); } }
+  Array.prototype.forEach.call(el.children, function(d,i){ d.className = i < on ? cls : ''; });
+}
+
+})();
+</script>
+</body>
+</html>

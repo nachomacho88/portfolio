@@ -69,7 +69,7 @@
   /* Content blocks rise in gently as they arrive */
   if (!reduce && io) {
     var seen = new Map();
-    d.querySelectorAll('.bc,.glance > div,.chapter,.glue,.feature,.setup,.phone-fig,.tile,.case,.wip,.job,.ways > div,.between,.habits dl > div,.story,.trio li,.stop,.tl,.next').forEach(function (el) {
+    d.querySelectorAll('.bc,.glance > div,.chapter,.glue,.feature,.stage,.side,.setup,.phone-fig,.tile,.case,.wip,.job,.ways > div,.between,.habits dl > div,.story,.trio li,.stop,.tl,.next').forEach(function (el) {
       if (el.parentNode.closest('.rv')) return;
       var n = seen.get(el.parentNode) || 0; seen.set(el.parentNode, n + 1);
       el.style.setProperty('--i', Math.min(n, 4));
@@ -82,7 +82,7 @@
   var bar = d.querySelector('.bar');
   if (bar) {
     var line = d.createElement('div'); line.className = 'progress'; line.setAttribute('aria-hidden', 'true'); bar.appendChild(line);
-    var links = [].slice.call(d.querySelectorAll('.bar-nav a')), ticking = false;
+    var links = [].slice.call(d.querySelectorAll('.bar-nav a')), ticking = false, last = null;
     var onScroll = function () {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
@@ -95,6 +95,12 @@
           if (s && s.offsetParent !== null && s.getBoundingClientRect().top < window.innerHeight * 0.4) cur = l;
         });
         links.forEach(function (l) { if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        /* On a phone the links scroll sideways: keep the current one in view */
+        if (cur !== last) {
+          last = cur;
+          var nav = cur && cur.parentNode;
+          if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+        }
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
