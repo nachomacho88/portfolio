@@ -16,11 +16,12 @@
 <meta property="og:image:alt" content="Matias Rodriguez, product design leader">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://matiasux.com/cases/world-cup-model.html">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
-<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="anim"</script>
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)r.className="anim";window.addEventListener("pagereveal",function(e){if(e.viewTransition)r.classList.remove("anim")})})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case</a>
@@ -35,7 +36,7 @@
   <main id="main">
     <section class="wrap case-hero">
       <p class="kicker">Side project. World Cup 2026, built with Claude Code during the tournament.</p>
-      <h1>My own quant model for the World Cup, a live tracker in my pocket, and the night my rules broke it.</h1>
+      <h1 style="view-transition-name:t-wc">My own quant model for the World Cup, a live tracker in my pocket, and the night my rules broke it.</h1>
       <ul class="trio">
         <li><span class="fig">50,000</span><span>simulated matches per fixture, on top of my own research into each team</span></li>
         <li><span class="fig" data-to="124">124</span><span>settled bets, every one logged before kick-off and graded after</span></li>
@@ -45,10 +46,10 @@
     <section class="wrap">
       <div class="stage" aria-label="Four screens from the tracker">
         <div class="stage-row" tabindex="0">
-        <figure><img src="img/wc-live.webp" alt="The read" width="390" height="844" loading="lazy"><figcaption><strong>The read</strong>Tactics, what each side needs, why the bets, and what would kill them. Written before kick-off.</figcaption></figure>
-        <figure><img src="img/wc-bets.webp" alt="In play" width="390" height="844" loading="lazy"><figcaption><strong>In play</strong>Each bet against its line, a projection to full time, and one status you can read at arm&rsquo;s length.</figcaption></figure>
+        <figure><img style="view-transition-name:s-wc-live" src="img/wc-live.webp" alt="The read" width="390" height="844" loading="lazy"><figcaption><strong>The read</strong>Tactics, what each side needs, why the bets, and what would kill them. Written before kick-off.</figcaption></figure>
+        <figure><img style="view-transition-name:s-wc-bets" src="img/wc-bets.webp" alt="In play" width="390" height="844" loading="lazy"><figcaption><strong>In play</strong>Each bet against its line, a projection to full time, and one status you can read at arm&rsquo;s length.</figcaption></figure>
         <figure><img src="img/wc-record.webp" alt="The record" width="390" height="844" loading="lazy"><figcaption><strong>The record</strong>Every settled bet by market and by day. The 22% night stays on the list.</figcaption></figure>
-        <figure><img src="img/wc-learned.webp" alt="What we learned" width="390" height="844" loading="lazy"><figcaption><strong>What we learned</strong>The worst night replayed through the fixed rules: 15 of 27 bets would have been stopped.</figcaption></figure>
+        <figure><img style="view-transition-name:s-wc-learned" src="img/wc-learned.webp" alt="What we learned" width="390" height="844" loading="lazy"><figcaption><strong>What we learned</strong>The worst night replayed through the fixed rules: 15 of 27 bets would have been stopped.</figcaption></figure>
         </div>
         <p class="stage-note">Screens rendered from the app&rsquo;s own code and my bet log. The tournament is over, so the in-play view replays Norway v Senegal with sample mid-match numbers.</p>
       </div>

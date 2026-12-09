@@ -108,6 +108,27 @@
     onScroll();
   }
 
+
+  /* Theme toggle: follows the system until the visitor chooses */
+  var slot = d.querySelector('.bar-right,.bar-links');
+  if (slot) {
+    var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+    var tb = d.createElement('button'); tb.type = 'button'; tb.className = 'theme';
+    var paint = function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      tb.innerHTML = dark ? sun : moon;
+      tb.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    tb.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      var apply = function () { root.setAttribute('data-theme', next); paint(); };
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      if (!reduce && d.startViewTransition) d.startViewTransition(apply); else apply();
+    });
+    paint(); slot.insertBefore(tb, slot.lastElementChild);
+  }
+
   /* Printing always shows finished figures */
   window.addEventListener('beforeprint', function () {
     d.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); });
