@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rune Arena: a multiplayer browser game built with AI agents | Matias Rodriguez</title>
+<meta name="description" content="A side project: a browser arena fighter where every shot is aimed by hand, balanced with bot simulations and built by directing AI agents.">
+<meta property="og:title" content="Rune Arena: a multiplayer browser game built with AI agents">
+<meta property="og:description" content="A side project: a browser arena fighter where every shot is aimed by hand, balanced with bot simulations and built by directing AI agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.1/index.css">
+<link rel="stylesheet" href="../site.css">
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className="anim"</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<div class="page">
+  <header class="bar">
+    <a class="bar-name" href="../index.html">Matias Rodriguez</a>
+    <div class="bar-links">
+      <a class="txt" href="../index.html#decisions">All work</a>
+      <a class="btn btn-k btn-sm bar-email" href="mailto:matiascassella@gmail.com">Email Matias</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap case-hero">
+      <p class="kicker">Side project. Rune Arena, 2026, built with AI agents.</p>
+      <h1>A multiplayer browser game where every shot is aimed by hand, and bots tell me what is unfair.</h1>
+      <ul class="trio">
+        <li><span class="fig" data-to="6">6</span><span>fighters in a match, with bots that give up their seat when a person joins</span></li>
+        <li><span class="fig" data-to="4">4</span><span>painted arenas, three classes, 14 weapons and 16 abilities</span></li>
+        <li><span class="fig" data-to="45">45</span><span>automated gameplay tests behind every change</span></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <div class="stage wide" aria-label="Rune Arena in play">
+        <video class="stage-video" id="clip" autoplay muted loop playsinline preload="metadata" poster="img/rune-poster.webp" width="1280" height="720" aria-label="Nineteen seconds of gameplay: six fighters trading arrows, spells and sword swings in a castle arena">
+          <source src="img/rune-gameplay.mp4" type="video/mp4">
+        </video>
+        <div class="stage-row">
+        <figure><img src="img/rune-keep.webp" alt="Moonwatch Keep" width="960" height="540" loading="lazy"><figcaption><strong>Moonwatch Keep</strong>A gate tunnel below, a signal tower above.</figcaption></figure>
+        <figure><img src="img/rune-foundry.webp" alt="Emberfall Foundry" width="1280" height="720" loading="lazy"><figcaption><strong>Emberfall Foundry</strong>A furnace pit, a conveyor and a crane rail.</figcaption></figure>
+        <figure><img src="img/rune-aqueduct.webp" alt="Thornveil Aqueduct" width="960" height="540" loading="lazy"><figcaption><strong>Thornveil Aqueduct</strong>A broken water channel across a ravine.</figcaption></figure>
+        <figure><img src="img/rune-spire.webp" alt="Frostbell Spire" width="960" height="540" loading="lazy"><figcaption><strong>Frostbell Spire</strong>A glacier climb to a bell perch.</figcaption></figure>
+        </div>
+        <p class="stage-note">Gameplay clip and screens captured from the game itself.</p>
+      </div>
+      <div class="story"><h2>Why I built it</h2><div class="story-b"><p>I wanted a fast arena fighter in the spirit of Soldat, playable in a browser tab with no download and no account. Skill should come from aim and movement, not from stats.</p><p>It was also a test of how far one person can take a real-time multiplayer game by directing AI agents and judging the result as a designer.</p></div></div>
+      <div class="story"><h2>One rule: aimed by hand</h2><div class="story-b"><p>Every sword swing, arrow and spell is aimed with the mouse. Nothing locks on and nothing rolls dice to hit.</p><p>That rule is hard on newcomers, so the game has two doors. In an Easy game, melee swings turn towards an enemy in reach and a near miss is pulled most of the way onto the target. In a Hardcore game there is no help. Bots never get help in either, and the server enforces the setting so nobody can switch it on quietly.</p></div></div>
+      <div class="story"><h2>Layout and words first, art second</h2><div class="story-b"><p>I locked every screen in plain boxes first: what is on it, what it says, where it sits. Only then did I brief an image model for the art.</p><p>The brief ran in three passes with my approval between each: a style frame for two screens, then every screen, then the production assets. It fixed what could not change, such as the HUD staying inside the bottom strip because fighters stand just above it, and it set one rule above the rest: readability beats decoration.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="shots">
+          <figure><img src="img/rune-select-plain.webp" alt="Before: the layout pass" width="1280" height="720" loading="lazy"><figcaption><strong>Before: the layout pass</strong>Three classes, their stats, weapons and abilities, in plain boxes.</figcaption></figure>
+          <figure><img src="img/rune-select-art.webp" alt="After: the style frame" width="1280" height="720" loading="lazy"><figcaption><strong>After: the style frame</strong>Same content in the same places, with the art direction applied.</figcaption></figure>
+        </div>
+      </div>
+      <div class="story"><h2>Balance by numbers, not by feel</h2><div class="story-b"><p>Bots send the same inputs a person does, so I can run match after match between them and read the result. A balance lab inside the game exposes every combat number, and a change applies mid-fight.</p><p>The bots showed archers winning 40 to 47% of six-fighter matches, against a fair share of 33%. I gave arrows steeper arcs, a shorter reach and less speed. Archers still win too often, so damage that falls off with distance is next.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="shots one">
+          <figure><img src="img/rune-lab.webp" alt="The balance lab" width="1600" height="900" loading="lazy"><figcaption><strong>The balance lab</strong>Every weapon, ability and status effect as an editable number, with a simulation tab that replays bot matches.</figcaption></figure>
+        </div>
+      </div>
+      <div class="story"><h2>Maps: asymmetric, but fair</h2><div class="story-b"><p>The brief for the second set of maps came from playing the first four. It bans symmetry outright, so each map has a shape you can describe in one sentence, and it balances by value, not by shape.</p><p>Every spawn needs two exits within a second of running. High ground has to cost something: small, exposed from two sides and reachable by two routes. And for every long sightline an archer can hold, there is a covered path a warrior can take.</p></div></div>
+
+      <div class="story story-wide">
+        <div class="shots one">
+          <figure><img src="img/rune-layouts.webp" alt="The four arenas at a common scale" width="1560" height="1014" loading="lazy"><figcaption><strong>The four arenas at a common scale</strong>Solid ground, drop-through ledges and spawn points, used to check routes before any painting.</figcaption></figure>
+        </div>
+      </div>
+      <div class="story"><h2>Online, and safe to share</h2><div class="story-b"><p>One server runs the real match and every browser only sends inputs, so a modified client cannot give itself health or speed. A separate test suite attacks a live server the way a hostile player would.</p><p>Public rooms always have a match running. Bots fill the six seats, a newcomer watches until the next round and then takes a bot&rsquo;s seat, and a player who leaves is replaced by a bot.</p></div></div>
+      <div class="story"><h2>How I worked</h2><div class="story-b"><p>I set the rules, the feel, the screen layouts and the briefs. Claude Code wrote the game: the simulation, the bots, the netcode and the tests. An image model painted the characters and arenas from my briefs.</p><p>My part was the part a design lead does anyway: decide what matters, write it down clearly enough that someone else can build it, then check the result against numbers and not against my own taste.</p></div></div>
+      <div class="story"><h2>What is still wrong</h2><div class="story-b"><p>It is a prototype. Archers are still the strongest class in a free-for-all. The second set of maps is laid out but not painted. And I have measured balance with bots only, not yet with people using aim help.</p></div></div>
+
+    </section>
+
+    <section class="wrap">
+      <div class="next">
+        <a class="btn btn-k" href="agentic-brief.html">Next: one brief, with AI agents</a>
+        <a class="btn" href="../index.html#decisions">All work</a>
+      </div>
+    </section>
+    <section class="contact">
+      <div class="wrap block">
+        <h2>Want the working behind this one?</h2>
+        <p class="lede">I can walk you through the research, the files and the decisions that did not make the page. Screens and process detail are available on request.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn-y" href="mailto:matiascassella@gmail.com">Email matiascassella@gmail.com</a>
+          <a class="btn btn-o" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 Matias Rodriguez</footer>
+</div>
+<script src="../site.js"></script>
+<script>
+(function(){
+function seg(lab, attr, fn){
+  lab.querySelectorAll('['+attr+']').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = b.getAttribute(attr);
+      lab.setAttribute('data-state', s);
+      lab.querySelectorAll('['+attr+']').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      fn(s);
+    });
+  });
+}
+function dots(el, n, on, cls){
+  if(!el.children.length){ for(var i=0;i<n;i++){ var d=document.createElement('i'); d.style.transitionDelay=(i*6)+'ms'; el.appendChild(d); } }
+  Array.prototype.forEach.call(el.children, function(d,i){ d.className = i < on ? cls : ''; });
+}
+var clip=document.getElementById('clip');
+if(clip && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ clip.removeAttribute('autoplay'); clip.pause(); clip.controls=true; }
+})();
+</script>
+</body>
+</html>
