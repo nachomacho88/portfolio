@@ -481,6 +481,16 @@ footer{max-width:var(--max);margin:0 auto !important;padding:1.5rem var(--gut);f
 .stage figcaption strong{display:block;color:#fff;font-weight:600}
 .stage-note{margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid #2c3431;font-size:.8rem;line-height:1.5;color:#8a9490;max-width:none}
 .stage :focus-visible{outline-color:#fff}
+.stage.wide .stage-video{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:2rem;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.stage.wide figure:nth-of-type(even){margin-top:0}
+.stage.wide img{border:0;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.stage.wide .stage-row{gap:1.5rem}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem}
+.shots.one{grid-template-columns:minmax(0,1fr)}
+.shots figure{margin:0;min-width:0}
+.shots img{display:block;width:100%;height:auto;border-radius:14px;background:var(--dark)}
+.shots figcaption{margin-top:.9rem;font-size:.9rem;line-height:1.45;color:var(--soft)}
+.shots figcaption strong{display:block;color:var(--ink);font-weight:600}
 .js .stage.rv figure{opacity:0;transform:translateY(36px)}
 .js .stage.rv.rv-in figure{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .stage.rv.rv-in figure:nth-of-type(2){transition-delay:.12s}
@@ -614,6 +624,9 @@ footer{max-width:var(--max);margin:0 auto !important;padding:1.5rem var(--gut);f
   .stage figure{flex:0 0 62%;scroll-snap-align:center}
   .stage figure:nth-of-type(even){margin-top:0}
   .stage-note{margin:1.25rem 1.5rem 0}
+  .stage.wide .stage-video{width:auto;margin:0 1.5rem 1.5rem;max-width:calc(100% - 3rem);border-radius:10px}
+  .stage.wide figure{flex:0 0 78%}
+  .shots{grid-template-columns:minmax(0,1fr)}
   .lab .vbars{height:200px;gap:.7rem}
   .thumb{aspect-ratio:16 / 8}
   .bc,.bc-5,.bc-7{grid-column:span 6}
@@ -720,6 +733,7 @@ details.more .detail{margin-top:1.25rem}
 .side-phones img{flex:1 1 0;min-width:0;height:auto;border-radius:1.1rem;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .side-phones img:nth-child(2){margin-top:8%}
 .side:hover .side-phones img{transform:translateY(-6px)}
+.side:hover .side-media:not(.side-phones) img{transform:scale(1.03)}
 .side-h{font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.03em;line-height:1.14;margin-top:.45rem}
 .side-h a{text-decoration:none}
 .side-p{margin-top:.8rem;color:#2c3230;max-width:32em}
