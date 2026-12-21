@@ -1032,3 +1032,32 @@ details.more .detail{margin-top:1.25rem}
   .sf-byr{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sf-waves{height:90px}
 }
+
+.sf-ten{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2rem;align-items:center}
+.sf-ten-card{position:relative;aspect-ratio:1/1;border-radius:20px;display:grid;grid-template-columns:repeat(5,1fr);align-content:start;gap:1.5rem;padding:1rem;overflow:hidden;background:radial-gradient(90% 90% at 80% 0%,rgba(255,214,140,.55),transparent 55%),linear-gradient(160deg,#19b3a6,#0b5f74 60%,#04283a)}
+.sf-ten-card span{grid-column:1/-1;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#eafcfb}
+.sf-ten-card b{grid-column:1/-1;font-size:clamp(5rem,11vw,7.5rem);line-height:.85;font-weight:700;letter-spacing:-.05em;color:#fff;text-align:center;text-shadow:0 6px 30px rgba(4,40,58,.5)}
+.sf-ten-card i{font-style:normal;font-size:.8rem;font-weight:700;text-align:center;padding:.3rem 0;margin:0 .12rem;border-radius:6px;background:#f5c518;color:#04283a;font-variant-numeric:tabular-nums}
+.sf-ten-b{display:grid;gap:.8rem}
+.sf-ten-b h3{font-size:1.35rem;line-height:1.2;color:#fff}
+.sf-ten-b p{color:#bfe1e5;font-size:.98rem;max-width:36em}
+.btn-w{background:#fff;color:#04283a;border-color:#fff}
+.sf-run{list-style:none;display:grid}
+.sf-run li{display:grid;grid-template-columns:7rem minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:baseline;padding:.8rem 0;border-top:1px solid rgba(255,255,255,.12);font-size:.92rem;color:#bfe1e5}
+.rn-r{font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#8fc2c9}
+.rn-o b{display:block;color:#fff;font-weight:600}.rn-o small{font-size:.78rem;color:#8fc2c9}
+.rn-s b{color:#fff;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.rn-t i{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.1rem .4rem;border-radius:4px;margin-left:.5rem}
+.sf-run .ok .rn-t i{background:#4fe0c5;color:#04283a}.sf-run .no .rn-t i{background:#ff9a8f;color:#3a0a05}
+.sf-byr-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sf-pay{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.sf-pay caption{text-align:left;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#8fc2c9;padding-bottom:.5rem}
+.sf-pay th,.sf-pay td{text-align:right;padding:.55rem .4rem;border-top:1px solid rgba(255,255,255,.12);color:#bfe1e5;font-weight:400}
+.sf-pay th:first-child{text-align:left}
+.sf-pay td{color:#fff;font-weight:600;font-size:1.05rem}.sf-pay td.up{color:#4fe0c5}
+.sf-plate .lab{background:none;padding:0}
+@media (max-width:760px){
+  .sf-ten{grid-template-columns:minmax(0,1fr)}.sf-ten-card{max-width:13rem}
+  .sf-run li{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem}
+  .rn-r{grid-column:1/-1}.rn-t{grid-column:1/-1}
+}
