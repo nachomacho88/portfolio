@@ -118,6 +118,7 @@
           <dl class="facts"><div><dt>Role</dt><dd>Solo: data design and method</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>May 2026</dd></div></dl>
           <h3 class="side-h">Surf contest data, without scraping</h3>
           <p class="side-p">A proof of concept for a surf prediction model: two seasons of pro heat results, each matched to the tide and wind at the minute it ran. No scraper. An AI model does the typing and a validator I specified does the checking.</p>
+          <p class="side-p"><strong>What it reads that a price does not.</strong> The tide phase and wind direction at the minute each heat started. Both can change inside a 30-minute heat, so the data is keyed to the heat, not the day.</p>
           <p class="side-p">The design decision that mattered: heat start times are often missing, so every heat carries a precision grade (exact, within the hour, date only). The model weights the heat by it and no data is thrown away.</p>
           <ul class="mc-figs">
             <li><span class="fig">~1,000</span><span>heats in scope across two seasons</span></li>
