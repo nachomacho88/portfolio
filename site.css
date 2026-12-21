@@ -944,3 +944,25 @@ details.more .detail{margin-top:1.25rem}
 .pipe b{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#232b28;color:#fff;font-size:.78rem;font-weight:600}
 .pipe li.hot{border-color:#52b796;color:#fff}
 .pipe li.hot b{background:#52b796;color:#0c0f0e}
+
+/* ---------- Surf case: heat scoreboard ---------- */
+.sheat{display:grid;gap:1rem}
+.sh-row{display:grid;grid-template-columns:9rem minmax(0,1fr) 4rem;gap:1rem;align-items:center}
+.sh-n{font-weight:500;font-size:.95rem}
+.sh-bar{display:flex;gap:3px;height:38px}
+.sh-bar i{width:var(--w);background:var(--h-b9c0bc);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:.5rem;min-width:0}
+.sh-bar i.b{opacity:.6}
+.sh-bar em{font-style:normal;font-size:.8rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sh-row.win .sh-bar i{background:var(--accent)}
+.sh-row.win .sh-bar em{color:#fff}
+.sh-row b{font-size:1.3rem;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.statrow.grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+.statrow.grades .fig{font-size:1.35rem}
+@media (max-width:760px){
+  .sh-row{grid-template-columns:minmax(0,1fr) 3.4rem;gap:.3rem 1rem}
+  .sh-n{grid-column:1 / -1}
+  .statrow.grades{grid-template-columns:minmax(0,1fr)}
+}
+.flow.flow-4{grid-template-columns:minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr)}
+.flow.flow-4 .flow-a{margin:0 .25rem}
+.sh-bar i[style*="--w:0.0%"]{display:none}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surf contest data for a heat-by-heat model | Matias Rodriguez</title>
+<meta name="description" content="A side project: a surf prediction model starts with data nobody sells. How I got two seasons of heat results without a scraper, and matched each heat to its tide and wind.">
+<meta property="og:title" content="Surf contest data for a heat-by-heat model">
+<meta property="og:description" content="A side project: a surf prediction model starts with data nobody sells. How I got two seasons of heat results without a scraper, and matched each heat to its tide and wind.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matiasux.com/cases/surf-model.html">
+<meta property="og:site_name" content="Matias Rodriguez">
+<meta property="og:image" content="https://matiasux.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matias Rodriguez, product design leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://matiasux.com/cases/surf-model.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)r.className="anim";window.addEventListener("pagereveal",function(e){if(e.viewTransition)r.classList.remove("anim")})})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<div class="page">
+  <header class="bar">
+    <a class="bar-name" href="../">Matias Rodriguez</a>
+    <div class="bar-links">
+      <a class="txt" href="../side-projects.html">Side projects</a>
+      <a class="btn btn-k btn-sm bar-email" href="mailto:matiascassella@gmail.com">Email Matias</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap case-hero">
+      <p class="kicker">Side project. A surf contest model, proof of concept, 2026.</p>
+      <h1 style="view-transition-name:t-surf">The best wave of the heat lost by 0.66. I wanted to know what the ocean was doing.</h1>
+      <dl class="facts"><div><dt>Role</dt><dd>Solo: data design and method</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>May 2026</dd></div></dl>
+      <ul class="trio">
+        <li><span class="fig">0.66</span><span>points between first and second in the heat that started this</span></li>
+        <li><span class="fig">~1,000</span><span>heats in scope, across two seasons of the Championship Tour</span></li>
+        <li><span class="fig" data-to="3">3</span><span>grades of time precision, so no heat is thrown away</span></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <div class="story"><h2>One heat, three surfers, 30 minutes</h2><div class="story-b"><p>El Salvador, 2025, the opening round at Punta Roca. Marco Mignot rode the best wave of the heat, a 7.17. Ethan Ewing never matched it. Ewing still won.</p><p>A surf heat is scored on your best two waves. Ewing found a 6.00 and a 5.50. Mignot could not find a second wave to back up his first.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab reveal">
+          <div class="sheat"><div class="sh-row win"><span class="sh-n">Ethan Ewing</span><span class="sh-bar"><i style="--w:30.0%"><em>6.00</em></i><i class="b" style="--w:27.5%"><em>5.50</em></i></span><b>11.50</b></div><div class="sh-row "><span class="sh-n">Marco Mignot</span><span class="sh-bar"><i style="--w:35.9%"><em>7.17</em></i><i class="b" style="--w:18.4%"><em>3.67</em></i></span><b>10.84</b></div><div class="sh-row "><span class="sh-n">Levi Slawson</span><span class="sh-bar"><i style="--w:24.1%"><em>4.83</em></i><i class="b" style="--w:0.0%"><em></em></i></span><b>4.83</b></div></div>
+          <p class="lab-cap">Surf City El Salvador Pro 2025, men&rsquo;s opening round, heat 5. Each bar is a surfer&rsquo;s two counting waves. Scores from the World Surf League results page.</p>
+        </div>
+      </div>
+      <div class="story"><h2>The question a ranking cannot answer</h2><div class="story-b"><p>Form and ranking tell you who the better surfer is. They do not tell you who the next 30 minutes will suit.</p><p>A heat is a short window on a moving ocean. The tide phase and the wind direction can both change inside it. One surfer gets two good waves. The other gets one great wave and then waits.</p><p>So the model I want asks a different question: given this break, this tide and this wind, at this minute, who finds a second wave?</p></div></div>
+      <div class="story"><h2>The data does not exist, so I built the way to get it</h2><div class="story-b"><p>To answer that, every heat needs its exact start time, so it can be matched to the tide and wind at that minute. Nobody sells that table.</p><p>I did not want a scraper. So the method has four steps, and a person stays in the first one.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab reveal">
+          <div class="flow flow-4">
+            <div class="flow-s"><span class="flow-w">Me</span><strong>Open the page</strong><p>I load the contest results in my own browser and copy what I can see.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s ai"><span class="flow-w">AI model</span><strong>Type it up</strong><p>One prompt turns the page into three tables: events, heats and surfers.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">Validator</span><strong>Check every row</strong><p>A strict script rejects anything that does not add up. I fix and re-run.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">Database</span><strong>Load it</strong><p>Clean rows go in. Loading the same event twice changes nothing.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="story"><h2>AI makes the same mistakes every time. So I wrote them down.</h2><div class="story-b"><p>An AI model is a fast typist and a confident one. On this job it fails in predictable ways, so each failure became a rule in the validator, with a test behind it.</p>
+        <ul class="ra-rules">
+          <li><strong>Invented times.</strong> A start time marked exact must come from a real source. A guess marked exact is rejected.</li>
+          <li><strong>Scores that do not add up.</strong> Two waves must equal the total.</li>
+          <li><strong>Two winners, or the wrong head count.</strong> A three-surfer heat has three rows and one first place.</li>
+          <li><strong>Names that drift.</strong> Jack Robinson and Jack Robison are flagged as probably one person.</li>
+          <li><strong>Heats outside the event.</strong> A heat dated before the contest started cannot be right.</li>
+        </ul></div></div>
+      <div class="story"><h2>The decision that mattered: grade the time, keep the heat</h2><div class="story-b"><p>Start times are often missing from the results. The easy fix is to drop those heats. With about a thousand heats in total, that is too much to lose.</p><p>So every heat carries a grade, and the model trusts it by that grade.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab reveal">
+          <ul class="statrow grades">
+            <li><span class="fig">Exact</span><span>From the webcast or live scores, within a minute. Full weight.</span></li>
+            <li><span class="fig">Within the hour</span><span>Worked out from the heat order and the day&rsquo;s start. Less weight.</span></li>
+            <li><span class="fig">Date only</span><span>Only the day is known. Least weight, still kept.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="story"><h2>Where it stands</h2><div class="story-b"><p>This is a proof of concept. The method, the validator and the loader work, with 11 automated tests and one sample event loaded cleanly.</p><p>The model itself is not built yet. It needs at least five events loaded and matched to conditions first. I estimated two weekends and about five US dollars of AI use for the full two seasons.</p><p>So I cannot yet say whether tide and wind beat a ranking. That is the test this data exists to run.</p></div></div>
+    </section>
+
+    <section class="wrap">
+      <div class="next">
+        <a class="btn btn-k" href="world-cup-model.html">Next: my World Cup model</a>
+        <a class="btn" href="../side-projects.html">Side projects</a>
+      </div>
+    </section>
+    <section class="contact">
+      <div class="wrap block">
+        <h2>Want the working behind this one?</h2>
+        <p class="lede">I can walk you through the research, the files and the decisions that did not make the page. Screens and process detail are available on request.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn-y" href="mailto:matiascassella@gmail.com">Email matiascassella@gmail.com</a>
+          <a class="btn btn-o" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 Matias Rodriguez</footer>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

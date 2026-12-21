@@ -116,15 +116,14 @@
         </div>
         <div class="side-text">
           <dl class="facts"><div><dt>Role</dt><dd>Solo: data design and method</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>May 2026</dd></div></dl>
-          <h3 class="side-h">Surf contest data, without scraping</h3>
-          <p class="side-p">A proof of concept for a surf prediction model: two seasons of pro heat results, each matched to the tide and wind at the minute it ran. No scraper. An AI model does the typing and a validator I specified does the checking.</p>
-          <p class="side-p"><strong>What it reads that a price does not.</strong> The tide phase and wind direction at the minute each heat started. Both can change inside a 30-minute heat, so the data is keyed to the heat, not the day.</p>
-          <p class="side-p">The design decision that mattered: heat start times are often missing, so every heat carries a precision grade (exact, within the hour, date only). The model weights the heat by it and no data is thrown away.</p>
+          <h3 class="side-h" style="view-transition-name:t-surf"><a href="cases/surf-model.html">The best wave lost by 0.66. What was the ocean doing?</a></h3>
+          <p class="side-p">Ewing beat Mignot 11.50 to 10.84 in El Salvador, without the best wave of the heat. A ranking cannot explain that. So I am building the data for a model that can: two seasons of heats, each matched to its tide and wind, collected without a scraper.</p>
           <ul class="mc-figs">
             <li><span class="fig">~1,000</span><span>heats in scope across two seasons</span></li>
             <li><span class="fig">3</span><span>grades of time precision on every heat</span></li>
             <li><span class="fig">11</span><span>automated tests on the validator</span></li>
           </ul>
+          <p class="case-link"><a class="btn btn-k" href="cases/surf-model.html">Read the story</a></p>
         </div>
       </article>
     </section>
