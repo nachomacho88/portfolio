@@ -936,3 +936,11 @@ details.more .detail{margin-top:1.25rem}
   .case-hero .facts{flex-direction:column;gap:.15rem}
 }
 .bc .facts{margin-bottom:.6rem}
+
+/* ---------- Side projects: pipeline panel ---------- */
+.side-pipe{display:grid;place-items:center;padding:8%;aspect-ratio:auto;min-height:100%}
+.pipe{list-style:none;display:grid;gap:.6rem;width:100%;max-width:26rem}
+.pipe li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;padding:.85rem 1rem;border:1px solid #2c3431;border-radius:12px;color:#d7ddd9;font-size:.9rem;line-height:1.35;background:rgba(255,255,255,.03)}
+.pipe b{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#232b28;color:#fff;font-size:.78rem;font-weight:600}
+.pipe li.hot{border-color:#52b796;color:#fff}
+.pipe li.hot b{background:#52b796;color:#0c0f0e}

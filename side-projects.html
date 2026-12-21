@@ -46,12 +46,31 @@
     <section class="wrap page-top">
       <p class="kicker">Side projects</p>
       <h1>What I build on my own time</h1>
-      <p class="lede">Two side projects from this year, run on the same habit: build it, measure it, and let the numbers overrule me.</p>
+      <p class="lede">Four side projects from this year, run on the same habit: build it, measure it, and let the numbers overrule me.</p>
     </section>
 
     <section class="wrap block" id="side" style="padding-top:0">
 
-      <article class="side">
+      <article class="side" id="arena">
+        <a class="side-media side-phones" href="cases/agentic-brief.html" tabindex="-1" aria-hidden="true">
+          <img src="cases/img/home-new.webp" alt="" width="390" height="844" loading="lazy" style="view-transition-name:s-home-new">
+          <img src="cases/img/my-bets.webp" alt="" width="390" height="844" loading="lazy">
+          <img src="cases/img/slip.webp" alt="" width="390" height="844" loading="lazy">
+        </a>
+        <div class="side-text">
+          <dl class="facts"><div><dt>Role</dt><dd>Solo, directing ten AI agents</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>2026, about 5 hours</dd></div></dl>
+          <h3 class="side-h" style="view-transition-name:t-agentic"><a href="cases/agentic-brief.html">Arena: a test of agentic AI on one sportsbook brief</a></h3>
+          <p class="side-p">A fictional sportsbook called Arena, built to test how far AI agents can take a brief. I directed ten agents, they built, and I checked every screen and number. One brief became 40 screens and a tested plan.</p>
+          <ul class="mc-figs">
+            <li><span class="fig">&asymp;5 h</span><span>start to finish</span></li>
+            <li><span class="fig" data-to="40">40</span><span>screens, none drawn by hand</span></li>
+            <li><span class="fig" data-to="140" data-pre="&asymp;">&asymp;140</span><span>rounds of direction</span></li>
+          </ul>
+          <p class="case-link"><a class="btn btn-k" href="cases/agentic-brief.html">Read the case</a></p>
+        </div>
+      </article>
+
+      <article class="side side-flip">
         <a class="side-media side-phones" href="cases/world-cup-model.html" tabindex="-1" aria-hidden="true">
           <img style="view-transition-name:s-wc-live" src="cases/img/wc-live.webp" alt="" width="390" height="844" loading="lazy">
           <img style="view-transition-name:s-wc-bets" src="cases/img/wc-bets.webp" alt="" width="390" height="844" loading="lazy">
@@ -69,7 +88,7 @@
         </div>
       </article>
 
-      <article class="side side-flip">
+      <article class="side">
         <a class="side-media" href="cases/rune-arena.html" tabindex="-1" aria-hidden="true">
           <img src="cases/img/rune-arena.webp" alt="" width="1280" height="880" loading="lazy">
         </a>
@@ -83,6 +102,28 @@
             <li><span class="fig">45</span><span>automated gameplay tests behind every change</span></li>
           </ul>
           <p class="case-link"><a class="btn btn-k" href="cases/rune-arena.html">See the art direction</a></p>
+        </div>
+      </article>
+
+      <article class="side side-flip" id="surf">
+        <div class="side-media side-pipe" aria-hidden="true">
+          <ol class="pipe">
+            <li><b>1</b><span>I open the contest results page in my own browser</span></li>
+            <li><b>2</b><span>An AI model turns the page into three tables</span></li>
+            <li class="hot"><b>3</b><span>A strict validator catches the errors AI models make</span></li>
+            <li><b>4</b><span>Clean rows load into the database, safe to re-run</span></li>
+          </ol>
+        </div>
+        <div class="side-text">
+          <dl class="facts"><div><dt>Role</dt><dd>Solo: data design and method</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>May 2026</dd></div></dl>
+          <h3 class="side-h">Surf contest data, without scraping</h3>
+          <p class="side-p">A proof of concept for a surf prediction model: two seasons of pro heat results, each matched to the tide and wind at the minute it ran. No scraper. An AI model does the typing and a validator I specified does the checking.</p>
+          <p class="side-p">The design decision that mattered: heat start times are often missing, so every heat carries a precision grade (exact, within the hour, date only). The model weights the heat by it and no data is thrown away.</p>
+          <ul class="mc-figs">
+            <li><span class="fig">~1,000</span><span>heats in scope across two seasons</span></li>
+            <li><span class="fig">3</span><span>grades of time precision on every heat</span></li>
+            <li><span class="fig">11</span><span>automated tests on the validator</span></li>
+          </ul>
         </div>
       </article>
     </section>
