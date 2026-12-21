@@ -1061,3 +1061,19 @@ details.more .detail{margin-top:1.25rem}
   .sf-run li{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem}
   .rn-r{grid-column:1/-1}.rn-t{grid-column:1/-1}
 }
+
+/* surf card + footer gap */
+.side-surf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.25rem;align-items:center;padding:6%;color:#e8f6f7;text-decoration:none;background:radial-gradient(70% 80% at 90% 0%,rgba(255,214,140,.35),transparent 60%),linear-gradient(170deg,#0b6474,#06384c 55%,#03202f)}
+.ss-ten{display:grid;gap:.4rem}
+.ss-ten span{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#bfe1e5}
+.ss-ten b{font-size:clamp(4rem,9vw,7rem);line-height:.85;font-weight:700;letter-spacing:-.05em;color:#fff}
+.ss-ten small{font-size:.78rem;line-height:1.35;color:#bfe1e5}
+.ss-run{list-style:none;display:grid}
+.ss-run li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:.1rem .6rem;padding:.45rem 0;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;align-items:baseline}
+.ss-run span{font-size:.62rem;font-weight:600;letter-spacing:.06em;color:#8fc2c9}
+.ss-run b{color:#fff;font-weight:600}
+.ss-run em{font-style:normal;font-variant-numeric:tabular-nums;color:#bfe1e5;grid-column:2}
+.ss-run i{font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;grid-column:3;grid-row:1}
+.ss-run .ok i{color:#4fe0c5}.ss-run .no i{color:#ff9a8f}
+@media (max-width:760px){.side-surf{aspect-ratio:auto;grid-template-columns:minmax(0,1fr);padding:1.25rem}}
+main>section:has(+.contact){padding-bottom:0}
