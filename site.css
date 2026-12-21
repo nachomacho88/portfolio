@@ -904,3 +904,35 @@ details.more .detail{margin-top:1.25rem}
   .ra-class figcaption em{font-size:.7rem}
 }
 @media print{.ra-hero video{display:none}}
+
+/* ---------- Role, where, when ---------- */
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.85rem;line-height:1.4}
+.facts div{display:flex;gap:.4rem;align-items:baseline}
+.facts dt{color:var(--soft)}
+.facts dd{font-weight:500;color:var(--ink)}
+.case-hero .facts{margin-top:1.6rem;font-size:.95rem;gap:.4rem 2.25rem}
+.bc .facts{flex-direction:column;gap:.15rem}
+.feature .facts dd{color:#fff}
+.feature .facts dt{color:#aab3ae}
+.tile .facts,.mini-case .facts,.side .facts{margin-bottom:.5rem}
+/* ---------- Page tops and the work index ---------- */
+.page-top{padding-top:4.5rem;padding-bottom:3.5rem}
+.page-top h1{font-size:clamp(2.1rem,4vw,3.1rem);line-height:1.08;max-width:16em}
+.page-top .lede{margin-top:1.2rem;max-width:38em}
+.subnav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding-bottom:2.5rem;font-size:.9rem}
+.subnav a{color:var(--soft)}
+.idx{list-style:none;border-bottom:1px solid var(--line)}
+.idx-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:.5rem 2.5rem;align-items:center;padding:1.4rem 0;border-top:1px solid var(--line)}
+.idx-h{font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
+.idx-h a{text-decoration:none}
+.idx-row:hover .idx-h a{color:var(--accent)}
+.idx .facts{flex-direction:column;gap:.1rem}
+.idx-fig{display:flex;align-items:baseline;gap:.6rem;font-size:.85rem;color:var(--soft)}
+.idx-fig .fig{font-size:1.6rem;color:var(--ink);flex:none;min-width:3.4rem}
+.idx-more{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+@media (max-width:760px){
+  .page-top{padding-top:2.75rem;padding-bottom:2.25rem}
+  .idx-row{grid-template-columns:minmax(0,1fr);gap:.6rem;padding:1.25rem 0}
+  .case-hero .facts{flex-direction:column;gap:.15rem}
+}
+.bc .facts{margin-bottom:.6rem}

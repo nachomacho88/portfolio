@@ -91,10 +91,11 @@
         line.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
         var cur = null;
         links.forEach(function (l) {
-          var s = d.getElementById(l.getAttribute('href').slice(1));
+          var hr = l.getAttribute('href');
+          var s = hr.charAt(0) === '#' ? d.getElementById(hr.slice(1)) : null;
           if (s && s.offsetParent !== null && s.getBoundingClientRect().top < window.innerHeight * 0.4) cur = l;
         });
-        links.forEach(function (l) { if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        links.forEach(function (l) { if (l.getAttribute('aria-current') === 'page') return; if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
         /* On a phone the links scroll sideways: keep the current one in view */
         if (cur !== last) {
           last = cur;
