@@ -741,6 +741,7 @@ details.more .detail{margin-top:1.25rem}
 .side-phones img{flex:1 1 0;min-width:0;height:auto;border-radius:1.1rem;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .side-phones img:nth-child(2){margin-top:8%}
 .side:hover .side-phones img{transform:translateY(-6px)}
+.side:hover .side-media:not(.side-phones) img{transform:scale(1.03)}
 .side-h{font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.03em;line-height:1.14;margin-top:.45rem}
 .side-h a{text-decoration:none}
 .side-p{margin-top:.8rem;color:var(--h-2c3230);max-width:32em}
