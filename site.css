@@ -964,8 +964,10 @@ details.more .detail{margin-top:1.25rem}
   .sh-n{grid-column:1 / -1}
   .statrow.grades{grid-template-columns:minmax(0,1fr)}
 }
-.flow.flow-4{grid-template-columns:minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr)}
-.flow.flow-4 .flow-a{margin:0 .25rem}
+@media (min-width:761px){
+  .flow.flow-4{grid-template-columns:minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr)}
+  .flow.flow-4 .flow-a{margin:0 .25rem}
+}
 .sh-bar i[style*="--w:0.0%"]{display:none}
 
 /* ---------- Surf case: ocean look ---------- */
