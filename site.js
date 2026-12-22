@@ -1,9 +1,7 @@
-/* Motion for matiasux.com.
-   Everything here is progressive: with scripts off, or with reduced motion on,
-   the page shows every figure in its finished state. */
+/* Page behaviour for matiasux.com: figures, nav progress and theme toggle. */
 (function () {
   var d = document, root = d.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = true; /* motion is off site-wide: every figure shows finished */
   var MR = window.MR = { reduce: reduce };
   if (!reduce) root.classList.add('js');
 

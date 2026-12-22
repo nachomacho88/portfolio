@@ -21,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
-<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t);if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches)r.className="anim";window.addEventListener("pagereveal",function(e){if(e.viewTransition)r.classList.remove("anim")})})()</script>
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t);})()</script>
 </head>
 <body class="surf">
 <a class="skip" href="#main">Skip to the case</a>
@@ -34,7 +34,8 @@
     </div>
   </header>
   <main id="main">
-    <section class="sf-hero">
+    <section class="sf-hero" id="sfHero">
+      <div class="sf-video" id="sfVideo" data-yt="zXZ0tAkr6aU" aria-hidden="true"></div>
       <div class="wrap">
         <p class="sf-kick"><span>Side project</span><span>Surf tipping system</span><span>Pipeline, December 2026</span></p>
         <h1 style="view-transition-name:t-surf">My system backed the underdog twice. Then it dropped him one heat before the wave of his life.</h1>
@@ -44,8 +45,8 @@
           <li><span class="fig">8 of 20</span><span>underdog tips won across the 35 heats of the contest</span></li>
           <li><span class="fig">2.50</span><span>the average price where that record breaks even. Underdogs usually pay more.</span></li>
         </ul>
+        <p class="sf-video-bar" id="sfVideoBar" hidden><button type="button" id="sfPause" aria-pressed="false">Pause video</button><span>Video: <a href="https://www.youtube.com/watch?v=zXZ0tAkr6aU" rel="noopener">Mignot&rsquo;s perfect 10, World Surf League on YouTube</a></span></p>
       </div>
-      <svg class="sf-waves" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 110 Q150 60 300 110 T600 110 T900 110 T1200 110 T1500 110 T1800 110 T2100 110 T2400 110 V200 H0Z"/><path class="w2" d="M0 135 Q150 95 300 135 T600 135 T900 135 T1200 135 T1500 135 T1800 135 T2100 135 T2400 135 V200 H0Z"/><path class="w3" d="M0 160 Q150 130 300 160 T600 160 T900 160 T1200 160 T1500 160 T1800 160 T2100 160 T2400 160 V200 H0Z"/></svg>
     </section>
     <section class="wrap">
       <div class="story"><h2><span class="ra-n">Set 01</span>The idea: back the wet jersey</h2><div class="story-b"><p>Surf contests protect their top seeds. The best surfers skip the early rounds and paddle out cold. The surfer they meet has already won a heat in that day&rsquo;s ocean.</p><p>Rankings, and the prices built on them, say back the seed. My system says the opposite: <strong>when one surfer has already surfed today and the other has not, tip the one who is wet.</strong></p><p>That is almost always the underdog. Which is the point.</p></div></div>
@@ -136,6 +137,23 @@
   <footer>&copy; 2026 Matias Rodriguez</footer>
 </div>
 <script src="../site.js"></script>
+<script>
+/* The official YouTube player, muted and looping behind the hero. Skipped for reduced motion. */
+(function(){
+var box=document.getElementById('sfVideo'), bar=document.getElementById('sfVideoBar'), btn=document.getElementById('sfPause');
+if(!box || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+var id=box.getAttribute('data-yt'), f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&disablekb=1&enablejsapi=1';
+f.allow='autoplay; encrypted-media'; f.title='Marco Mignot scores a perfect 10 at Pipeline'; f.tabIndex=-1;
+f.referrerPolicy='strict-origin-when-cross-origin';
+box.appendChild(f); box.parentNode.classList.add('has-video'); bar.hidden=false;
+btn.addEventListener('click',function(){
+  var paused=btn.getAttribute('aria-pressed')!=='true';
+  f.contentWindow.postMessage(JSON.stringify({event:'command',func:paused?'pauseVideo':'playVideo',args:[]}),'https://www.youtube-nocookie.com');
+  btn.setAttribute('aria-pressed',String(paused)); btn.textContent=paused?'Play video':'Pause video';
+});
+})();
+</script>
 <script>
 (function(){
 var b=document.getElementById('sfBoard'); if(!b) return;

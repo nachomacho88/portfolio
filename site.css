@@ -820,40 +820,6 @@ details.more .detail{margin-top:1.25rem}
 .theme svg{width:1rem;height:1rem;display:block}
 .bar-right,.bar-links{gap:.7rem}
 
-/* ── Page-to-page transitions: the thing you clicked becomes the page ── */
-@view-transition{navigation:auto}
-.bar{view-transition-name:bar}
-::view-transition-old(root){animation:vt-out .22s ease both}
-::view-transition-new(root){animation:vt-in .42s cubic-bezier(.2,.8,.2,1) both}
-::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-
-/* ── Scroll-driven motion, where the browser supports it ── */
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .feature-phones img,.side-phones img{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    .feature-phones img:nth-child(2),.side-phones img:nth-child(2){animation-name:drift-b}
-    .side-phones img:nth-child(3){animation-name:drift-c}
-    @keyframes drift{from{translate:0 26px}to{translate:0 -26px}}
-    @keyframes drift-b{from{translate:0 64px}to{translate:0 -40px}}
-    @keyframes drift-c{from{translate:0 44px}to{translate:0 -34px}}
-    .side-media:not(.side-phones) img{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    @keyframes zoom{from{scale:1.12}to{scale:1}}
-    /* The three steps: each rule draws across and its number fills as you reach it */
-    .chapter{position:relative}
-    .chapter::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform-origin:0 50%;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-    @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-    .ch-n{animation:fill linear both;animation-timeline:view();animation-range:entry 100% cover 40%}
-    @keyframes fill{from{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}to{box-shadow:inset 0 0 0 1.5px var(--accent)}}
-    .arc .bc{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
-    .arc .bc:nth-child(1){--from:.86}
-    .arc .bc:nth-child(2){--from:.92}
-    .arc .bc:nth-child(3){--from:.98}
-    @keyframes grow{from{scale:var(--from,.9);opacity:.55}to{scale:1;opacity:1}}
-  }
-}
 @media print{.theme{display:none !important}}
 .chip{white-space:nowrap}
 
@@ -983,12 +949,6 @@ details.more .detail{margin-top:1.25rem}
 .sf-waves{position:absolute;left:0;bottom:-1px;width:200%;height:150px;display:block}
 .sf-waves path{fill:var(--page)}
 .sf-waves .w1{opacity:.18}.sf-waves .w2{opacity:.4}
-@media (prefers-reduced-motion:no-preference){
-  .sf-waves .w1{animation:sfw 16s linear infinite}
-  .sf-waves .w2{animation:sfw 11s linear infinite reverse}
-  .sf-waves .w3{animation:sfw 22s linear infinite}
-}
-@keyframes sfw{to{transform:translateX(-600px)}}
 .surf .ra-n{color:#0b8a96;text-transform:uppercase;letter-spacing:.08em}
 .sf-plate{background:linear-gradient(180deg,#04283a,#06394d);color:#e8f6f7;border-radius:24px;padding:2rem;display:grid;gap:1.5rem}
 .sf-note{font-size:.8rem;line-height:1.5;color:#9cc7cd;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.14);max-width:none}
@@ -1080,3 +1040,17 @@ details.more .detail{margin-top:1.25rem}
 .ss-run .ok i{color:#4fe0c5}.ss-run .no i{color:#ff9a8f}
 @media (max-width:760px){.side-surf{aspect-ratio:auto;grid-template-columns:minmax(0,1fr);padding:1.25rem}}
 main>section:has(+.contact){padding-bottom:0}
+
+/* ---------- No motion ---------- */
+*,*::before,*::after{transition:none !important;animation:none !important}
+html{scroll-behavior:auto}
+
+/* ---------- Surf hero: the wave of the 10, behind the headline ---------- */
+.sf-hero{isolation:isolate;padding-bottom:5rem}
+.sf-video{position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none;container-type:size}
+.sf-video iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);border:0}
+.sf-hero.has-video::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(3,26,39,.9),rgba(3,32,47,.72) 55%,rgba(3,32,47,.45))}
+.sf-video-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.75rem;font-size:.8rem;color:#c5e6e9}
+.sf-video-bar a{color:inherit}
+.sf-video-bar button{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+@media print{.sf-video,.sf-video-bar{display:none !important}}
