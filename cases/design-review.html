@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Can a small AI model improve a design review? | Matias Rodriguez</title>
-<meta name="description" content="A side project for work: testing whether a small AI model finds design problems a team would miss, and asking for 40 hours before anything bigger.">
-<meta property="og:title" content="Can a small AI model improve a design review?">
-<meta property="og:description" content="A side project for work: testing whether a small AI model finds design problems a team would miss, and asking for 40 hours before anything bigger.">
+<title>Six times easier to find, and still not used | Matias Rodriguez</title>
+<meta name="description" content="A full design case: moving a reward to where people can see it, testing it on 100 simulated bettors, and deciding what the evidence could and could not support.">
+<meta property="og:title" content="Six times easier to find, and still not used">
+<meta property="og:description" content="A full design case: moving a reward to where people can see it, testing it on 100 simulated bettors, and deciding what the evidence could and could not support.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://matiasux.com/cases/design-review.html">
 <meta property="og:site_name" content="Matias Rodriguez">
@@ -35,48 +35,108 @@
   </header>
   <main id="main">
     <section class="wrap case-hero">
-      <p class="kicker">Side project, brought to work. A proposal for product, design and research, 2026.</p>
-      <h1 style="view-transition-name:t-review">I tested a small AI model as a design reviewer. A rule that never looked at the screen nearly kept up.</h1>
-      <dl class="facts"><div><dt>Role</dt><dd>Solo: tests, tooling and proposal</dd></div><div><dt>Where</dt><dd>Side project, for work</dd></div><div><dt>When</dt><dd>November to December 2026</dd></div></dl>
+      <p class="kicker">Side project, brought to work. Rewards on a betting slip, 2026.</p>
+      <h1 style="view-transition-name:t-review">I made a reward six times easier to find. My simulated bettors still didn&rsquo;t use it.</h1>
+      <dl class="facts"><div><dt>Role</dt><dd>Solo: design, tests and proposal</dd></div><div><dt>Where</dt><dd>Side project, for work</dd></div><div><dt>When</dt><dd>November to December 2026</dd></div></dl>
       <ul class="trio">
-        <li><span class="fig">0 of 10</span><span>times each model read a switched-off control as off</span></li>
-        <li><span class="fig">69 of 80</span><span>model outcomes matched by a rule that ignores the screen</span></li>
-        <li><span class="fig">40 h</span><span>asked for first, with no external spend</span></li>
+        <li><span class="fig">13 &rarr; 80</span><span>of 100 simulated bettors had the offer on screen</span><span class="g m">Modelled</span></li>
+        <li><span class="fig">0 &rarr; 4</span><span>of 100 ended with the reward applied, all automatically</span><span class="g m">Modelled</span></li>
+        <li><span class="fig">50</span><span>design questions debated by AI critics, each closed with a decision</span></li>
       </ul>
     </section>
     <section class="wrap">
-      <div class="story"><h2>The question</h2><div class="story-b"><p>Design review catches what the people in the room think of. Could a small model, cheap enough to run locally, suggest misunderstandings the team would otherwise miss?</p><p>The test case is one control: a reward on a betting slip that can start switched on. The same tap adds it in one design and removes it in another. Can people tell which?</p></div></div>
-      <div class="story"><h2>Test the tester first</h2><div class="story-b"><p>Before trusting anything it said about a design, I asked two small vision models simple factual questions about four screens.</p></div></div>
+      <figure class="dr-hero"><img src="img/rw-hero.webp" alt="Two bet slips. On the first the price boost is on and the price is 4.00. After one tap on the boost, the second shows it off and the price back at 3.50." width="1600" height="1000"><figcaption>The problem in one tap. It looks like switching the boost on. It takes it away.</figcaption></figure>
+      <div class="story"><h2>The problem</h2><div class="story-b"><p>A price boost gives the customer better odds. Two things stood in its way: the offer sat deep in the match page, and the button on the slip never said whether it was already on.</p><p>So one tap could add the boost or remove it, depending on how you got there.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab dr-try" id="drTry" data-v="plain" data-on="1">
+          <div class="lab-head"><p class="lab-title">Try it: is the boost on?</p>
+            <div class="seg" role="group" aria-label="Button design">
+              <button type="button" data-s="plain" aria-pressed="true">Original</button>
+              <button type="button" data-s="words" aria-pressed="false">With words</button>
+              <button type="button" data-s="action" aria-pressed="false">Separate button</button>
+            </div>
+          </div>
+          <div class="dr-slip">
+            <div class="dr-row"><strong>Arsenal win, Saka scores</strong><span class="dr-price"><s id="drWas">3.50</s> <b id="drNow">4.00</b></span></div>
+            <p>Arsenal v Chelsea, today</p>
+            <button type="button" class="dr-chip" id="drChip">Price boost</button>
+            <div class="dr-ret"><span>&pound;10 returns</span><b id="drRet">&pound;40.00</b></div>
+          </div>
+          <p class="lab-cap" id="drCap" aria-live="polite">Tap the boost and watch the price.</p>
+        </div>
+      </div>
+      <div class="story"><h2>Two designs</h2><div class="story-b"><p>Same match, same markets, same bet. The new version pins the boosted price to the top of the page and starts the boost switched on.</p></div></div>
+      <div class="story story-wide">
+        <div class="phones two" tabindex="0" aria-label="Match page before and after">
+<figure class="phone-fig"><img src="img/rw-event-before.webp" alt="Match page listing standard markets, with no boost in view" width="390" height="844" loading="lazy"><figcaption><strong>Before</strong> The boosted bet is further down the page, past every main market.</figcaption></figure><figure class="phone-fig"><img src="img/rw-event-pinned.webp" alt="Match page with a purple price boost card pinned above the markets" width="390" height="844" loading="lazy"><figcaption><strong>Pinned</strong> The boosted price is the button, and the first thing on the page.</figcaption></figure>
+        </div>
+      </div>
+      <div class="story"><h2>How the test works</h2><div class="story-b"><p>An AI model plays 100 different bettors. Each one goes through both designs, so the gap is not down to who turned up.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab">
+          <div class="flow flow-4">
+            <div class="flow-s"><span class="flow-w">1. Freeze</span><strong>Lock both designs</strong><p>Working prototypes, with the same match and prices.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s ai"><span class="flow-w">2. Walk</span><strong>One screen at a time</strong><p>The model sees a phone screen, picks a tap, or stops.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">3. Score</span><strong>Rules, not opinions</strong><p>Code logs what was seen, added, applied and kept.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">4. Challenge</span><strong>Test the tester</strong><p>Can the model read the screen, and does it beat a dumb rule?</p></div>
+          </div>
+          <p class="lab-note">I ran it twice, with and without a time budget. That makes 400 journeys.</p>
+        </div>
+      </div>
+      <div class="story"><h2>Uptake: seen is not used</h2><div class="story-b"><p>Pinning the offer worked. Six times as many bettors had it on screen. Then the numbers fell away.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab">
+          <div class="lab-head"><p class="lab-title">Out of 100 simulated bettors</p><span class="g m">Modelled</span></div>
+          <div class="hbars wide"><div class="hb"><span>Offer on screen</span><div class="hb-t"><i style="--w:13%"></i></div><b>13 before</b></div><div class="hb on"><span></span><div class="hb-t"><i style="--w:80%"></i></div><b>80 pinned</b></div><div class="hb"><span>Added to the slip</span><div class="hb-t"><i style="--w:9%"></i></div><b>9 before</b></div><div class="hb on"><span></span><div class="hb-t"><i style="--w:4%"></i></div><b>4 pinned</b></div><div class="hb"><span>Reward applied</span><div class="hb-t"><i style="--w:0%"></i></div><b>0 before</b></div><div class="hb on"><span></span><div class="hb-t"><i style="--w:4%"></i></div><b>4 pinned</b></div><div class="hb"><span>Opened the slip</span><div class="hb-t"><i style="--w:0%"></i></div><b>0 before</b></div><div class="hb on"><span></span><div class="hb-t"><i style="--w:0%"></i></div><b>0 pinned</b></div></div>
+          <p class="lab-cap">All four rewards were applied by the design, not chosen by the bettor. And nobody opened the slip, so the button itself was never tested.</p>
+          <p class="lab-note">The run without a time budget. With one, the offer was on screen for 4 before and 82 pinned, and nobody added it in either.</p>
+        </div>
+      </div>
+      <div class="story"><h2>What that told me</h2><div class="story-b"><p>In the model, moving the offer fixes visibility. That was not the only problem.</p><p>A lazier reading would report uptake going from 0 to 4 and call it a win. The honest reading is that I had solved finding it, and learned nothing yet about understanding it.</p></div></div>
+      <div class="story"><h2>I tested the tester too</h2><div class="story-b"><p>A simulated bettor is only useful if it can read the screen. In a separate check, I asked two small vision models plain questions. Could they even tell whether the reward was on?</p></div></div>
       <div class="story story-wide">
         <div class="lab">
           <ul class="statrow">
-            <li><span class="fig">157/200</span><span>correct answers, smaller model</span></li>
-            <li><span class="fig">175/200</span><span>correct answers, larger model</span></li>
-            <li><span class="fig">0/10</span><span>switched-off controls read correctly, by either</span></li>
+            <li><span class="fig">157/200</span><span>answers right, smaller model</span></li>
+            <li><span class="fig">175/200</span><span>answers right, larger model</span></li>
+            <li><span class="fig">0/10</span><span>switched-off buttons read as off, by either</span></li>
+            <li><span class="fig">69/80</span><span>of one model&rsquo;s outcomes matched by a rule that never looks</span></li>
           </ul>
-          <p class="lab-note">The larger model looked much better overall and was no better at the one thing that mattered. The bar was 95% on every screen with every state right. Both failed.</p>
+          <p class="lab-note">The rule: tap once, place the bet, whatever is on screen. I paused a planned panel of 10,000 bettors at zero.</p>
         </div>
       </div>
-      <div class="story"><h2>The baseline that changed the plan</h2><div class="story-b"><p>I then wrote the dumbest rule I could: tap once, place the bet, whatever is on screen. It matched 69 of 80 of the model&rsquo;s outcomes. What looked like a preference for one design was mostly the test setup talking.</p><p>In 400 simulated journeys, nobody opened the slip either. So none of them could say whether the control made sense.</p></div></div>
-      <div class="story"><h2>What I asked for</h2><div class="story-b"><p>Not a platform. One decision, in stages, each with its own yes or no.</p></div></div>
+      <div class="story"><h2>The design going forward</h2><div class="story-b"><p>Both models failed on the exact thing the design left unsaid. That does not prove people would. It does show where to look first, and the fix is cheap: say it.</p></div></div>
+      <div class="story story-wide">
+        <div class="phones" tabindex="0" aria-label="The proposed slip">
+<figure class="phone-fig"><img src="img/rw-slip-words-on.webp" alt="Bet slip with a button reading Price boost, Applied" width="390" height="844" loading="lazy"><figcaption><strong>On, and it says so</strong> First in line for testing.</figcaption></figure><figure class="phone-fig"><img src="img/rw-slip-words-off.webp" alt="Bet slip with a button reading Price boost, Not applied" width="390" height="844" loading="lazy"><figcaption><strong>Off, and it says so</strong> The old price, with no guessing.</figcaption></figure><figure class="phone-fig"><img src="img/rw-slip-action.webp" alt="Bet slip with a Price boost applied status and a separate Remove button" width="390" height="844" loading="lazy"><figcaption><strong>In reserve</strong> Status and action split, if words are not enough.</figcaption></figure><figure class="phone-fig"><img src="img/rw-slip-conflict.webp" alt="Bet slip where insurance is applied and combo boost is locked, with an explanation" width="390" height="844" loading="lazy"><figcaption><strong>When rewards clash</strong> Why one is locked, and how to switch.</figcaption></figure>
+        </div>
+      </div>
+      <div class="story"><h2>The final decisions</h2><div class="story-b"><p>AI critics debated 50 design questions in pairs. Each one closed with a decision and a note on what would reopen it. These six shape the design.</p></div></div>
+      <div class="story story-wide">
+        <table class="dr-dec"><thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">What would change it</th></tr></thead><tbody><tr><th scope="row">Say the state in words<small>&ldquo;Applied&rdquo; or &ldquo;Not applied&rdquo;, next to the name.</small></th><td data-l="Why">Colour alone left the state open to misreading, and it is the smallest change to test.</td><td data-l="What would change it">People read the words correctly and still remove the boost by mistake.</td></tr><tr><th scope="row">Keep the tap, for now<small>A separate Remove button waits in reserve.</small></th><td data-l="Why">Changing the words and the control together would hide which one worked.</td><td data-l="What would change it">Same trigger. Then the button is tested next.</td></tr><tr><th scope="row">Do not switch it on by default yet<small>Hold the automatic start.</small></th><td data-l="Why">All four uses came from it. That counts the default, not a choice.</td><td data-l="What would change it">People can explain it, and turn it on or off, every time.</td></tr><tr><th scope="row">Test the pinned card on its own<small>Keep it out of the wording test.</small></th><td data-l="Why">In the model, it clearly puts the offer in view. It could also crowd out other markets.</td><td data-l="What would change it">Easier to find, with no extra mistaken taps.</td></tr><tr><th scope="row">Explain a clash, never swap silently<small>Remove one reward to choose the other.</small></th><td data-l="Why">A one-tap swap could throw away something the person chose on purpose.</td><td data-l="What would change it">People follow the message and still lose the reward they wanted.</td></tr><tr><th scope="row">Keep modelled uptake out of the ranking<small>The model raises questions. It does not set priorities.</small></th><td data-l="Why">The small models could not read a switched-off button.</td><td data-l="What would change it">It beats a simple baseline on launches it has not seen.</td></tr></tbody></table>
+      </div>
+      <div class="story"><h2>What I asked for</h2><div class="story-b"><p>Forty hours, no external spend, and a clear point to stop.</p></div></div>
       <div class="story story-wide">
         <div class="lab">
           <div class="flow">
-            <div class="flow-s"><span class="flow-w">Days 1 to 30</span><strong>Set up one decision</strong><p>40 hours. Reproducible screens, a neutral research task, a named owner and the work it would displace.</p></div>
+            <div class="flow-s"><span class="flow-w">Days 1 to 30</span><strong>Set up one decision</strong><p>40 hours. The wording test, a named owner and the work it would displace.</p></div>
             <div class="flow-a" aria-hidden="true"></div>
-            <div class="flow-s"><span class="flow-w">Days 31 to 60</span><strong>Ask real people</strong><p>A small diagnostic with 12 adults, coded without seeing the model&rsquo;s predictions.</p></div>
+            <div class="flow-s"><span class="flow-w">Days 31 to 60</span><strong>Ask real people</strong><p>12 adults, coded without seeing the model&rsquo;s predictions.</p></div>
             <div class="flow-a" aria-hidden="true"></div>
-            <div class="flow-s"><span class="flow-w">Days 61 to 90</span><strong>Earn the model a place</strong><p>Only if it can first read the screen. Then compare a team with it against a team without.</p></div>
+            <div class="flow-s"><span class="flow-w">Days 61 to 90</span><strong>Earn the model a place</strong><p>It has to read the screen first, then beat expert review for the hours it costs.</p></div>
           </div>
         </div>
       </div>
-      <div class="story"><h2>Agreed before the results</h2><div class="story-b"><p>The model has to find more verified problems for each hour of staff time than expert review with ordinary software checks, counting the hours spent checking its warnings.</p><ul class="calls"><li><strong>Expert review is the default.</strong> The model has to beat it, not replace it on faith.</li><li><strong>One serious miss blocks it.</strong> Faster is not enough.</li><li><strong>Deliberate choices count.</strong> Someone removing a reward on purpose is control, not a mistake.</li><li><strong>Retiring the model is a good result.</strong> So is stopping at day 30.</li></ul></div></div>
-      <div class="story"><h2>Where it stands</h2><div class="story-b"><p>This is a proposal. No real people have been tested yet, and nothing here claims anything about a live product. Every number above comes from mock screens and model runs.</p></div></div>
+      <div class="story"><h2>Where it stands</h2><div class="story-b"><p>This is a proposal. No real people have been tested yet, so the uptake figures are modelled and say nothing about a live product.</p><p>The screens are redrawn in Arena, my fictional sportsbook. The match, prices and brand are invented. The test results are real.</p></div></div>
+      <div class="story"><h2>What this shows</h2><div class="story-b"><p>I can move a number. I would rather know what it means before asking a team to build on it.</p></div></div>
     </section>
 
     <section class="wrap">
       <div class="next">
-        <a class="btn btn-k" href="surf-model.html">Next: my surf system</a>
+        <a class="btn btn-k" href="roadmap-research.html">Related: testing the roadmap on simulated bettors</a>
         <a class="btn" href="../side-projects.html">Side projects</a>
       </div>
     </section>
@@ -94,5 +154,25 @@
   <footer>&copy; 2026 Matias Rodriguez</footer>
 </div>
 <script src="../site.js"></script>
+<script>
+(function(){
+var r=document.getElementById('drTry'),c=document.getElementById('drChip'),$=function(i){return document.getElementById(i)};
+function draw(msg){
+  var on=r.getAttribute('data-on')==='1',v=r.getAttribute('data-v');
+  c.textContent=v==='plain'?'Price boost':v==='words'?'Price boost \u00b7 '+(on?'Applied':'Not applied'):on?'Remove price boost':'Apply price boost';
+  $('drWas').hidden=!on; $('drNow').textContent=on?'4.00':'3.50'; $('drRet').textContent=on?'\u00a340.00':'\u00a335.00';
+  $('drCap').textContent=msg;
+}
+c.addEventListener('click',function(){
+  var on=r.getAttribute('data-on')!=='1'; r.setAttribute('data-on',on?'1':'0');
+  draw(on?'Boost on. \u00a310 now returns \u00a340.':'Boost off. The same bet now returns \u00a35 less.');
+});
+r.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){
+  var v=b.getAttribute('data-s'); r.setAttribute('data-v',v); r.setAttribute('data-on','1');
+  r.querySelectorAll('[data-s]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  draw({plain:'Tap the boost and watch the price.',words:'Same button, same tap. Now it tells you where you stand.',action:'The button says what the tap will do.'}[v]);
+})});
+})();
+</script>
 </body>
 </html>
