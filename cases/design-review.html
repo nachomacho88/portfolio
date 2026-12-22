@@ -46,7 +46,14 @@
     </section>
     <section class="wrap">
       <figure class="dr-hero"><img src="img/rw-hero.webp" alt="Two bet slips. On the first the price boost is on and the price is 4.00. After one tap on the boost, the second shows it off and the price back at 3.50." width="1600" height="1000"><figcaption>The problem in one tap. It looks like switching the boost on. It takes it away.</figcaption></figure>
-      <div class="story"><h2>The problem</h2><div class="story-b"><p>A price boost gives the customer better odds. Two things stood in its way: the offer sat deep in the match page, and the button on the slip never said whether it was already on.</p><p>So one tap could add the boost or remove it, depending on how you got there.</p></div></div>
+      <div class="story"><h2>The problem</h2><div class="story-b"><p>A price boost gives the customer better odds. Three things stood in its way: the offer sat deep in the match page, using it took an extra step, and once that step was gone, nothing said whether it was already on.</p></div></div>
+      <div class="story"><h2>First, remove a step</h2><div class="story-b"><p>The slip used to have a button that said &ldquo;Rewards (1)&rdquo;. Tapping it opened a sheet, and the reward still had to be applied from there.</p><p>The new design takes the sheet out. The reward sits on the slip, one tap away.</p></div></div>
+      <div class="story story-wide">
+        <div class="phones three" tabindex="0" aria-label="Old rewards step and the new slip">
+<figure class="phone-fig"><img src="img/rw-old-button.webp" alt="Bet slip with a row reading Rewards (1)" width="390" height="844" loading="lazy"><figcaption><strong>Before, tap 1</strong> Open Rewards. It says you have one, not what it does.</figcaption></figure><figure class="phone-fig"><img src="img/rw-old-sheet.webp" alt="A sheet over the slip listing a price boost with an Apply button" width="390" height="844" loading="lazy"><figcaption><strong>Before, tap 2</strong> Find the boost in the sheet, then apply it.</figcaption></figure><figure class="phone-fig"><img src="img/rw-slip-off.webp" alt="Bet slip with a price boost button directly on the bet" width="390" height="844" loading="lazy"><figcaption><strong>New, one tap</strong> The boost is on the slip, next to the price it changes.</figcaption></figure>
+        </div>
+      </div>
+      <div class="story"><h2>What that exposed</h2><div class="story-b"><p>The sheet was slower, but its button said &ldquo;Apply&rdquo;. On the slip, that word was gone. One tap could now add the boost or remove it, depending on how you got there.</p></div></div>
       <div class="story story-wide">
         <div class="lab dr-try" id="drTry" data-v="plain" data-on="1">
           <div class="lab-head"><p class="lab-title">Try it: is the boost on?</p>
@@ -65,7 +72,7 @@
           <p class="lab-cap" id="drCap" aria-live="polite">Tap the boost and watch the price.</p>
         </div>
       </div>
-      <div class="story"><h2>Two designs</h2><div class="story-b"><p>Same match, same markets, same bet. The new version pins the boosted price to the top of the page and starts the boost switched on.</p></div></div>
+      <div class="story"><h2>Two designs</h2><div class="story-b"><p>Both versions have the reward on the slip, with no sheet. Same match, same markets, same bet. The new version pins the boosted price to the top of the page and starts the boost switched on.</p></div></div>
       <div class="story story-wide">
         <div class="phones two" tabindex="0" aria-label="Match page before and after">
 <figure class="phone-fig"><img src="img/rw-event-before.webp" alt="Match page listing standard markets, with no boost in view" width="390" height="844" loading="lazy"><figcaption><strong>Before</strong> The boosted bet is further down the page, past every main market.</figcaption></figure><figure class="phone-fig"><img src="img/rw-event-pinned.webp" alt="Match page with a purple price boost card pinned above the markets" width="390" height="844" loading="lazy"><figcaption><strong>Pinned</strong> The boosted price is the button, and the first thing on the page.</figcaption></figure>
@@ -83,7 +90,7 @@
             <div class="flow-a" aria-hidden="true"></div>
             <div class="flow-s"><span class="flow-w">4. Challenge</span><strong>Test the tester</strong><p>Can the model read the screen, and does it beat a dumb rule?</p></div>
           </div>
-          <p class="lab-note">I ran it twice, with and without a time budget. That makes 400 journeys.</p>
+          <p class="lab-note">I ran it twice, with and without a time budget. That makes 400 journeys. The old sheet was not in the test, so what it saves is a tap, not a measured gain in uptake.</p>
         </div>
       </div>
       <div class="story"><h2>Uptake: seen is not used</h2><div class="story-b"><p>Pinning the offer worked. Six times as many bettors had it on screen. Then the numbers fell away.</p></div></div>
