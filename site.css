@@ -1054,3 +1054,9 @@ html{scroll-behavior:auto}
 .sf-video-bar a{color:inherit}
 .sf-video-bar button{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
 @media print{.sf-video,.sf-video-bar{display:none !important}}
+
+/* ---------- Side card: AI design review ---------- */
+.side-check{display:grid;align-content:center;gap:.6rem;padding:8%;color:#fff;text-decoration:none}
+.side-check span{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.side-check b{font-size:clamp(4rem,9vw,7rem);line-height:.9;letter-spacing:-.05em}
+.side-check small{font-size:.85rem;opacity:.75}

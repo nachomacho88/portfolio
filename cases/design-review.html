@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can a small AI model improve a design review? | Matias Rodriguez</title>
+<meta name="description" content="A side project for work: testing whether a small AI model finds design problems a team would miss, and asking for 40 hours before anything bigger.">
+<meta property="og:title" content="Can a small AI model improve a design review?">
+<meta property="og:description" content="A side project for work: testing whether a small AI model finds design problems a team would miss, and asking for 40 hours before anything bigger.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://matiasux.com/cases/design-review.html">
+<meta property="og:site_name" content="Matias Rodriguez">
+<meta property="og:image" content="https://matiasux.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matias Rodriguez, product design leader">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://matiasux.com/cases/design-review.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131615'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2352b796'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<div class="page">
+  <header class="bar">
+    <a class="bar-name" href="../">Matias Rodriguez</a>
+    <div class="bar-links">
+      <a class="txt" href="../side-projects.html">Side projects</a>
+      <a class="btn btn-k btn-sm bar-email" href="mailto:matiascassella@gmail.com">Email Matias</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap case-hero">
+      <p class="kicker">Side project, brought to work. A proposal for product, design and research, 2026.</p>
+      <h1 style="view-transition-name:t-review">I tested a small AI model as a design reviewer. A rule that never looked at the screen nearly kept up.</h1>
+      <dl class="facts"><div><dt>Role</dt><dd>Solo: tests, tooling and proposal</dd></div><div><dt>Where</dt><dd>Side project, for work</dd></div><div><dt>When</dt><dd>November to December 2026</dd></div></dl>
+      <ul class="trio">
+        <li><span class="fig">0 of 10</span><span>times each model read a switched-off control as off</span></li>
+        <li><span class="fig">69 of 80</span><span>model outcomes matched by a rule that ignores the screen</span></li>
+        <li><span class="fig">40 h</span><span>asked for first, with no external spend</span></li>
+      </ul>
+    </section>
+    <section class="wrap">
+      <div class="story"><h2>The question</h2><div class="story-b"><p>Design review catches what the people in the room think of. Could a small model, cheap enough to run locally, suggest misunderstandings the team would otherwise miss?</p><p>The test case is one control: a reward on a betting slip that can start switched on. The same tap adds it in one design and removes it in another. Can people tell which?</p></div></div>
+      <div class="story"><h2>Test the tester first</h2><div class="story-b"><p>Before trusting anything it said about a design, I asked two small vision models simple factual questions about four screens.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab">
+          <ul class="statrow">
+            <li><span class="fig">157/200</span><span>correct answers, smaller model</span></li>
+            <li><span class="fig">175/200</span><span>correct answers, larger model</span></li>
+            <li><span class="fig">0/10</span><span>switched-off controls read correctly, by either</span></li>
+          </ul>
+          <p class="lab-note">The larger model looked much better overall and was no better at the one thing that mattered. The bar was 95% on every screen with every state right. Both failed.</p>
+        </div>
+      </div>
+      <div class="story"><h2>The baseline that changed the plan</h2><div class="story-b"><p>I then wrote the dumbest rule I could: tap once, place the bet, whatever is on screen. It matched 69 of 80 of the model&rsquo;s outcomes. What looked like a preference for one design was mostly the test setup talking.</p><p>In 400 simulated journeys, nobody opened the slip either. So none of them could say whether the control made sense.</p></div></div>
+      <div class="story"><h2>What I asked for</h2><div class="story-b"><p>Not a platform. One decision, in stages, each with its own yes or no.</p></div></div>
+      <div class="story story-wide">
+        <div class="lab">
+          <div class="flow">
+            <div class="flow-s"><span class="flow-w">Days 1 to 30</span><strong>Set up one decision</strong><p>40 hours. Reproducible screens, a neutral research task, a named owner and the work it would displace.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">Days 31 to 60</span><strong>Ask real people</strong><p>A small diagnostic with 12 adults, coded without seeing the model&rsquo;s predictions.</p></div>
+            <div class="flow-a" aria-hidden="true"></div>
+            <div class="flow-s"><span class="flow-w">Days 61 to 90</span><strong>Earn the model a place</strong><p>Only if it can first read the screen. Then compare a team with it against a team without.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="story"><h2>Agreed before the results</h2><div class="story-b"><p>The model has to find more verified problems for each hour of staff time than expert review with ordinary software checks, counting the hours spent checking its warnings.</p><ul class="calls"><li><strong>Expert review is the default.</strong> The model has to beat it, not replace it on faith.</li><li><strong>One serious miss blocks it.</strong> Faster is not enough.</li><li><strong>Deliberate choices count.</strong> Someone removing a reward on purpose is control, not a mistake.</li><li><strong>Retiring the model is a good result.</strong> So is stopping at day 30.</li></ul></div></div>
+      <div class="story"><h2>Where it stands</h2><div class="story-b"><p>This is a proposal. No real people have been tested yet, and nothing here claims anything about a live product. Every number above comes from mock screens and model runs.</p></div></div>
+    </section>
+
+    <section class="wrap">
+      <div class="next">
+        <a class="btn btn-k" href="surf-model.html">Next: my surf system</a>
+        <a class="btn" href="../side-projects.html">Side projects</a>
+      </div>
+    </section>
+    <section class="contact">
+      <div class="wrap block">
+        <h2>Want the working behind this one?</h2>
+        <p class="lede">I can walk you through the research, the files and the decisions that did not make the page. Screens and process detail are available on request.</p>
+        <div class="actions" style="margin-top:2rem">
+          <a class="btn btn-y" href="mailto:matiascassella@gmail.com">Email matiascassella@gmail.com</a>
+          <a class="btn btn-o" href="https://linkedin.com/in/matias-rodriguez-cassella-25172a2b" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>&copy; 2026 Matias Rodriguez</footer>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>
