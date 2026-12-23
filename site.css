@@ -1088,3 +1088,11 @@ html{scroll-behavior:auto}
   .dr-dec td::before{content:attr(data-l);display:block;font-size:.8rem;color:var(--soft)}
 }
 .hb .pp{font-style:normal;font-weight:600;color:var(--ink);white-space:nowrap;margin-left:.35rem;font-variant-numeric:tabular-nums}
+
+/* ── NBN Co: colour audit ── */
+.sw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+.sw figure{margin:0}
+.sw svg{display:block;width:100%;height:auto}
+.sw figcaption{margin-top:1rem;font-size:.95rem;color:var(--soft)}
+.sw figcaption b{font-size:1.6rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-right:.35rem}
+@media (max-width:760px){.sw{grid-template-columns:1fr;gap:1.75rem}.sw figure:last-child svg{max-width:60%}}
