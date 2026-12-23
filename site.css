@@ -1026,7 +1026,7 @@ details.more .detail{margin-top:1.25rem}
 }
 
 /* surf card + footer gap */
-.side-surf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.25rem;align-items:center;padding:6%;color:#e8f6f7;text-decoration:none;background:radial-gradient(70% 80% at 90% 0%,rgba(255,214,140,.35),transparent 60%),linear-gradient(170deg,#0b6474,#06384c 55%,#03202f)}
+.side-surf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.25rem;align-items:center;padding:6%;color:#e8f6f7;text-decoration:none;background:linear-gradient(180deg,rgba(2,22,28,.62),rgba(2,22,28,.8)),url(cases/img/surf-wave.webp) 70% 50%/cover #06384c}
 .ss-ten{display:grid;gap:.4rem}
 .ss-ten span{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#bfe1e5}
 .ss-ten b{font-size:clamp(4rem,9vw,7rem);line-height:.85;font-weight:700;letter-spacing:-.05em;color:#fff}
@@ -1047,13 +1047,14 @@ html{scroll-behavior:auto}
 
 /* ---------- Surf hero: the wave of the 10, behind the headline ---------- */
 .sf-hero{isolation:isolate;padding-bottom:5rem}
-.sf-video{position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none;container-type:size}
-.sf-video iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);border:0}
-.sf-hero.has-video::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(3,26,39,.9),rgba(3,32,47,.72) 55%,rgba(3,32,47,.45))}
-.sf-video-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.75rem;font-size:.8rem;color:#c5e6e9}
-.sf-video-bar a{color:inherit}
-.sf-video-bar button{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
-@media print{.sf-video,.sf-video-bar{display:none !important}}
+.sf-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:-2}
+.sf-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(2,24,26,.88),rgba(2,28,30,.62) 46%,rgba(2,28,30,.06) 74%),linear-gradient(0deg,rgba(2,24,26,.94),rgba(2,24,26,.8) 24%,rgba(2,24,26,0) 58%)}
+@media (min-width:1000px){.sf-hero{min-height:50rem;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3.5rem}.sf-hero h1{max-width:11.5em}.sf-hero>.wrap{width:100%}.sf-trio{margin-top:5rem}}
+@media (max-width:999px){.sf-hero::after{background:linear-gradient(180deg,rgba(2,24,26,.5),rgba(2,24,26,.74) 40%,rgba(2,24,26,.9))}}
+.sf-credit{margin-top:1.75rem;font-size:.8rem;color:#d7ecec}
+.sf-credit a{color:inherit}
+.sf-ten-card{background:linear-gradient(180deg,rgba(2,24,26,.5),rgba(2,24,26,.1) 60%),url(cases/img/surf-wave-sq.webp) center/cover}
+@media print{.sf-bg,.sf-hero::after{display:none}}
 
 /* ---------- Reward case ---------- */
 .dr-hero{margin:0 0 3rem}

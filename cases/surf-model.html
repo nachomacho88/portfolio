@@ -35,7 +35,7 @@
   </header>
   <main id="main">
     <section class="sf-hero" id="sfHero">
-      <div class="sf-video" id="sfVideo" data-yt="zXZ0tAkr6aU" aria-hidden="true"></div>
+      <img class="sf-bg" src="img/surf-barrel.webp" alt="" width="1672" height="941" fetchpriority="high">
       <div class="wrap">
         <p class="sf-kick"><span>Side project</span><span>Surf tipping system</span><span>Pipeline, December 2026</span></p>
         <h1 style="view-transition-name:t-surf">My system backed the underdog twice. Then it dropped him one heat before the wave of his life.</h1>
@@ -45,7 +45,7 @@
           <li><span class="fig">8 of 20</span><span>underdog tips won across the 35 heats of the contest</span></li>
           <li><span class="fig">2.50</span><span>the average price where that record breaks even. Underdogs usually pay more.</span></li>
         </ul>
-        <p class="sf-video-bar" id="sfVideoBar" hidden><button type="button" id="sfPause" aria-pressed="false">Pause video</button><span>Video: <a href="https://www.youtube.com/watch?v=zXZ0tAkr6aU" rel="noopener">Mignot&rsquo;s perfect 10, World Surf League on YouTube</a></span></p>
+        <p class="sf-credit">Background image made with AI. <a href="https://www.youtube.com/watch?v=zXZ0tAkr6aU" rel="noopener">Watch Mignot&rsquo;s real perfect 10 on YouTube</a></p>
       </div>
     </section>
     <section class="wrap">
@@ -137,23 +137,6 @@
   <footer>&copy; 2026 Matias Rodriguez</footer>
 </div>
 <script src="../site.js"></script>
-<script>
-/* The official YouTube player, muted and looping behind the hero. Skipped for reduced motion. */
-(function(){
-var box=document.getElementById('sfVideo'), bar=document.getElementById('sfVideoBar'), btn=document.getElementById('sfPause');
-if(!box || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-var id=box.getAttribute('data-yt'), f=document.createElement('iframe');
-f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&disablekb=1&enablejsapi=1';
-f.allow='autoplay; encrypted-media'; f.title='Marco Mignot scores a perfect 10 at Pipeline'; f.tabIndex=-1;
-f.referrerPolicy='strict-origin-when-cross-origin';
-box.appendChild(f); box.parentNode.classList.add('has-video'); bar.hidden=false;
-btn.addEventListener('click',function(){
-  var paused=btn.getAttribute('aria-pressed')!=='true';
-  f.contentWindow.postMessage(JSON.stringify({event:'command',func:paused?'pauseVideo':'playVideo',args:[]}),'https://www.youtube-nocookie.com');
-  btn.setAttribute('aria-pressed',String(paused)); btn.textContent=paused?'Play video':'Pause video';
-});
-})();
-</script>
 <script>
 (function(){
 var b=document.getElementById('sfBoard'); if(!b) return;
