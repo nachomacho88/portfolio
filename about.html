@@ -64,8 +64,8 @@
         <div><dt>Work rights</dt><dd>Australian, Argentine and Italian citizen. Australia and the EU.</dd></div>
       </dl>
       <div class="glance-foot">
-        <p class="note">Every number on this site is <a href="numbers.html">graded</a>: delivered, modelled, benchmarked or in progress.</p>
-        <button type="button" class="btn btn-sm" id="printBtn">Print or save as PDF</button>
+        <p class="note">The main numbers from my jobs are <a href="numbers.html">graded</a>: delivered, modelled, benchmarked or in progress.</p>
+        <a class="btn btn-sm" href="matias-rodriguez-cv.pdf">CV (PDF)</a>
       </div>
     </section>
 
@@ -89,7 +89,7 @@
               <summary>5 highlights</summary>
               <ul>
                 <li>Built the design operating model from scratch. Design now runs a quarter ahead of engineering.</li>
-                <li>Doubled a bet builder widget's add-to-betslip rate through placement alone, then took it onto the event page.</li>
+                <li>Lifted a bet builder widget's add-to-betslip rate from under 2% to 3.5% through placement alone, then took it onto the event page.</li>
                 <li>Designed a promotions engine that lets the CRM team launch campaigns without engineering. Live in four markets.</li>
                 <li>Started the first structured research program for the UK product.</li>
                 <li>Set up AI workflow automation that gives three design managers 4 to 6 hours back each week.</li>
@@ -257,7 +257,6 @@
 
   /* Print: open everything, then put it back */
   var reopened = [];
-  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
   window.addEventListener('beforeprint', function(){
     reopened = Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));
     reopened.forEach(function(d){ d.open = true; });

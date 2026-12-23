@@ -753,7 +753,7 @@ details.more .detail{margin-top:1.25rem}
 .ledger-more[hidden]{display:none}
 
 @media (max-width:900px){
-  html:has(body.home){--bar:108px}
+  html:has(.bar-2){--bar:108px}
   .bar-2{height:auto;flex-wrap:wrap;padding-top:.7rem}
   .bar-2 .bar-nav{display:flex;order:3;flex:0 0 100%;min-width:0;margin:.3rem 0 0;gap:1.15rem;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
   .bar-2 .bar-nav::-webkit-scrollbar{display:none}

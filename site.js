@@ -93,7 +93,7 @@
           var s = hr.charAt(0) === '#' ? d.getElementById(hr.slice(1)) : null;
           if (s && s.offsetParent !== null && s.getBoundingClientRect().top < window.innerHeight * 0.4) cur = l;
         });
-        links.forEach(function (l) { if (l.getAttribute('aria-current') === 'page') return; if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+        links.forEach(function (l) { if (l.getAttribute('aria-current') === 'page' || l.getAttribute('href').charAt(0) !== '#') return; if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
         /* On a phone the links scroll sideways: keep the current one in view */
         if (cur !== last) {
           last = cur;
