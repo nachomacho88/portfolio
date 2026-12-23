@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Testing the roadmap on simulated bettors | Matias Rodriguez</title>
-<meta name="description" content="How a synthetic research method changed what gets prioritised, with rewards as the worked example and an honest look at where the model was wrong.">
+<meta name="description" content="How I test roadmap ideas on simulated bettors before we build them, with rewards as the worked example and an honest look at where the model was wrong.">
 <meta property="og:title" content="Testing the roadmap on simulated bettors">
-<meta property="og:description" content="How a synthetic research method changed what gets prioritised, with rewards as the worked example and an honest look at where the model was wrong.">
+<meta property="og:description" content="How I test roadmap ideas on simulated bettors before we build them, with rewards as the worked example and an honest look at where the model was wrong.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://matiasux.com/cases/roadmap-research.html">
 <meta property="og:site_name" content="Matias Rodriguez">
@@ -41,18 +41,18 @@
   <main id="main">
     <section class="wrap case-hero">
       <p class="kicker">Step one: find the gap. Kindred Group (Unibet), 2026.</p>
-      <h1 style="view-transition-name:t-roadmap">We test the roadmap on simulated bettors before spending design and build time on it.</h1>
+      <h1 style="view-transition-name:t-roadmap">We test the roadmap on simulated bettors before spending build time on it.</h1>
       <dl class="facts"><div><dt>Role</dt><dd>Product Design Manager</dd></div><div><dt>Where</dt><dd>Kindred Group (Unibet)</dd></div><div><dt>When</dt><dd>2026</dd></div></dl>
       <ul class="trio">
         <li><span class="fig" data-to="45" data-pre="~" data-suf="%">~45%</span><span>of Rewards page visits reach the Rewards tab</span><span class="g b">Benchmarked</span></li>
         <li><span class="fig fig-m" data-from="1" data-to="2.8" data-dec="1" data-suf="&times;">2.8&times;</span><span>reward uptake with the redesign</span><span class="g m">Modelled</span></li>
-        <li><span class="fig fig-s">2.2% &rarr; 3.5%</span><span>add-to-betslip rate after a placement move: predicted, then live</span></li>
+        <li><span class="fig fig-s">2.2% vs 3.5%</span><span>add-to-betslip rate after a placement move: predicted vs live</span></li>
       </ul>
     </section>
     <section class="wrap">
-      <div class="story"><h2>What changed</h2><div class="story-b"><p>I changed how the team decides what to build. Roadmap ideas get tested on simulated bettors first, using a synthetic research method I built myself.</p><p>The AI is the method. The change is in how priorities get set: by evidence, quick wins first, then the bigger pieces that unlock several projects.</p></div></div>
-      <div class="story"><h2>The method</h2><div class="story-b"><ol><li>Measure the live product first: funnels, time to bet, loading waits.</li><li>Build the proposed version as a prototype.</li><li>Run simulated bettors with different personalities through both.</li><li>Rank the roadmap by modelled uptake, then check against real users.</li></ol></div></div>
-      <div class="story"><h2>Worked example: rewards</h2><div class="story-b"><p>Rewards on the sportsbook were barely used. I benchmarked the live mobile site against a prototype and broke down where time and intent were lost.</p><p>The biggest leak was simple. The Rewards page opens on Missions, so under half of visits ever reach the Rewards tab.</p></div></div>
+      <div class="story"><h2>What changed</h2><div class="story-b"><p>I changed how the team decides what to build. Roadmap ideas get tested on simulated bettors first: AI playing customers with different personalities. I built the method myself.</p><p>The AI is the method. The change is in how priorities get set: by evidence, quick wins first, then the bigger pieces that unlock several projects.</p></div></div>
+      <div class="story"><h2>The method</h2><div class="story-b"><ol><li>Measure the live product first: funnels, time to bet, loading waits.</li><li>Build the proposed version as a prototype.</li><li>Run simulated bettors with different personalities through both.</li><li>Rank ideas by modelled uptake, then check against real users. I have since taken modelled uptake out of the ranking, for the reason at the end of this page.</li></ol></div></div>
+      <div class="story"><h2>Worked example: rewards</h2><div class="story-b"><p>Rewards are offers such as a boosted price, which pays more than the usual odds. They were barely used. I benchmarked the live mobile site against a prototype to find where people lost time or interest.</p><p>The biggest leak was the first screen. The Rewards page opens on a different tab, Missions, and under half of visits ever reach the Rewards tab.</p></div></div>
 
       <div class="story story-wide">
         <div class="lab" id="rwLab" data-state="today">
@@ -76,7 +76,7 @@
           <p class="lab-note">UK, mobile web. The redesign figures are modelled, not live results. The click rate is a floor, not proof people never saw rewards.</p>
         </div>
       </div>
-      <div class="story"><h2>Two cheap changes</h2><div class="story-b"><p>Most of the modelled gain comes from two simple changes: opening on the Rewards tab, and making the boosted price the button.</p><p>Speed was the other finding. Three first-use loading waits made up 88% of the measured waiting. Fixing loading alone would cut around 38% off the median time to place a boosted bet.</p><div class="stack" role="img" aria-label="88% of measured waiting came from three first-use loading waits"><span class="a">88% first-use loading waits</span><span class="b">12%</span></div><span class="g b">Benchmarked</span></div></div>
+      <div class="story"><h2>Two simple changes, most of the modelled gain</h2><div class="story-b"><p>Open the page on the Rewards tab, and make the boosted price itself the button. Together they make up most of the modelled gain.</p><p>Speed was the other finding. Three first-use loading waits made up 88% of the measured waiting. On those timings, fixing loading alone would cut around 38% off the median time to place a boosted bet.</p><div class="stack" role="img" aria-label="88% of measured waiting came from three first-use loading waits"><span class="a">88% first-use loading waits</span><span class="b">12%</span></div><span class="g b">Benchmarked</span></div></div>
       <div class="story"><h2>The outcome</h2><div class="story-b"><p>The boosted price on the reward card was prioritised for Q4 2026.</p><span class="g p">In progress</span></div></div>
       <div class="story"><h2>Prediction against reality</h2><div class="story-b"><p>A model is only useful if you know how wrong it gets. When Popular Bet Builder was moved on the homepage, its add-to-betslip rate had been under 2%. The model predicted 2.2% after the move. Have a guess at the live result before you look.</p></div></div>
 
@@ -99,7 +99,7 @@
           <p class="guess-out" id="guessOut" aria-live="polite"></p>
         </div>
       </div>
-      <div class="story"><h2>What I took from it</h2><div class="story-b"><p>The live result was 3.5%. The model had the direction right and the size wrong.</p><p>So I quote the direction of a modelled result with more confidence than its size, and treat the method as a first pass before real research, not a replacement.</p></div></div>
+      <div class="story"><h2>What I took from it</h2><div class="story-b"><p>The live result was 3.5%. The model had the direction right and the size wrong.</p><p>So I quote the direction of a modelled result with more confidence than its size, and treat the method as a first pass before real research, not a replacement.</p><p>A <a href="design-review.html">later test</a> went further. Two small models could not read a switched-off button, so I now keep modelled uptake out of the ranking. The model raises questions. It does not set priorities.</p></div></div>
     </section>
 
     <section class="wrap">
@@ -166,7 +166,7 @@ document.getElementById('guessBtn').addEventListener('click', function(){
   var v = parseFloat(gi.value), off = Math.abs(v - 3.5), msg;
   g.classList.add('revealed');
   if(off < 0.05){ msg = 'Spot on. The live result was 3.5%, and the model was off by 1.3 points.'; }
-  else if(off < 1.3){ msg = 'The live result was 3.5%. You were off by ' + off.toFixed(1) + ' points and the model was off by 1.3, so you beat it.'; }
+  else if(off < 1.25){ msg = 'The live result was 3.5%. You were off by ' + off.toFixed(1) + ' points and the model was off by 1.3, so you beat it.'; }
   else { msg = 'The live result was 3.5%. You were off by ' + off.toFixed(1) + ' points. The model was off by 1.3.'; }
   document.getElementById('guessOut').textContent = msg + ' For the model: right direction, wrong size.';
 });

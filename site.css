@@ -1096,3 +1096,9 @@ html{scroll-behavior:auto}
 .sw figcaption{margin-top:1rem;font-size:.95rem;color:var(--soft)}
 .sw figcaption b{font-size:1.6rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-right:.35rem}
 @media (max-width:760px){.sw{grid-template-columns:1fr;gap:1.75rem}.sw figure:last-child svg{max-width:60%}}
+
+/* ── Two operating-model charts side by side ── */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.duo .dia{margin:0;max-width:none}
+.duo .dia-cap{min-height:0}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}

@@ -41,7 +41,7 @@
   <main id="main">
     <section class="wrap case-hero">
       <p class="kicker">Side project. Arena, a fictional sportsbook built to test agentic AI on a take-home brief, 2026.</p>
-      <h1 style="view-transition-name:t-agentic">My thinking, AI's hands: one brief became 40 screens and a tested plan in about five hours.</h1>
+      <h1 style="view-transition-name:t-agentic">My thinking, AI's hands: one brief became 40 screens and a modelled plan in about five hours.</h1>
       <dl class="facts"><div><dt>Role</dt><dd>Solo, directing ten AI agents</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>2026, about 5 hours</dd></div></dl>
       <ul class="trio">
         <li><span class="fig">&asymp;5 h</span><span>one evening and the next morning, start to finish</span></li>
@@ -58,7 +58,7 @@
           <div class="flow">
             <div class="flow-s"><span class="flow-w">Me</span><strong>Think and decide</strong><p>The narrative, the customers, the safer gambling rules, the priorities.</p></div>
             <div class="flow-a" aria-hidden="true"></div>
-            <div class="flow-s ai"><span class="flow-w">AI agents</span><strong>Draft, build, model</strong><p>A coordinator, a design worker, a reviewer and six persona agents.</p></div>
+            <div class="flow-s ai"><span class="flow-w">AI agents</span><strong>Draft, build, model</strong><p>Four agents to build and review, and six persona agents.</p></div>
             <div class="flow-a" aria-hidden="true"></div>
             <div class="flow-s"><span class="flow-w">Me</span><strong>Review, cut, correct</strong><p>Every screen and every number, change by change.</p></div>
           </div>
@@ -71,7 +71,7 @@
           </ul>
         </div>
       </div>
-      <div class="story"><h2>Find the gap: one homepage, not two</h2><div class="story-b"><p>The obvious answer to two customers is two experiences. I asked for one homepage built from the same five slots, arranged differently for each person.</p><p>The same components then cover Arabic, right to left, and the safer gambling layer, which can hide or swap any slot when a risk signal fires.</p></div></div>
+      <div class="story"><h2>Two customers, one homepage</h2><div class="story-b"><p>The obvious answer to two customers is two experiences. I asked for one homepage built from the same five slots, arranged differently for each person.</p><p>The same components then cover Arabic, right to left, and the safer gambling layer, which can hide or swap any slot when a risk signal fires.</p></div></div>
 
       <div class="story story-wide">
         <div class="phones" tabindex="0" aria-label="Four versions of the same homepage">
@@ -81,7 +81,7 @@
           <figure class="phone-fig"><img src="img/home-signal.webp" alt="After a risk signal" width="390" loading="lazy"><figcaption><strong>After a risk signal</strong> Stakes rose after each loss, so the page changes.</figcaption></figure>
         </div>
       </div>
-      <div class="story"><h2>Where I overruled the AI</h2><div class="story-b"><p>Fast output is only useful if someone checks it. The calls I made against what the agents first produced:</p><ul class="calls"><li><strong>One bet per card.</strong> The slip groups everything about a bet in one place.</li><li><strong>Clashing legs stay inside the card.</strong> A quiet note next to the leg, not a blocking error.</li><li><strong>Numbers that add up across screens.</strong> The boost on the slip is the same boost in My Bets.</li><li><strong>Every live state is designed.</strong> Accepted, moved, paused, rejected. Never just "bet failed".</li><li><strong>Not all of it is how I would ship.</strong> Some spacing and copy is AI execution. I would tighten it with the team.</li></ul></div></div>
+      <div class="story"><h2>Where I overruled the AI</h2><div class="story-b"><p>Fast output is only useful if someone checks it. These are the calls I made against what the agents first produced, and one thing I left rough:</p><ul class="calls"><li><strong>One bet per card.</strong> The slip groups everything about a bet in one place.</li><li><strong>Clashing legs stay inside the card.</strong> A quiet note next to the leg, not a blocking error.</li><li><strong>Numbers that add up across screens.</strong> The boost on the slip is the same boost in My Bets.</li><li><strong>Every live state is designed.</strong> Accepted, moved, paused, rejected. Never just "bet failed".</li><li><strong>Left rough: the finish.</strong> Some spacing and copy is AI execution. I would tighten it with the team.</li></ul></div></div>
 
       <div class="story story-wide">
         <div class="phones three" tabindex="0" aria-label="Bet slip, accepted bet and My Bets">
@@ -91,13 +91,13 @@
         </div>
       </div>
       <div class="story">
-        <h2>Where I chose not to use it</h2>
+        <h2>What I did not hand to the AI</h2>
         <div class="story-b split">
           <ul class="calls"><li><strong>Decisions about people at risk.</strong> The tags, the thresholds, the two-step deposit and when a person calls are judgement calls, and mine to defend.</li><li><strong>What to fix first.</strong> The model ranks the options. The call is mine.</li><li><strong>Employer material.</strong> None was used. Benchmarks are anonymised and figures are illustrative.</li><li><strong>Real customers.</strong> Synthetic agents do not replace people. Real sessions come before build.</li></ul>
           <figure class="phone-fig"><img src="img/deposit-call.webp" alt="A check-in before the next deposit" width="390" loading="lazy"><figcaption><strong>A check-in before the next deposit</strong> A short call, not a block.</figcaption></figure>
         </div>
       </div>
-      <div class="story"><h2>Prove it with numbers</h2><div class="story-b"><p>Before anything is built, the proposal is tested with my own synthetic research method: 20,000 simulated runs and six persona agents walking the old flow and the new one.</p><p>Every result is a range, and the guardrails are modelled too, so a change that lifts betting but increases harm does not pass.</p></div></div>
+      <div class="story"><h2>A model to rank the ideas before anyone builds them</h2><div class="story-b"><p>I ran the proposal through my own synthetic research method: 20,000 simulated runs, and six persona agents walking the old flow and the new one.</p><p>Every result is a range, rounded in the chart below. Harm is modelled too, so a change that lifts betting but increases harm does not pass.</p></div></div>
 
       <div class="story story-wide">
         <div class="lab reveal">
@@ -107,7 +107,7 @@
           <p class="lab-note">Relative changes only, from a model built on invented data. They rank options and size bets. They do not replace the live test: 10% of customers first, and a wider rollout only if every guardrail holds.</p>
         </div>
       </div>
-      <div class="story"><h2>Build the system: one product, many owners</h2><div class="story-b"><p>A sportsbook is ten products that have to feel like one. So the last part of the answer is who owns what, with one shared goal.</p><p>Leads own their areas. I bridge across them and own the end-to-end experience: principles, design system, research and the weekly cross-team review.</p></div></div>
+      <div class="story"><h2>Many teams, one product, clear owners</h2><div class="story-b"><p>A sportsbook is ten products that have to feel like one. So the plan says who owns what, with one shared goal.</p><p>Leads would own their areas. I would work across them and own the end-to-end experience: principles, design system, research and the weekly cross-team review.</p></div></div>
 
       <div class="story story-wide">
         <div class="lab">
@@ -132,7 +132,7 @@
           </ul>
         </div>
       </div>
-      <div class="story"><h2>What this shows</h2><div class="story-b"><p>This is the same move as the rest of the site, done on one brief: find the gap, prove it with numbers, build the system.</p><p>The speed comes from the AI. The judgement about what to build, what to cut and what never to hand over is the job.</p></div></div>
+      <div class="story"><h2>What this shows</h2><div class="story-b"><p>The speed came from the AI. Deciding what to build, what to cut and what never to hand over stayed with me. That is the part of the job I would not automate.</p></div></div>
     </section>
 
     <section class="wrap">

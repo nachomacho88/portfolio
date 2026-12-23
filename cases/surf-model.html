@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surf contest data for a heat-by-heat model | Matias Rodriguez</title>
+<title>My surf system backed the underdog twice, then dropped him before his perfect 10 | Matias Rodriguez</title>
 <meta name="description" content="A side project: a surf tipping system that backs the surfer already in the water, tested on every heat of the 2026 Pipe Masters, the week Marco Mignot scored a perfect 10.">
-<meta property="og:title" content="Surf contest data for a heat-by-heat model">
+<meta property="og:title" content="My surf system backed the underdog twice, then dropped him before his perfect 10">
 <meta property="og:description" content="A side project: a surf tipping system that backs the surfer already in the water, tested on every heat of the 2026 Pipe Masters, the week Marco Mignot scored a perfect 10.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://matiasux.com/cases/surf-model.html">
@@ -43,11 +43,11 @@
       <img class="sf-bg" src="img/surf-barrel.webp" alt="" width="1672" height="941" fetchpriority="high">
       <div class="wrap">
         <p class="sf-kick"><span>Side project</span><span>Surf tipping system</span><span>Pipeline, December 2026</span></p>
-        <h1 style="view-transition-name:t-surf">My system backed the underdog twice. Then it dropped him one heat before the wave of his life.</h1>
+        <h1 style="view-transition-name:t-surf">My system backed the underdog twice. Then it dropped him for the heat with the wave of his life.</h1>
         <dl class="facts"><div><dt>Role</dt><dd>Solo: system logic, data and design</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>May to December 2026</dd></div></dl>
         <ul class="sf-trio">
           <li><span class="fig">10.00</span><span>Marco Mignot&rsquo;s perfect wave at Pipeline, in a heat my system tipped him to lose</span></li>
-          <li><span class="fig">8 of 20</span><span>underdog tips won across the 35 heats of the contest</span></li>
+          <li><span class="fig">8 of 20</span><span>tips on the surfer already in the water won, over the 35 heats of the contest</span></li>
           <li><span class="fig">2.50</span><span>the average price where that record breaks even. Underdogs usually pay more.</span></li>
         </ul>
         <p class="sf-credit">Background image made with AI. <a href="https://www.youtube.com/watch?v=zXZ0tAkr6aU" rel="noopener">Watch Mignot&rsquo;s real perfect 10 on YouTube</a></p>
@@ -56,7 +56,7 @@
     <section class="wrap">
       <div class="story"><h2><span class="ra-n">Set 01</span>The idea: back the wet jersey</h2><div class="story-b"><p>Surf contests protect their top seeds. The best surfers skip the early rounds and paddle out cold. The surfer they meet has already won a heat in that day&rsquo;s ocean.</p><p>Rankings, and the prices built on them, say back the seed. My system says the opposite: <strong>when one surfer has already surfed today and the other has not, tip the one who is wet.</strong></p><p>That is almost always the underdog. Which is the point.</p></div></div>
 
-      <div class="story"><h2><span class="ra-n">Set 02</span>Marco Mignot, the best week of his life</h2><div class="story-b"><p>Mignot was the 2025 rookie of the year and the outsider in every heat he surfed at the 2026 Pipe Masters. He beat a three-time world champion, then the reigning one, then scored a perfect 10 to reach a career-best semi-final.</p><p>My system had him twice. Then the rule changed.</p></div></div>
+      <div class="story"><h2><span class="ra-n">Set 02</span>Marco Mignot beats two world champions</h2><div class="story-b"><p>Mignot was the 2025 rookie of the year and the outsider in every heat he surfed at the 2026 Pipe Masters. He beat a three-time world champion, then the reigning one, then scored a perfect 10 to reach a career-best semi-final.</p><p>My system tipped him in rounds 3 and 4, then left him for a surfer with better form. After the 10, it came crawling back for the semi-final. He lost.</p></div></div>
       <div class="story story-wide">
         <div class="sf-plate reveal">
           <div class="sf-ten">
@@ -67,9 +67,9 @@
           <p class="sf-note">Mignot&rsquo;s five knockout heats at the Lexus Pipe Masters, December 2026, with what my system tipped in each. Scores from the World Surf League results page.</p>
         </div>
       </div>
-      <div class="story"><h2>Right twice, wrong when it mattered</h2><div class="story-b"><p>The wet-jersey rule found Mignot in rounds 3 and 4, including the win over the world champion. The form rule lost him in the quarter-final.</p><p>That is the lesson of the whole test. The underdog logic worked. The fallback to form is where the system went wrong.</p></div></div>
+      <div class="story"><h2>Right twice, wrong when it mattered</h2><div class="story-b"><p>The wet-jersey rule found Mignot in rounds 3 and 4, including the win over the world champion. The form rule lost him in the quarter-final.</p><p>Across the contest the wet-jersey rule won 8 of 20 and the fallback to form won 2 of 7. Both are small samples, but I know which one I am fixing first.</p></div></div>
 
-      <div class="story"><h2><span class="ra-n">Set 03</span>Pipeline, end to end</h2><div class="story-b"><p>All 35 men&rsquo;s heats, from round 1 to a final that finished level at 15.10. Every tip uses only what was known before the heat started.</p></div></div>
+      <div class="story"><h2><span class="ra-n">Set 03</span>All 35 heats, including the embarrassing ones</h2><div class="story-b"><p>Every men&rsquo;s heat, from round 1 to a final that finished level at 15.10. The system tipped 27 of them. In the other eight, neither surfer had been in the water yet, so it kept quiet. Every tip uses only what was known before the heat started.</p></div></div>
       <div class="story story-wide">
         <div class="sf-plate reveal" id="sfBoard">
           <div class="sf-tabs" role="group" aria-label="Round"><button type="button" data-rd="0" aria-pressed="false">Round 1</button><button type="button" data-rd="1" aria-pressed="false">Round 2</button><button type="button" data-rd="2" aria-pressed="false">Round 3</button><button type="button" data-rd="3" aria-pressed="true">Round 4</button><button type="button" data-rd="4" aria-pressed="false">Quarters</button><button type="button" data-rd="5" aria-pressed="false">Semis</button><button type="button" data-rd="6" aria-pressed="false">Final</button></div>
@@ -78,12 +78,12 @@
         </div>
       </div>
 
-      <div class="story"><h2><span class="ra-n">Set 04</span>The units</h2><div class="story-b"><p>8 winners from 20 underdog tips. That is 40%, on surfers the draw says should lose.</p><p>A favourite needs to win more than half the time to pay. An underdog does not. At an average price of 2.50 this record breaks even. At 3.00 it is 4 units up.</p></div></div>
+      <div class="story"><h2><span class="ra-n">Set 04</span>Why losing 12 of 20 can still pay</h2><div class="story-b"><p>The wet jersey won 40% of the time, mostly on surfers the draw says should lose. Florence, a three-time champion, was the big exception.</p><p>Underdogs pay more when they win, so they can win less often. A price of 2.50 returns 2.50 for every 1 you bet. At that average, 8 of 20 breaks even. At 3.00 it is 4 units up, where a unit is one equal-sized bet.</p></div></div>
       <div class="story story-wide">
         <div class="sf-plate reveal">
           <div class="sf-units">
             <div><span class="fig">8 of 20</span><span>wet-jersey tips won. Rounds 2 to 4, always the surfer who started a round earlier.</span></div>
-            <div><span class="fig">2 of 7</span><span>form tips won from the quarters on. This is the part to fix.</span></div>
+            <div><span class="fig">2 of 7</span><span>form tips won, from the quarters on. Not included in the table below.</span></div>
           </div>
           <ul class="sf-byr sf-byr-3"><li><span class="fig">3 of 4</span><span>Round 2</span></li><li><span class="fig">3 of 8</span><span>Round 3</span></li><li><span class="fig">2 of 8</span><span>Round 4</span></li></ul>
           <table class="sf-pay"><caption>What 8 of 20 pays at one unit a tip</caption><thead><tr><th>Average price</th><th>2.00</th><th>2.50</th><th>3.00</th><th>3.50</th></tr></thead><tbody><tr><th>Units</th><td>&minus;4</td><td>0</td><td class="up">+4</td><td class="up">+8</td></tr></tbody></table>
@@ -91,7 +91,7 @@
         </div>
       </div>
 
-      <div class="story"><h2><span class="ra-n">Set 05</span>Where the idea came from</h2><div class="story-b"><p>El Salvador, 2025. Mignot rode the best wave of the heat, a 7.17, and lost to Ethan Ewing by 0.66. He could not find a second wave.</p><p>A heat is a surfer and an ocean. A ranking only knows the surfer.</p></div></div>
+      <div class="story"><h2><span class="ra-n">Set 05</span>The idea came from a heat he lost</h2><div class="story-b"><p>El Salvador, 2025. Mignot rode the best wave of the heat, a 7.17, and lost to Ethan Ewing by 0.66. He could not find a strong second wave.</p><p>A heat is a surfer and an ocean. A ranking only knows the surfer.</p></div></div>
       <div class="story story-wide">
         <div class="sf-plate reveal">
           <div class="sheat"><div class="sh-row win"><span class="sh-n"><i class="j j-red"></i>Ethan Ewing</span><span class="sh-bar"><i style="--w:30.0%"><em>6.00</em></i><i class="b" style="--w:27.5%"><em>5.50</em></i></span><b>11.50</b></div><div class="sh-row "><span class="sh-n"><i class="j j-blue"></i>Marco Mignot</span><span class="sh-bar"><i style="--w:35.9%"><em>7.17</em></i><i class="b" style="--w:18.4%"><em>3.67</em></i></span><b>10.84</b></div><div class="sh-row "><span class="sh-n"><i class="j j-white"></i>Levi Slawson</span><span class="sh-bar"><i style="--w:24.1%"><em>4.83</em></i><i class="b" style="--w:0.0%"><em></em></i></span><b>4.83</b></div></div>
@@ -100,7 +100,7 @@
         </div>
       </div>
 
-      <div class="story"><h2><span class="ra-n">Set 06</span>What version two reads</h2><div class="story-b"><p>The quarter-final is the gap. Once both surfers are wet, the system needs the ocean itself: the tide and wind at the minute each heat starts. Nobody sells that table, so I built a way to collect it without a scraper.</p></div></div>
+      <div class="story"><h2><span class="ra-n">Set 06</span>Version two needs to read the ocean</h2><div class="story-b"><p>Once both surfers are wet, wetness stops being useful. The next version needs the tide and wind at the minute each heat starts. That begins with clean results and start times, so I built a way to collect them without a scraper.</p></div></div>
       <div class="story story-wide">
         <div class="lab reveal">
           <div class="flow flow-4">
@@ -119,7 +119,7 @@
           </ul>
         </div>
       </div>
-      <div class="story"><h2>What this shows about how I work</h2><div class="story-b"><p>Start from a question a ranking cannot answer. Write the simplest rule that could be right. Test it on every heat, not the flattering ones. Show where it broke, then design the next version around the break.</p><p>It is the same loop I run on a product: a clear bet, a full ledger and an honest read of the result.</p></div></div>
+      <div class="story"><h2>What this shows about how I work</h2><div class="story-b"><p>I started with the simplest rule that could be right, tested it on every heat and left the misses on the page. Where it broke decides what I build next.</p><p>I run products the same way: a clear bet, a full record and an honest read of the result. Usually with less sand.</p></div></div>
     </section>
 
     <section class="wrap">

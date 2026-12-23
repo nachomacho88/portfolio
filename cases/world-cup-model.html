@@ -41,35 +41,35 @@
   <main id="main">
     <section class="wrap case-hero">
       <p class="kicker">Side project. World Cup 2026, built with Claude Code during the tournament.</p>
-      <h1 style="view-transition-name:t-wc">My own quant model for the World Cup, a live tracker in my pocket, and the night my rules broke it.</h1>
+      <h1 style="view-transition-name:t-wc">I built a World Cup betting model and a live tracker. Then my own rules broke it.</h1>
       <dl class="facts"><div><dt>Role</dt><dd>Solo: method, briefs and review</dd></div><div><dt>Where</dt><dd>Side project</dd></div><div><dt>When</dt><dd>2026, 13 days</dd></div></dl>
       <ul class="trio">
         <li><span class="fig">50,000</span><span>simulated matches per fixture, on top of my own research into each team</span></li>
         <li><span class="fig" data-to="124">124</span><span>settled bets, every one logged before kick-off and graded after</span></li>
-        <li><span class="fig">8 in 10</span><span>times the plain data beat my own adjustments on the worst night</span></li>
+        <li><span class="fig">8 of 10</span><span>times I overruled the data on the worst night, the data was right</span></li>
       </ul>
     </section>
     <section class="wrap">
       <div class="stage" aria-label="Four screens from the tracker">
         <div class="stage-row" tabindex="0">
-        <figure><img style="view-transition-name:s-wc-live" src="img/wc-live.webp" alt="The read" width="390" height="844" loading="lazy"><figcaption><strong>The read</strong>Tactics, what each side needs, why the bets, and what would kill them. Written before kick-off.</figcaption></figure>
-        <figure><img style="view-transition-name:s-wc-bets" src="img/wc-bets.webp" alt="In play" width="390" height="844" loading="lazy"><figcaption><strong>In play</strong>Each bet against its line, a projection to full time, and one status you can read at arm&rsquo;s length.</figcaption></figure>
+        <figure><img style="view-transition-name:s-wc-live" src="img/wc-live.webp" alt="The read" width="390" height="844" loading="lazy"><figcaption><strong>The read</strong>Why each bet, and what would kill it. Written before kick-off.</figcaption></figure>
+        <figure><img style="view-transition-name:s-wc-bets" src="img/wc-bets.webp" alt="In play" width="390" height="844" loading="lazy"><figcaption><strong>In play</strong>Each bet, where it is heading, and one status you can read at arm&rsquo;s length.</figcaption></figure>
         <figure><img src="img/wc-record.webp" alt="The record" width="390" height="844" loading="lazy"><figcaption><strong>The record</strong>Every settled bet by market and by day. The 22% night stays on the list.</figcaption></figure>
         <figure><img style="view-transition-name:s-wc-learned" src="img/wc-learned.webp" alt="What we learned" width="390" height="844" loading="lazy"><figcaption><strong>What we learned</strong>The worst night replayed through the fixed rules: 15 of 27 bets would have been stopped. Taken after 105 bets, when the record was slightly down.</figcaption></figure>
         </div>
         <p class="stage-note">Screens rendered from the app&rsquo;s own code and my bet log. The tournament is over, so the in-play view replays Norway v Senegal with sample mid-match numbers.</p>
       </div>
-      <div class="story"><h2>Why I built it</h2><div class="story-b"><p>I design sportsbooks for a living and wanted to sit on the other side of the screen for a tournament. Could a careful model read the small markets of a match (shots, corners, throw-ins, goal kicks, tackles, offsides) better than the price on offer?</p><p>It was also a real reason to build something end to end with AI agents: a model, its data feeds, and an app I would trust mid-match.</p></div></div>
-      <div class="story"><h2>The model: three steps, kept apart</h2><div class="story-b"><p>Three steps per fixture, never blended, so a price could not bend a forecast and a hunch could not bend the data.</p></div></div>
+      <div class="story"><h2>Why I built it</h2><div class="story-b"><p>I design sportsbooks for a living and wanted to sit on the other side of the screen. Could a careful model read the small bets in a match (shots, corners, throw-ins, goal kicks, tackles, offsides) better than the bookmaker&rsquo;s price? It was also a reason to build something end to end with AI agents.</p></div></div>
+      <div class="story"><h2>The model: three steps, kept apart</h2><div class="story-b"><p>A price could not bend a forecast, and a hunch could not bend the data. That was the plan, anyway.</p></div></div>
 
       <div class="story story-wide">
         <div class="lab reveal">
           <div class="flow">
-            <div class="flow-s"><span class="flow-w">Step 1</span><strong>Team research</strong><p>Tactics, line-ups, playing style and what each side needed. A forecast written before any price was seen.</p></div>
+            <div class="flow-s"><span class="flow-w">Step 1</span><strong>Team research</strong><p>My forecast from tactics, line-ups and what each side needed, written before any price was seen.</p></div>
             <div class="flow-a" aria-hidden="true"></div>
-            <div class="flow-s ai"><span class="flow-w">Step 2</span><strong>Monte Carlo simulation</strong><p>50,000 simulated matches per fixture, fed by tournament and qualifier data, with small samples pulled back towards the average.</p></div>
+            <div class="flow-s ai"><span class="flow-w">Step 2</span><strong>Monte Carlo simulation</strong><p>Each fixture played 50,000 times on tournament and qualifier data, with small samples pulled towards the average.</p></div>
             <div class="flow-a" aria-hidden="true"></div>
-            <div class="flow-s"><span class="flow-w">Step 3</span><strong>Price check</strong><p>Bookmaker odds with the margin stripped out, against both forecasts. A bet needed the research and the data to agree.</p></div>
+            <div class="flow-s"><span class="flow-w">Step 3</span><strong>Price check</strong><p>Bookmaker odds, minus their built-in margin, against both forecasts. A bet needed the research and the data to agree.</p></div>
           </div>
           <ul class="statrow">
             <li><span class="fig" data-to="8">8</span><span>markets priced for both teams, every match</span></li>
@@ -80,8 +80,8 @@
           </ul>
         </div>
       </div>
-      <div class="story"><h2>The tracker: built for a two-second glance</h2><div class="story-b"><p>Mid-match I had one hand and about two seconds. So the rules came before the build: one main thing per view, no more than five elements on a bet card, and a status where colour carries the message and the word confirms it.</p><p>Each bet shows where the count is, where it is heading by full time, and whether to hold or cash out.</p><p>Then I audited it like any product. When the data feed dropped, the screen stayed calm and could show a cash-out prompt that was minutes old. The fix: one data confidence state (live, degraded, stale or error) that drives the banner, the connection dot and every prompt together.</p></div></div>
-      <div class="story"><h2>The night my rules broke it</h2><div class="story-b"><p>On 22 June the model won 20 of 28. Then I layered my own adjustments on top. Two nights later it won 6 of 27.</p><p>A backtest showed the cause. On the ten bets where my rules overrode the plain data, the data was right on eight. The adjustments were the problem, not bad luck.</p><p>So I changed how rules get in. Each lesson became a written guard in the code, and no guard goes live until it passes a backtest. Replaying that night through the fixed rules stops 15 of the 27 bets.</p></div></div>
+      <div class="story"><h2>The tracker: built for a two-second glance</h2><div class="story-b"><p>Mid-match I had one hand free. So the rules came before the build: one main thing per view, no more than five elements on a bet card, and a status in both colour and words. Each bet shows the count and whether to hold or cash out (settle early).</p><p>Then I audited it. When the data feed dropped, the app could calmly show a cash-out prompt that was minutes old. Now one data state (live, degraded, stale or error) drives the banner, the connection dot and every prompt.</p></div></div>
+      <div class="story"><h2>The night my rules broke it</h2><div class="story-b"><p>On 22 June the model won 20 of 28. Then I layered my own adjustments on top, and a hunch got to bend the data after all. Two nights later it won 6 of 27.</p><p>A backtest, re-running past bets through the rules, pointed at me and not at bad luck. On the ten bets where I overrode the plain data, the data was right on eight. That does not explain the whole night, but it was the part I could fix.</p><p>So I changed how rules get in. Each lesson became a written guard in the code, and no guard goes live until it passes a backtest. The fixed rules would have stopped 15 of that night&rsquo;s 27 bets.</p></div></div>
 
       <div class="story story-wide">
         <div class="lab reveal">
@@ -91,10 +91,10 @@
             <div class="vb"><i style="--h:61%"></i><span><b>61%</b>25 Jun, 11 of 18</span></div>
             <div class="vb"><i style="--h:50%"></i><span><b>50%</b>27 Jun, 13 of 26</span></div>
           </div>
-          <p class="lab-cap">Share of bets won on the four biggest slates. My adjustments went in before 24 June, and the guards went in after it.</p>
+          <p class="lab-cap">Share of bets won on the four biggest slates. My adjustments went in before 24 June, and the guards went in after it. Four slates show the order of events, not proof that the guards worked.</p>
         </div>
       </div>
-      <div class="story"><h2>How I worked with Claude Code</h2><div class="story-b"><p>I set the method, wrote the brief for each agent and approved every line before it was logged. Claude Code wrote the pipeline, the data fetchers and the app.</p><p>The eight agents had narrow jobs. An analyst wrote the football read. Two advocates argued the over and the under without seeing a price. A trader was the only one allowed to see the odds. An umpire picked the bets, a risk agent tried to break each one, and two more reviewed the words and the screen.</p><p>The part I would reuse anywhere: every session started from a written memory (short lessons plus a map of the code), so the agents picked up where the last session stopped.</p></div></div>
+      <div class="story"><h2>Eight agents, narrow jobs, my sign-off</h2><div class="story-b"><p>I set the method, briefed each agent and approved every line before it was logged. Claude Code wrote the pipeline, the data fetchers and the app.</p><p>An analyst wrote the football read. Two advocates argued opposite sides. Only the trader saw the odds. An umpire picked the bets, a risk agent tried to break each one, and two more reviewed the words and the screen.</p><p>Every session started from written lessons and a map of the code, so the agents picked up where the last one stopped. I would reuse that anywhere.</p></div></div>
 
       <div class="story story-wide">
         <div class="lab reveal">
@@ -107,7 +107,7 @@
           </ul>
         </div>
       </div>
-      <div class="story"><h2>The honest caveat</h2><div class="story-b"><p>The record is 62 wins and 57 losses from 124 settled bets, a profit of 3.63 units at small stakes. That is too few bets to call an edge.</p><p>The better test is whether your price beats the closing price, and I did not capture closing prices during the tournament. That is the first thing I would fix next time.</p></div></div>
+      <div class="story"><h2>Slightly up, and too few bets to brag</h2><div class="story-b"><p>The record is 62 wins, 57 losses and 5 that were neither, from 124 settled bets, a profit of 3.63 units at small stakes. That is too few bets to call an edge.</p><p>The better test is whether you beat the closing price, the last one offered before kick-off. I did not capture those, and that is the first thing I would fix.</p><p>What I keep as a design leader: my own ideas go through the same test as everyone else&rsquo;s. Especially the ones I am sure about.</p></div></div>
 
     </section>
 
